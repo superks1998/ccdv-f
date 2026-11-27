@@ -495,6 +495,19 @@ body.dark-mode .select-pill.active {
   margin-bottom: 16px;
 }
 
+.question-stem-en,
+.question-stem-vi,
+.option-text-en,
+.option-text-vi,
+.sentence-en,
+.sentence-vi,
+.grammar-item,
+.mui-alert,
+.tech-exp-en {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .question-stem-en {
   font-size: 16.5px;
   font-weight: 500;
@@ -982,16 +995,216 @@ body.dark-mode .select-pill.active {
   display: none !important;
 }
 
+.mobile-only {
+  display: none !important;
+}
+
+.mobile-bottom-bar {
+  display: none;
+}
+
+.palette-backdrop {
+  display: none;
+}
+
+.mui-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mui-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* 8.8" Tablet Landscape (e.g., OPPO Pad Mini landscape 981px-1180px) */
+@media (max-width: 1180px) and (min-width: 981px) {
+  .main-container {
+    padding: 14px 16px;
+  }
+  .setup-grid {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+  }
+  .exam-layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 16px;
+  }
+  .vocab-grid {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  }
+}
+
+/* 8.8" Tablet Portrait & Tablets <= 980px (OPPO Pad Mini portrait ~600px-900px) */
 @media (max-width: 980px) {
+  .main-container {
+    padding: 14px 14px 86px;
+  }
   .setup-grid,
   .exam-layout {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .mode-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: inline-flex !important;
   }
   .palette-sticky {
     position: static;
   }
-  .mode-cards {
+  .palette-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 64;
+  }
+  .palette-sticky.mobile-drawer-open {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 65;
+    max-height: 78vh;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0;
+    box-shadow: var(--mui-shadow-3);
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .palette-grid {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 8px;
+    max-height: 46vh;
+  }
+  .palette-cell {
+    height: 44px;
+    font-size: 14px;
+  }
+  .option-card {
+    min-height: 50px;
+    padding: 12px 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .audio-btn {
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+  .mobile-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: var(--mui-surface);
+    border-top: 1px solid var(--mui-border);
+    box-shadow: 0 -2px 12px rgba(16, 24, 40, 0.08);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-bottom-bar .mui-btn {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+  }
+}
+
+/* Mobile Phones <= 640px */
+@media (max-width: 640px) {
+  .mui-appbar-inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .brand-title {
+    font-size: 14px;
+  }
+  .brand-subtitle {
+    display: none;
+  }
+  .toolbar-actions {
+    width: 100%;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .mui-segmented button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .mui-switch-label {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .timer-pill {
+    padding: 4px 9px;
+    font-size: 12.5px;
+  }
+  .main-container {
+    padding: 10px 10px 84px;
+  }
+  .mui-card-pad {
+    padding: 14px;
+  }
+  .mode-cards,
+  .domain-checklist,
+  .vocab-grid {
     grid-template-columns: 1fr;
+  }
+  .question-stem-en {
+    font-size: 15.5px;
+  }
+  .question-stem-vi {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  .sentence-card {
+    padding: 12px;
+  }
+  .sentence-top {
+    flex-direction: column;
+  }
+  .result-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .stat-card {
+    padding: 12px;
+  }
+  .stat-value {
+    font-size: 21px;
+  }
+  .mui-drawer {
+    width: 100vw;
+    max-width: 100vw;
+  }
+  .drawer-header,
+  .drawer-body {
+    padding: 12px 14px;
+  }
+  .nav-footer {
+    gap: 8px;
+  }
+  .nav-footer .mui-btn {
+    flex: 1;
+  }
+}
+
+/* Short Landscape Phone Screens */
+@media (max-height: 520px) and (max-width: 980px) {
+  .mui-appbar {
+    position: static;
   }
 }
 

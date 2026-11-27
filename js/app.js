@@ -35,6 +35,7 @@
     activeBreakdownTab: 'all', // 'all' | 'stem' | 'A' | 'B' | 'C' | 'D'
     activeExpTab: 'tech', // 'tech' | 'english'
     peekedEnglish: false,
+    mobilePaletteOpen: false,
     result: null,
     reviewFilter: 'wrong'
   };
@@ -192,6 +193,7 @@
       activeBreakdownTab: 'all',
       activeExpTab: 'tech',
       peekedEnglish: false,
+      mobilePaletteOpen: false,
       result: null,
       reviewFilter: 'wrong'
     };
@@ -688,15 +690,19 @@
 
           <div class="nav-footer">
             <button type="button" id="prevQBtn" class="mui-btn mui-btn-outlined" ${session.currentIndex === 0 ? 'disabled' : ''}>← Câu trước</button>
-            <span style="font-size: 12.5px; color: var(--mui-text-secondary);">Phím tắt: A-D chọn • ←/→ chuyển câu • F gắn cờ</span>
+            <span class="desktop-only" style="font-size: 12.5px; color: var(--mui-text-secondary);">Phím tắt: A-D chọn • ←/→ chuyển câu • F gắn cờ</span>
             <button type="button" id="nextQBtn" class="mui-btn mui-btn-contained" ${session.currentIndex === total - 1 ? 'disabled' : ''}>Câu tiếp →</button>
           </div>
         </div>
 
-        <aside class="mui-card mui-card-pad palette-sticky">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div id="paletteBackdrop" class="palette-backdrop ${session.mobilePaletteOpen ? 'open' : ''}"></div>
+        <aside class="mui-card mui-card-pad palette-sticky ${session.mobilePaletteOpen ? 'mobile-drawer-open' : ''}">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
             <strong style="font-size: 15px;">Danh sách câu hỏi</strong>
-            <span style="font-size: 13px; font-weight: 700; color: var(--mui-primary);">${answeredCount}/${total} (${progressPct}%)</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--mui-primary);">${answeredCount}/${total} (${progressPct}%)</span>
+              <button type="button" id="closePaletteBtn" class="mui-icon-btn mobile-only" title="Đóng danh sách" style="width: 30px; height: 30px;">✕</button>
+            </div>
           </div>
           <div class="progress-track">
             <div class="progress-fill" style="width: ${progressPct}%;"></div>
@@ -742,6 +748,14 @@
             </button>
           </div>
         </aside>
+      </div>
+
+      <div class="mobile-bottom-bar" role="navigation" aria-label="Điều hướng nhanh câu hỏi">
+        <button type="button" id="mobPrevBtn" class="mui-btn mui-btn-outlined" ${session.currentIndex === 0 ? 'disabled' : ''}>← Trước</button>
+        <button type="button" id="mobOpenPaletteBtn" class="mui-btn mui-btn-outlined" style="flex: 1;">
+          📋 Câu ${session.currentIndex + 1}/${total} (${answeredCount} đã làm)
+        </button>
+        <button type="button" id="mobNextBtn" class="mui-btn mui-btn-contained" ${session.currentIndex === total - 1 ? 'disabled' : ''}>Tiếp →</button>
       </div>
     `;
   }
@@ -1099,16 +1113,32 @@
       return;
     }
 
-    if (target.id === 'prevQBtn' && session.currentIndex > 0) {
+    if ((target.id === 'prevQBtn' || target.id === 'mobPrevBtn') && session.currentIndex > 0) {
       session.currentIndex--;
       session.peekedEnglish = false;
+      session.mobilePaletteOpen = false;
+      renderExam();
+      if (target.id === 'mobPrevBtn') window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if ((target.id === 'nextQBtn' || target.id === 'mobNextBtn') && session.currentIndex < session.questions.length - 1) {
+      session.currentIndex++;
+      session.peekedEnglish = false;
+      session.mobilePaletteOpen = false;
+      renderExam();
+      if (target.id === 'mobNextBtn') window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (target.id === 'mobOpenPaletteBtn') {
+      session.mobilePaletteOpen = !session.mobilePaletteOpen;
       renderExam();
       return;
     }
 
-    if (target.id === 'nextQBtn' && session.currentIndex < session.questions.length - 1) {
-      session.currentIndex++;
-      session.peekedEnglish = false;
+    if (target.id === 'closePaletteBtn' || target.id === 'paletteBackdrop') {
+      session.mobilePaletteOpen = false;
       renderExam();
       return;
     }
@@ -1117,7 +1147,9 @@
     if (jumpBtn) {
       session.currentIndex = Number(jumpBtn.dataset.jumpIdx);
       session.peekedEnglish = false;
+      session.mobilePaletteOpen = false;
       renderExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
