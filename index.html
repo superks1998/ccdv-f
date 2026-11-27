@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCDV-F · Developer Foundations — Ôn Thi & Học Tiếng Anh</title>
+  <link rel="stylesheet" href="styles/mui-theme.css" />
+</head>
+
+<body>
+  <header class="mui-appbar">
+    <div class="mui-appbar-inner">
+      <div class="brand-group">
+        <div class="brand-badge">CCDV</div>
+        <div>
+          <div class="brand-title">CCDV-F · Developer Foundations</div>
+          <div class="brand-subtitle" id="headerSubtitle">95 câu chuẩn hóa • Đối chiếu Anthropic Docs 2026</div>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <div id="timerPill" class="timer-pill hidden" title="Thời gian còn lại">
+          <span>⏱</span>
+          <span id="timerText">120:00</span>
+        </div>
+
+        <div class="mui-segmented" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="vi">VI</button>
+          <button type="button" data-lang="bilingual" class="active">EN + VI</button>
+        </div>
+
+        <div class="mui-segmented" role="group" aria-label="Giọng đọc tiếng Anh">
+          <button type="button" data-accent="us" class="active" title="Giọng Anh - Mỹ (American English)">🇺🇸 US</button>
+          <button type="button" data-accent="uk" title="Giọng Anh - Anh (British English)">🇬🇧 UK</button>
+        </div>
+
+        <label class="mui-switch-label" title="Bật/tắt phân tích ngữ pháp, từ mới & audio từng câu">
+          <input type="checkbox" id="toggleEnglishHelper" class="mui-switch-input" checked />
+          <span class="mui-switch"></span>
+          <span>Học Tiếng Anh</span>
+        </label>
+
+        <button type="button" id="openDrawerBtn" class="mui-btn mui-btn-outlined mui-btn-sm">
+          📒 Sổ tay & Kho từ (<span id="noteCountBadge">0</span>)
+        </button>
+
+        <button type="button" id="darkModeBtn" class="mui-icon-btn" title="Chuyển chế độ Sáng/Tối">🌙</button>
+
+        <button type="button" id="topSubmitBtn" class="mui-btn mui-btn-contained mui-btn-sm hidden">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- VIEW 1: SETUP -->
+    <section id="setupView"></section>
+
+    <!-- VIEW 2: EXAM / PRACTICE WORKSPACE -->
+    <section id="examView" class="hidden"></section>
+
+    <!-- VIEW 3: RESULT & REVIEW -->
+    <section id="resultView" class="hidden"></section>
+  </main>
+
+  <!-- TAKE NOTE & VOCAB LIBRARY DRAWER -->
+  <div id="notesDrawerBackdrop" class="drawer-backdrop">
+    <aside class="mui-drawer" role="dialog" aria-label="Sổ tay Take Note và Kho từ vựng">
+      <div class="drawer-header">
+        <div>
+          <strong style="font-size: 16px;">Sổ Tay Take Note & Kho Từ Vựng</strong>
+          <div style="font-size: 12px; color: var(--mui-text-secondary);">Lưu tự động trong trình duyệt • Có phát âm
+            Audio & IPA</div>
+        </div>
+        <button type="button" id="closeDrawerBtn" class="mui-icon-btn" title="Đóng">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Data bundles (file:// safe) -->
+  <script src="data/questions-data.js"></script>
+  <script src="data/vocab-data.js"></script>
+
+  <!-- App scripts -->
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/audio-player.js"></script>
+  <script src="js/notes-store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

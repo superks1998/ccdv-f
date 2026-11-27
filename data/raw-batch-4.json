@@ -1,0 +1,290 @@
+[
+  {
+    "id": 58,
+    "origNum": 59,
+    "domain": "Model Selection and Optimization",
+    "stem": "A teammate has asked you to explain why the team's Claude application is billed for output tokens at a different rate than input tokens. They had assumed the rate was the same for both. How would you explain the difference?",
+    "options": {
+      "A": "Output tokens are typically billed at the same rate as input tokens, and the apparent rate difference is a billing error to report to Anthropic.",
+      "B": "Output tokens are typically billed at a lower rate than input tokens, because output tokens are cheaper to produce than input tokens are to process.",
+      "C": "Output tokens are not billed at all, because cost is determined entirely by the input tokens sent to the model on each request.",
+      "D": "Output tokens are typically billed at a higher rate than input tokens, and cost models for the application should reflect both rates separately."
+    },
+    "answer": "D",
+    "explanation": "The supplied Claude Certified Developer Foundations question identifies D as the correct answer. Anthropic prices input and output tokens separately, so application cost models must independently account for the number of tokens supplied to Claude and the number generated in response. Anthropic's official pricing documentation confirms that output-token pricing is normally higher than base input-token pricing. For example, current Claude models maintain distinct columns for base input tokens and output tokens; the exact dollar amounts depend on the selected model. This distinction matters because an application with relatively small prompts but very large generated responses can incur substantial output- token expenditure even when input volume is modest. Therefore, cost forecasting should use approximately: input tokens × input rate + output tokens × output rate , with additional adjustments where prompt caching, batch processing, server tools, or other pricing modifiers apply. Option A incorrectly assumes equivalent rates, B reverses the normal relationship, and C incorrectly excludes generated tokens from billing. Relevant Claude Developer topics: Claude API Mechanics, token accounting, model pricing, input/output token usage, cost modeling, prompt caching, and production API economics .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 59,
+    "origNum": 60,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "You are setting up a CI/CD pipeline for a new Claude application. The pipeline needs to run automated checks on every pull request before code can be merged. The CI/CD checks would include...",
+    "options": {
+      "A": "Automated tests of the Claude integration, linting, and any other standard quality gates the team applies to its other services.",
+      "B": "A full end-to-end production deployment on every pull request to catch all possible issues before any code is merged into the main branch.",
+      "C": "Automated tests of the Claude integration only, with linting handled separately during local development on each developer's machine.",
+      "D": "Automated linting and security scanning, with Claude integration testing handled manually during pre- release verification by a designated reviewer."
+    },
+    "answer": "A",
+    "explanation": "Option A treats a Claude application as production software subject to the same disciplined engineering controls as other services while adding tests for its model integration. CI should provide repeatable feedback before merge, including deterministic unit/integration tests, linting, type or static checks where applicable, security checks, and organization-specific quality gates. Claude-specific behavior should also be tested systematically rather than reserved for manual release verification. Anthropic's evaluation guidance recommends task-specific test cases reflecting realistic inputs and edge cases, measurable success criteria, and automation whenever practical. Claude Code documentation also explicitly identifies CI automation, including GitHub Actions and GitLab CI/CD, as supported development workflows. B is excessive because every pull request should not directly deploy to production merely to obtain end-to-end coverage; testing environments and staged deployment exist for that purpose. C makes linting dependent on individual developer discipline rather than a shared merge gate. D delays Claude integration verification until pre-release and makes a repeatable automated check manual. Therefore, A provides comprehensive and consistent pull-request validation. Relevant Study Guide topics: CI /CD, automated testing, integration testing, linting, evaluations, regression prevention, and quality gates.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 60,
+    "origNum": 61,
+    "domain": "Model Selection and Optimization",
+    "stem": "You are setting up a Claude application that will run a mix of multi-turn conversations and one-off requests. You want to use caching techniques to reduce token costs where they apply. A teammate suggests caching the model's output as well, so the application does not have to make duplicate Claude calls when similar queries arrive. You would apply prompt caching to...",
+    "options": {
+      "A": "Nothing, because prompt caching does not affect cost in any application that mixes multiturn conversations and one-off requests in a single deployment.",
+      "B": "The model's output, treating the response from each request as cacheable content the application can return on similar future queries.",
+      "C": "Only the user's input portion of each request because user input is the part of the prompt that varies the most across the application's normal operation.",
+      "D": "The static portions of prompts that are repeated across requests, such as system prompts, instructions, or shared context."
+    },
+    "answer": "D",
+    "explanation": "The supplied exam source marks D . Claude prompt caching is designed for repeated prompt prefixes, not semantic caching of generated answers. High-value cache candidates include stable system prompts, long instructions, tool definitions, shared background documents, repeated examples, and the previously accumulated prefix of a multi-turn conversation. Anthropic explains that prompt caching reuses a matching prompt prefix and can substantially reduce processing time and input-token cost on subsequent requests. The cache operates across the request structure- tools, system content, and messages up to the relevant cache boundary. It is particularly useful for prompts with many examples, large repeated context, repetitive instructions, and long multi-turn conversations. B describes response caching , which is a separate application-level technique and is not what Anthropic's prompt caching feature does. C targets the portion that usually changes most, making it a poor general cache boundary. A is incorrect because multi-turn workloads are a major prompt-caching use case. Therefore, maximize reusable stable prefixes and place changing request-specific content after them where practical. Relevant Claude Developer topics: Claude API Mechanics, prompt caching, cache prefixes, token-cost optimization, static context, system prompts, multi-turn conversations, and API efficiency .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 61,
+    "origNum": 62,
+    "domain": "Applications and Integration",
+    "stem": "Your enterprise has a contract with AWS that requires Claude API calls to flow through Amazon Bedrock rather than the direct Anthropic API. Your team is building a new Claude application and is unfamiliar with this constraint. How would you build the application?",
+    "options": {
+      "A": "Build two parallel implementations of every call, one for the direct Anthropic API and one for Bedrock, and pick the faster one at runtime.",
+      "B": "Build the application against the direct Anthropic API now and migrate to Bedrock in a follow-up release once the team has more experience with the Bedrock API.",
+      "C": "Configure the application to invoke Claude through the Bedrock-compatible API path while keeping the application's logic provider-agnostic.",
+      "D": "Build the application against the direct Anthropic API and ignore the contractual requirement to route Claude calls through Amazon Bedrock."
+    },
+    "answer": "C",
+    "explanation": "Option C satisfies both the enterprise routing requirement and sound application architecture. Claude is available through Amazon Bedrock, and Anthropic provides Bedrock-specific SDK integration rather than requiring applications to call api.anthropic.com directly. Current Anthropic documentation describes Claude in Amazon Bedrock as operating through AWSmanaged infrastructure with AWS-native authentication, billing, and security boundaries. Newer Bedrock integrations use the Messages API shape, allowing substantial application logic to remain consistent across provider environments. Anthropic SDKs also provide dedicated Bedrock clients-for example, Python includes AnthropicBedrockMantle for current Bedrock deployments. Keeping business logic separated from provider- specific authentication, endpoints, model identifiers, and transport configuration reduces migration and maintenance risk. A violates architectural simplicity by duplicating every call unnecessarily. B knowingly violates the enterprise requirement until migration occurs. D directly ignores the contractual routing constraint and is therefore invalid regardless of technical feasibility. The correct approach is to make Bedrock the configured inference provider while keeping higher-level application and agent behavior decoupled from provider-specific implementation details. Relevant Claude Developer topics are Claude API mechanics, cloud-provider integrations, Amazon Bedrock, SDK configuration, authentication boundaries, model invocation, and provider abstraction.",
+    "docUpdate2026": {
+      "en": "Anthropic 2026 Docs Update: Python SDK provides AnthropicBedrock (bedrock-runtime) and AnthropicBedrockMantle (bedrock-mantle native Messages API shape).",
+      "vi": "Cập nhật Docs 2026: Anthropic Python SDK hỗ trợ cả AnthropicBedrock (bedrock-runtime) và AnthropicBedrockMantle (endpoint bedrock-mantle dùng chuẩn Messages API native)."
+    }
+  },
+  {
+    "id": 62,
+    "origNum": 63,
+    "domain": "Applications and Integration",
+    "stem": "Your Claude application returns confident-sounding answers, but occasionally those answers contain factual errors that downstream systems treat as ground truth. The team is concerned about the application's confidence-versus-accuracy gap. How would you address the gap?",
+    "options": {
+      "A": "Lower the model's temperature so the model's responses sound less confident and downstream systems are less likely to treat the responses as ground truth in normal operation.",
+      "B": "Apply skepticism toward confident output by adding validation steps, sourcing requirements, or confidence calibration before treating outputs as ground truth.",
+      "C": "Reject every response the application produces until a manual accuracy review is conducted on each response by a human reviewer before any downstream system uses it.",
+      "D": "Add a disclaimer to every output telling users to verify the accuracy of the output and treat the disclaimer as the primary mechanism for managing the confidence-versus-accuracy gap."
+    },
+    "answer": "B",
+    "explanation": "Option B establishes the correct trust boundary. Fluent or confident language is not evidence that a generated claim is factually correct. If downstream systems treat output as authoritative data, the application must independently establish whether the output meets its correctness requirements before accepting it. Validation can take several forms depending on the workload: compare generated facts against authoritative records, require citations or source references, constrain output to retrieved evidence, apply deterministic business rules, or use separate evaluation/classification stages. Anthropic's agent engineering guidance repeatedly emphasizes explicit evaluation criteria and validation rather than relying on apparent confidence. A confuses sampling behavior with factual reliability. Lowering temperature does not establish factual correctness and may only make an incorrect answer more repeatable. C supplies maximum oversight but is unnecessarily expensive and removes useful automation even for low-risk, easily validated cases. D communicates uncertainty to users but does not protect downstream systems that automatically consume the response. Therefore, B treats model output as untrusted until verified to the level required by the application. Relevant Study Guide topics: output validation, grounding, factuality, confidence calibration, source verification, trust boundaries, and downstream safety.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 63,
+    "origNum": 64,
+    "domain": "Tools and MCPs",
+    "stem": "A teammate has asked you to explain when a Skill would be the right choice over an MCP server. The teammate is unsure how the two differ in practice when both can be reused across teams. How would you explain the distinction?",
+    "options": {
+      "A": "A Skill and an MCP server are equivalent extension mechanisms that the team can use interchangeably for any reusable capability that needs to be accessible across teams.",
+      "B": "A Skill is the older mechanism and an MCP server is the newer one, so the team should prefer an MCP server for any reusable capability that the team builds going forward.",
+      "C": "A Skill is preferable for cross-team reuse because it loads more efficiently than an MCP server during normal operation in the team's typical multi-team workloads.",
+      "D": "A Skill bundles prompts, scripts, and data into a package the model loads as a unit while an MCP server exposes resources, tools, and prompts through a standard client interface."
+    },
+    "answer": "D",
+    "explanation": "The supplied Claude Developer question explicitly identifies D . The two mechanisms solve different extension problems. A Skill is a reusable package of domain expertise and workflow guidance. Anthropic describes Agent Skills as modular, filesystem-based capabilities containing instructions, metadata, and optional supporting resources such as scripts and templates, which Claude can load when relevant. MCP, by contrast, defines a standardized mechanism for exposing external capabilities and context. Anthropic's MCP integration supports MCP tools and, through client-side helpers, MCP prompts and resources. This makes MCP appropriate when Claude must communicate with an external server or reusable service interface rather than simply load packaged expertise. Thus, Skills are appropriate for packaging repeatable instructions, procedures, scripts, templates, or domain knowledge. MCP servers are appropriate for exposing callable operations, external data resources, and shared service capabilities using the Model Context Protocol. A incorrectly treats them as interchangeable. B incorrectly describes the difference as merely generational. C invents a universal efficiency advantage that is not the architectural distinction. Relevant Claude Developer topics: Agent Construction, Agent Skills, MCP, reusable capabilities, resources, prompts, tools, extension architecture, and cross-team component reuse .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 64,
+    "origNum": 65,
+    "domain": "Applications and Integration",
+    "stem": "Your Claude application requests structured JSON output from the model. Most of the time the JSON is well- formed, but occasionally Claude returns malformed JSON that breaks downstream processing. How would you handle the malformed output?",
+    "options": {
+      "A": "Manually inspect every response before downstream processing so a human reviewer catches any malformed JSON before the application passes the response to downstream systems.",
+      "B": "Add output validation that parses Claude's response against the expected schema and treats malformed output as a recognized error path with retry or fallback handling.",
+      "C": "Switch to free-form text output so the application no longer depends on JSON parsing for any of the responses it sends to downstream systems during normal operation.",
+      "D": "Retry the same request repeatedly until valid JSON appears in the model's response, with the retry loop adding delay to the application's response time on affected requests."
+    },
+    "answer": "B",
+    "explanation": "Option B establishes a controlled boundary between probabilistic model output and deterministic downstream code. When structured data is machine-consumed, malformed JSON must be recognized as an explicit application error rather than allowed to propagate into parsers, databases, or other services. Anthropic's Structured Outputs documentation identifies malformed JSON, missing fields, inconsistent types, and schema violations as exactly the kinds of failures that can break downstream systems when unconstrained output is used. Current Claude capabilities can constrain responses using JSON Schema, and SDK helpers can provide parsing and validation. Even when an application uses an older or unconstrained generation path, it should parse against the expected schema, record validation failure, and enter a bounded recovery path such as retry, repair, fallback, or controlled rejection. A human review of every request is unscalable. C removes a useful structured interface instead of making it reliable. D performs uncontrolled blind retries and provides no schema-aware error handling or bounded fallback strategy. Therefore, B gives the application explicit failure semantics and protects downstream systems. Relevant Study Guide topics: structured output, JSON validation, schema enforcement, retries, fallback handling, defensive parsing, and downstream reliability.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 65,
+    "origNum": 66,
+    "domain": "Security and Safety",
+    "stem": "You are setting up a Claude application that requires API keys for several external services. What is the best way to store the keys?",
+    "options": {
+      "A": "Put the keys in the application's configuration file and check the configuration file into the team's repository alongside the rest of the source code.",
+      "B": "Store the keys in a secrets manager or environment-specific configuration that is not checked into source code, and load them at runtime.",
+      "C": "Use a single shared key across all external services, so any developer working on the application can find the keys easily during development.",
+      "D": "Email the keys to each developer as needed and have each developer paste the keys into their local environment when they begin working on the application's code."
+    },
+    "answer": "B",
+    "explanation": "Option B follows standard secrets-management practice and Anthropic's explicit guidance for API credentials. API keys are authentication secrets and should not be embedded in source code or committed to repositories. Anthropic's authentication documentation explicitly recommends storing API keys in a secrets manager, rotating them periodically, and revoking credentials suspected of compromise. Anthropic SDKs can load Claude credentials from environment variables such as ANTHROPIC_API_KEY, allowing the secret to be injected at runtime instead of compiled into the application. The same principle applies to external service credentials used by a Claude application. Development, staging, and production should normally receive independently scoped credentials through the deployment environment or secret-management infrastructure. A creates a high-probability credential leak because repository history can retain secrets even after a later deletion. C violates isolation and least privilege by sharing credentials across services and users. D uses email as an uncontrolled secret-distribution channel and creates inconsistent manual configuration. Therefore, B supplies credentials only at runtime while keeping them outside source control and enabling rotation and environment-specific access. Relevant Study Guide topics: APIkey management, secrets managers, environment configuration, credential rotation, least privilege, and secure configuration.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 66,
+    "origNum": 67,
+    "domain": "Claude Code",
+    "stem": "Your Claude agent's hooks are currently triggered for every action, which slows down the agent significantly even when actions pose no risk. The team wants to scope hooks more carefully. How would you scope the hooks?",
+    "options": {
+      "A": "Scope hooks to only the high-risk actions, such as destructive operations or sensitive data access, and remove hooks from low-risk actions to balance safety with performance.",
+      "B": "Disable all hooks while the team re-scopes them, treating the period of no hook enforcement as a temporary state during the re-scoping work.",
+      "C": "Disable the agent during peak hours so the hook overhead does not slow the application down during the busiest periods of the day across the application's operation.",
+      "D": "Replace hooks with system prompt instructions on the grounds that prompt instructions can produce the same enforcement effect that hooks produce on the agent's actions."
+    },
+    "answer": "A",
+    "explanation": "Option A correctly applies selective enforcement. Claude Code hooks can execute automatically at lifecycle events such as PreToolUse, and matchers or conditions can narrow exactly which operations trigger a hook. Anthropic's hook reference demonstrates this pattern by applying a PreToolUse hook specifically to destructive shell operations rather than indiscriminately processing every command. The documentation notes that if the matcher or conditional expression does not match, the handler is skipped, avoiding unnecessary process-spawn overhead. That architecture is particularly appropriate for costly or security-sensitive checks. High-risk events- destructive file operations, privileged commands, production changes, or access to sensitive resources-can receive deterministic pre-execution enforcement while routine lowrisk actions proceed without additional hook latency. B creates an avoidable period in which safeguards disappear entirely. C reduces application availability without addressing the actual source of overhead. D is technically weaker because system-prompt instructions influence model behavior but are not equivalent to deterministic lifecycle interception capable of blocking execution. Therefore, hooks should be scoped using event types, matchers, and conditions according to risk. Relevant Claude Developer topics are Claude Code hooks, agent construction, tool governance, deterministic controls, permission boundaries, safety/performance tradeoffs, and lifecycle interception.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 67,
+    "origNum": 68,
+    "domain": "Tools and MCPs",
+    "stem": "You are building an MCP server that exposes several internal data sources as MCP resources. The server needs to be deployed so multiple Claude applications can integrate with it. How would you approach the build and deployment?",
+    "options": {
+      "A": "Author the server with clearly defined resources, tools, and prompts, choose a communication pattern, and deploy to an accessible hosting environment.",
+      "B": "Build the MCP server with resource and tool definitions scoped to the first Claude application that needs it, and extend the definitions to additional applications as each integration is requested.",
+      "C": "Deploy the MCP server only on individual developer machines, with the Claude applications unable to reach the server outside each developer's machine.",
+      "D": "Bypass the MCP server and embed each data source directly in every Claude application that needs the data, with each application maintaining its own integration."
+    },
+    "answer": "A",
+    "explanation": "Option A correctly treats the MCP server as a reusable integration boundary rather than application-specific code. Model Context Protocol separates capability providers from consuming Claude applications by exposing standardized tools, resources, and prompts through an MCP-compatible interface. A shared server therefore needs explicit capability definitions, an appropriate transport or communication pattern, and a deployment location reachable by its intended clients. Anthropic's MCP documentation distinguishes remote HTTP-based integrations from local/client-managed connections. For remotely shared services, the server must be reachable from the consuming environment; client-side MCP helpers additionally support broader MCP capabilities such as resources and prompts. B unnecessarily couples the server design to the first consumer and encourages applicationspecific evolution of what should be a reusable service boundary. C prevents multiapplication deployment because only local developer sessions could reach the service. D abandons MCP entirely and recreates duplicated integrations in every consuming application . Thus, A provides the correct lifecycle: define the MCP contract, expose resources/tools/prompts appropriately, select the transport according to topology, deploy the service, and let multiple applications consume the standardized interface independently. Relevant Study Guide topics: MCP architecture, reusable services, tools, resources, prompts, transports, and deployment topology.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 68,
+    "origNum": 69,
+    "domain": "Security and Safety",
+    "stem": "Your Claude application receives untrusted input from external sources. The team is establishing how the application should treat this untrusted input. Untrusted input would be...",
+    "options": {
+      "A": "Validated and sanitized before being incorporated into prompts, and treated as data the model should not interpret as instructions.",
+      "B": "Treated identically to trusted input from internal sources, on the grounds that all input the application receives can be handled the same way.",
+      "C": "Routed through a separate Claude application with more lax security controls so the original application does not handle the untrusted input directly.",
+      "D": "Blocked entirely so the application accepts only trusted input, with no path for legitimate external input the application might process."
+    },
+    "answer": "A",
+    "explanation": "Option A is the appropriate trust-boundary treatment for external content. Untrusted text can contain malformed data, adversarial instructions, prompt-injection attempts, or content deliberately constructed to alter the agent's behavior. It should therefore be validated or screened before inclusion and clearly represented as untrusted data rather than authoritative application instructions. Anthropic's prompt-injection guidance distinguishes direct attacks from indirect prompt injection, where Claude processes third-party content such as webpages, emails, documents, or tool output containing hostile instructions. Anthropic recommends input validation and screening, least-privilege access, safe treatment of untrusted tool content, and screening content before Claude acts on it. Importantly, Anthropic notes that tool- result content is treated as untrusted data rather than as a reliable place for application instructions. B erases the trust distinction and exposes the application to instruction/data confusion. C introduces a deliberately weaker security boundary and does not sanitize the data. D prevents legitimate use cases unnecessarily; untrusted does not mean unusable-it means the data must be handled defensively. Therefore, A correctly combines validation with explicit trust separation. Relevant Study Guide topics: prompt injection, untrusted content, input validation, sanitization, data/instruction separation, least privilege, and defense in depth.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 69,
+    "origNum": 70,
+    "domain": "Model Selection and Optimization",
+    "stem": "Your Claude application's token costs have grown faster than expected. The team has not been tracking token usage by feature, so the team cannot identify which features are driving cost. The team is debating how to respond. How would you respond?",
+    "options": {
+      "A": "Tell the team that cost growth is unavoidable as the application scales and that no investigation will change the trajectory of the application's cost over the next several quarters.",
+      "B": "Switch every feature to the smallest model to cut cost broadly across the application during normal operation.",
+      "C": "Reduce token usage uniformly across all features by half, applying the cut evenly across the application during normal operation.",
+      "D": "Add token usage tracking by feature to the application's logging so the team can identify which features drive cost before recommending changes."
+    },
+    "answer": "D",
+    "explanation": "Option D follows the fundamental optimization rule of measuring before changing. Without feature-level usage telemetry, the team cannot know whether cost growth comes from request volume, long prompts, excessive outputs, low cache-hit rates, expensive models, agent loops, tool results, or one particularly inefficient workflow. Anthropic's Usage and Cost API exists specifically to provide granular historical usage and cost information. It supports token tracking and breakdowns by dimensions including model, workspace, service tier, API key, context window, and other usage characteristics. Anthropic describes this data as useful for monitoring, cost reconciliation, optimization, and determining whether system changes improve efficiency. B applies a model downgrade indiscriminately and may damage features whose quality requirements genuinely demand a stronger model. C similarly imposes an arbitrary token reduction without identifying where waste exists. A abandons cost management entirely. The correct lifecycle is instrument, establish a baseline, identify high-cost features, analyze why they are expensive, apply targeted optimizations, and measure again. Relevant Study Guide topics: observability, usage telemetry, cost attribution, token accounting, production monitoring, capacity planning, and evidence- driven optimization.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 70,
+    "origNum": 71,
+    "domain": "Agents and Workflows",
+    "stem": "You are reviewing an architectural diagram for a Claude-powered travel-booking system. The diagram shows a top-level component that interprets user requests and three subordinate components that handle flights, hotels, and ground transportation. The top-level component is responsible for routing each request, sequencing the subordinate components, and reconciling their outputs into a final itinerary. The diagram also shows that each subordinate component has its own tool list and own short conversation history that is not shared with the others. Which architectural pattern does this diagram most closely describe?",
+    "options": {
+      "A": "A manager and supervisor pattern with isolated context per subagent, where the top-level agent coordinates specialized subagents that each maintain their own conversation history and tool list.",
+      "B": "A manager and supervisor pattern with shared context, where the top-level agent and the subagents all share a single conversation history that grows as the request flows through the system.",
+      "C": "A pipeline pattern, where each component processes the user request in sequence and passes the full conversation history along with the request to the next component in the pipeline.",
+      "D": "A retrieval-augmented pattern, where the top-level component retrieves relevant context from the subordinate components' indexed data stores before generating each response."
+    },
+    "answer": "A",
+    "explanation": "The architecture is a manager/supervisor-or orchestrator/subagent-pattern with isolated subagent context. The defining characteristics are a coordinating top-level agent, specialized subordinate agents, delegated responsibilities, and distinct tool/context boundaries. The supervisor determines which specialist should act, sequences work where necessary, and integrates the specialists' outputs into the final result. Anthropic's published multi-agent research architecture uses this same structural principle. Its Research system employs an orchestrator-worker pattern in which a lead agent analyzes the task, creates specialized subagents, delegates separate research responsibilities, and consolidates their findings. Anthropic emphasizes that good delegation requires each subagent to receive a specific objective, task boundaries, expected output, and appropriate tools. The question additionally specifies that each travel specialist has its own conversation history and tool list. That eliminates B because context is explicitly not shared globally. C would involve fixed sequential processing rather than supervisor-directed specialization. D describes retrieval augmentation, not autonomous subordinate agents. Therefore, A precisely matches both the hierarchy and context-isolation characteristics described. The supplied examination set also marks A as the intended answer. Relevant topics: Agent Patterns, manager /supervisor architecture, orchestrator-worker systems, subagents, delegation, specialized tools, and context isolation.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 71,
+    "origNum": 72,
+    "domain": "Applications and Integration",
+    "stem": "You are building a Claude application that processes 10,000 customer emails overnight to extract structured data. The work is non-interactive, runs once daily, and has a flexible completion window of several hours. Which Claude API would you use?",
+    "options": {
+      "A": "The Batch API, which is designed for non-interactive workloads with flexible completion windows.",
+      "B": "The streaming responses API to process each email and return partial results to a database as the model generates them.",
+      "C": "The real-time Messages API, processing the emails one at a time sequentially to ensure consistent ordering of results.",
+      "D": "The real-time Messages API with concurrent requests to process the emails as fast as possible during the overnight window."
+    },
+    "answer": "A",
+    "explanation": "Option A is correct because the Message Batches API is designed for asynchronous, highvolume processing where results do not need to be returned interactively. Anthropic's API reference states that a Message Batch can contain many independent Messages requests and may take up to 24 hours to complete. That makes it appropriate for 10,000 overnight email-extraction jobs with a several-hour completion window. Streaming in B solves a different requirement: it exposes partial response events while a single request is being generated, which is valuable for interactive user experiences or longrunning synchronous requests, but it does not provide the workload-management advantages of a batch job. C processes items sequentially and unnecessarily sacrifices throughput. D can increase throughput with concurrent real-time calls, but it adds concurrency management and rate-limit pressure when the workload explicitly tolerates asynchronous completion. The batch design also lets each request carry a custom identifier so results can be matched back to source emails even if completion order differs. Therefore, A is the intended Claude API choice. Relevant Study Guide topics: Message Batches API, asynchronous processing, high-volume workloads, request correlation, throughput, and non-interactive application design.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 72,
+    "origNum": 73,
+    "domain": "Applications and Integration",
+    "stem": "Your Claude application's error handling currently logs every API error with the same severity level. The team wants to differentiate between errors that should page an on-call engineer and errors that should be logged for later review. How would you structure the error handling?",
+    "options": {
+      "A": "Page on every error, on the grounds that paging guarantees that no error is missed by the team during normal operation across the application's lifecycle.",
+      "B": "Disable logging for any error that does not page, treating non-paging errors as not worth recording for later review either.",
+      "C": "Categorize errors by severity based on impact and recoverability, then route each category to the appropriate channel for paging or logging.",
+      "D": "Log every error with the same severity, on the grounds that differentiating severity adds complexity that does not pay off in most application setups over time."
+    },
+    "answer": "C",
+    "explanation": "Option C is correct because operational error handling should distinguish failures by impact, urgency, and recoverability. Anthropic's API documentation already separates error conditions by type and documents different recovery behaviors. For example, transient connection failures, rate limits, and many 5xx errors are automatically retried by official SDKs with exponential backoff, while other failures require application correction or investigation. Treating all of those conditions as the same operational severity creates either alert fatigue or missed incidents. A production design should classify errors using criteria such as user impact, data integrity risk, security exposure, persistence after retry, affected request volume, and whether automatic recovery succeeds. High- severity failures that threaten service availability or correctness can page the on-call engineer. Recoverable or isolated failures can be logged with structured metadata, request IDs, and metrics for later review. Option A pages on everything and quickly makes alerts noisy. Option B destroys observability for non-paging errors. Option D preserves the original defect by assigning the same severity to every condition. Therefore, C follows sound Claude application operations. Relevant Study Guide topics: API errors, retries, observability, incident response, severity classification, structured logging, and production operations.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 73,
+    "origNum": 74,
+    "domain": "Agents and Workflows",
+    "stem": "Your agent is processing tasks that take 30 to 60 minutes to complete. Each task has welldefined intermediate checkpoints, and the team wants the agent to be able to resume from the most recent checkpoint if a process is interrupted. How would you implement this resumability?",
+    "options": {
+      "A": "Increase the agent's timeout to several hours so that interruptions become rare enough to ignore in practice.",
+      "B": "Apply a checkpointing pattern that persists the agent's intermediate state and reloads that state when resuming an interrupted task.",
+      "C": "Run two copies of the agent in parallel for every task and use whichever one finishes first as the source of truth.",
+      "D": "Restart the task from the beginning whenever a process is interrupted."
+    },
+    "answer": "B",
+    "explanation": "Option B is the correct fault-tolerance pattern for a long-running stateful workflow. A checkpoint captures enough durable execution state-completed steps, intermediate results, pending work, identifiers, and other necessary task state-to restart from a known consistent point rather than replaying the entire workflow after interruption. This pattern is consistent with Claude's current stateful agent architecture. Anthropic's Managed Agents documentation describes persistent sessions that preserve conversation history across interactions. When a session becomes idle, its sandbox can be checkpointed so filesystem and execution artifacts are available when work resumes. The certification concept is broader than that specific hosted implementation: long- running agent systems should externalize recoverable state at meaningful boundaries. A longer timeout does not protect against process crashes, infrastructure restarts, network failures, or deployment interruptions. C doubles resource consumption and creates consistency problems without providing deterministic recovery. D wastes completed work and may repeat external side effects. Therefore, B provides controlled resumability and minimizes repeated processing. Relevant Study Guide topics: checkpointing, persistent state, resumable workflows, long-running agents, fault tolerance, idempotency, and recovery architecture.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 74,
+    "origNum": 75,
+    "domain": "Security and Safety",
+    "stem": "Your Claude agent performs database operations. A recent incident occurred where the agent ran a destructive query that affected production data. The team wants to add deterministic controls to prevent similar incidents. How would you prevent similar incidents?",
+    "options": {
+      "A": "Run the agent only during business hours when humans are available to monitor its activity, treating the schedule as the primary control mechanism for destructive operations.",
+      "B": "Add Claude hooks that intercept database operations and apply deterministic checks, such as blocking destructive queries or requiring approval, before the queries execute.",
+      "C": "Switch to a higher-capability Claude model on the grounds that a more capable model is less likely to run destructive queries during normal operation across all requests.",
+      "D": "Add a system prompt instruction telling the agent to be careful with database operations on every request the application handles during normal operation across all incoming traffic."
+    },
+    "answer": "B",
+    "explanation": "Option B is correct because destructive production operations require deterministic enforcement outside the model's probabilistic reasoning. Claude Code hooks can intercept lifecycle events before tool execution and explicitly allow, deny, or request further handling based on concrete rules. Anthropic's hooks documentation provides this exact security pattern. A PreToolUse hook can inspect a proposed command before execution and return a blocking decision. Anthropic's example demonstrates blocking destructive operations such as drop table, while other commands proceed normally. That mechanism can be adapted to database controls: block DROP, destructive DELETE, unauthorized schema modifications, or production writes; require explicit approval for highrisk operations; and allow read- only or known-safe queries automatically. A merely increases the probability that someone might notice an unsafe operation and does not prevent execution. C assumes model capability can replace access controls, which is an unacceptable safety boundary. D is useful behavioral guidance but remains probabilistic and cannot guarantee prevention. Therefore, B creates a deterministic control between model intent and side-effect execution. Relevant Study Guide topics: Claude hooks, PreToolUse, tool governance, deterministic enforcement, approval gates, least privilege, and destructive-operation protection.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 75,
+    "origNum": 76,
+    "domain": "Security and Safety",
+    "stem": "You are designing a Claude application that processes user-submitted text. Some of that text could include sensitive information such as account numbers or passwords that the application should not send to Claude. How would you design the application?",
+    "options": {
+      "A": "Define the application boundary explicitly, identify what content can leave the boundary for Claude, and add filtering or redaction at the boundary.",
+      "B": "Add a prompt instruction in the system prompt specifying the categories of sensitive information Claude should disregard when processing user-submitted text.",
+      "C": "Log all user-submitted text before it is sent to Claude and review the logs periodically to identify whether sensitive information is reaching the model.",
+      "D": "Apply filtering at the boundary for the most commonly observed sensitive data patterns and expand coverage to additional patterns based on findings from production monitoring."
+    },
+    "answer": "A",
+    "explanation": "Option A is correct because sensitive-data protection must occur before prohibited information crosses the application's trust boundary. If account numbers, passwords, or other secrets must not be sent to Claude, asking Claude to \"ignore\" those values after transmission does not satisfy the requirement. The application must determine which data is permitted to leave its controlled environment and transform or reject prohibited content before constructing the Claude request. This principle is consistent with Anthropic's defense-in-depth guidance. Anthropic recommends input screening, limiting Claude's access to sensitive information, and applying least privilege so the model receives only information necessary for the task. B is fundamentally too late: the sensitive information has already been transmitted to the model context before the system instruction can influence behavior. C is worse because logging can create an additional store containing the sensitive information and only detects exposure after it occurs. D implements some boundary filtering but deliberately leaves coverage incomplete until production incidents reveal additional patterns. Therefore, A requires the boundary and its permitted data flows to be defined first, then enforced comprehensively through filtering, redaction, tokenization, or rejection. Relevant Study Guide topics: application boundaries, data minimization, sensitive-data handling, filtering, redaction, least privilege, and privacy-preserving design.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 76,
+    "origNum": 77,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "A teammate has submitted a pull request that adds a Claude-powered feature to your service. The code works, but the prompt and model selection are hard-coded inline, error handling is missing, and there are no tests for the integration. What would you request during code review?",
+    "options": {
+      "A": "Approve the pull request as-is, on the grounds that the feature works in the happy path and the missing pieces can be added in follow-up commits.",
+      "B": "Approve the pull request and add the missing pieces yourself in a follow-up commit so the teammate can move on to other work immediately.",
+      "C": "Request changes that move prompt and model configuration to a configurable location and add tests, treating the missing error handling as a follow-up release item.",
+      "D": "Request changes that move prompt and model configuration to a configurable location, add error handling for Claude API failures, and add tests for the integration."
+    },
+    "answer": "D",
+    "explanation": "D is the only option that addresses all three identified production-readiness defects. The supplied Claude Developer item explicitly selects D. A functioning happy path is insufficient for a maintainable Claude integration. Prompt and model selection are configuration concerns that will change as prompts are evaluated, model versions evolve, or environments require different behavior. They should therefore be separated from unrelated business logic rather than scattered as inline constants. Claude API failures must also be handled deliberately. Anthropic documents typed SDK exceptions and defined HTTP error categories, including invalid requests, authentication failures, rate limits, server errors, overload, and timeouts. The official SDKs additionally retry appropriate transient failures. Tests are required to verify the integration boundary, including successful behavior, malformed or unexpected responses, API error handling, and critical user workflows. Approving code without those controls pushes known reliability debt directly into production. A and B knowingly merge incomplete production behavior. C improves configuration and test coverage but leaves a known API-failure path unhandled. Relevant Claude Developer topics: SW Eng Foundations, code review, separation of configuration, error handling, integration testing, API resilience, maintainability, and production readiness .",
+    "docUpdate2026": null
+  }
+]

@@ -1,0 +1,293 @@
+[
+  {
+    "id": 1,
+    "origNum": 1,
+    "domain": "Prompt and Context Engineering",
+    "stem": "A teammate has asked you to explain the difference between context engineering and prompt engineering. They have heard the terms used interchangeably and are unsure how each applies to a Claude application that processes long-running multi-step tasks. How would you describe the distinction?",
+    "options": {
+      "A": "Prompt engineering focuses on the model's response, while context engineering focuses on the user's input across many sessions in a long-running multi-step Claude application.",
+      "B": "Prompt engineering is the older term for prompt design, while context engineering is the newer term that has replaced it in modern Claude applications across the industry.",
+      "C": "Prompt engineering shapes individual prompts for specific outputs, while context engineering manages how content flows across turns and steps and takes steps to keep relevant state visible.",
+      "D": "Prompt engineering and context engineering each address content the team gives Claude, but the team can group them under a single workflow because the practices use overlapping techniques."
+    },
+    "answer": "C",
+    "explanation": "Option C accurately captures Anthropic's distinction. Prompt engineering primarily concerns how instructions are written, structured, and organized to obtain the desired behavior from a particular model invocation. Techniques include explicit instructions, examples, roles, XML structure, output requirements, and task- specific prompt construction. Context engineering operates at a broader architectural level: it determines which information should actually be present in the model's context at each inference step. Anthropic defines prompt engineering as methods for writing and organizing LLM instructions, whereas context engineering encompasses strategies for curating and maintaining the optimal set of tokens during inference. For long-running agents, context can contain system instructions, tools, MCP resources, retrieved documents, prior messages, tool results, summaries, and memory. This distinction matters because multi-step agents continuously generate new state. Effective systems may prune obsolete results, retrieve information just in time, compact earlier conversation history, isolate subagent contexts, or store persistent state externally. B is incorrect because context engineering has not simply replaced prompt engineering; the two operate at different scopes. A defines context too narrowly, and D obscures an important architectural distinction. Therefore, C correctly represents Claude Developer coverage of prompt engineering versus context engineering, context curation, agent state, long-horizon workflows, and contextwindow optimization.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 2,
+    "origNum": 2,
+    "domain": "Prompt and Context Engineering",
+    "stem": "You are starting a new Claude application and have a small set of well-labeled examples that demonstrate the desired output format. You want to use these examples to guide Claude's behavior. How would you guide the application's behavior?",
+    "options": {
+      "A": "Use multi-shot prompting by including the labeled examples in the prompt so Claude can match the desired output format on each request.",
+      "B": "Use zero-shot prompting and rely on the model's general capability to produce the desired output format consistently across all incoming requests.",
+      "C": "Embed the examples in a database and retrieve them at runtime as reference material for the team.",
+      "D": "Train a custom model on the labeled examples before deployment so that the application does not need to include the examples in any prompt during operation."
+    },
+    "answer": "A",
+    "explanation": "The supplied examination set identifies A as correct. A small collection of high-quality labeled examples is ideally suited to few-shot or multishot prompting . The examples demonstrate concretely what acceptable input/output behavior looks like, allowing Claude to infer formatting, structure, tone, and task-specific conventions without requiring model retraining. Anthropic's official prompting guidance states that examples are among the most reliable ways to steer Claude's output format, tone, and structure. It recommends using relevant, diverse examples and clearly separating them from the surrounding instructions. Anthropic currently recommends approximately three to five examples where practical and suggests XML structures such as <examples> and <example> to make prompt organization explicit. B discards useful supervision by relying exclusively on zero-shot behavior. C is unnecessary for a small fixed set and does not ensure those examples are actually visible to Claude unless additional retrieval logic is created. D introduces unnecessary training complexity for a behavior that prompting already addresses efficiently. Therefore, A provides the lowest-complexity, highest-leverage solution. Relevant Claude Developer topics: Agent Construction, multishot prompting, few-shot learning, labeled examples, prompt design, output formatting, behavioral steering, and prompt evaluation .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 3,
+    "origNum": 3,
+    "domain": "Prompt and Context Engineering",
+    "stem": "Your Claude application has multi-step workflows where each step's output is needed only briefly before the agent moves on. The cumulative tool output is filling the context window with content that is no longer relevant. How would you handle the accumulating tool output?",
+    "options": {
+      "A": "Apply tool output pruning to remove tool outputs that are no longer needed by later steps in the workflow.",
+      "B": "Apply prompt caching to the accumulated tool outputs so the application does not re-pay for the older content on each subsequent step.",
+      "C": "Switch to a smaller Claude model that processes context more efficiently and treat any quality loss as a tradeoff for the cost reduction.",
+      "D": "Keep every tool output in the context indefinitely so the agent has the full record of every step it has executed during the workflow."
+    },
+    "answer": "A",
+    "explanation": "Option A applies the correct context-engineering strategy: remove stale tool results once they no longer contribute useful information to subsequent reasoning. Agentic workflows frequently accumulate search results, file contents, API responses, and intermediate artifacts. Keeping all of them indefinitely consumes the finite context window, raises token cost, and can reduce model focus by introducing low-value information. Anthropic specifically documents tool result clearing for this situation. Context Editing can remove older tool results when the conversation grows, while preserving recent interactions and optionally retaining tools whose results must remain available. Anthropic describes old tool outputs such as retrieved files or search results as candidates for clearing after Claude has processed them. Prompt caching in B solves a different problem: it can lower cost and latency for repeated static prompt prefixes, but cached tokens still constitute context and therefore do not eliminate context-window pressure. C changes model capability without solving the architectural cause. D maximizes context pollution. The correct architecture is therefore to preserve high-signal state while pruning ephemeral intermediate outputs. This aligns with Claude Developer coverage of context engineering, long-running agents, context- window management, tool-result clearing, and efficient agent state management. Anthropic's broader context- engineering guidance likewise emphasizes curating the smallest high-signal context necessary for successful inference.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 4,
+    "origNum": 4,
+    "domain": "Security and Safety",
+    "stem": "Your Claude application's API keys are stored in a secrets manager. The team is debating whether the same key should be used in development, staging, and production environments. How would you handle the keys across environments?",
+    "options": {
+      "A": "Use distinct keys for each environment so a compromise in one environment does not affect the others during normal operation across the application's lifecycle.",
+      "B": "Rotate the same key across environments at random intervals on the grounds that random rotation provides isolation between environments without requiring distinct keys.",
+      "C": "Use the same key across all environments for simplicity and treat the propagation of any compromise as a known operational tradeoff for the team's key management approach.",
+      "D": "Use a single development key everywhere on the grounds that production keys are too risky to deploy across the application's three environments during normal operation."
+    },
+    "answer": "A",
+    "explanation": "Option A provides proper environment isolation and credential blast-radius control. Development, staging, and production represent different trust boundaries and should not share the same API credential. If a development machine, CI job, or staging service is compromised, a distinct credential prevents the attacker from automatically gaining the same access to production. Anthropic's official workspace documentation explicitly recommends using separate workspaces for development, staging, and production. Workspaces can have their own API keys, members, resource limits, and usage tracking, and keys can be scoped to a specific workspace. Anthropic's authentication guidance also instructs developers to store API keys in a secrets manager, rotate them periodically, revoke suspected compromised keys, and use workspaces to scope credentials by project or environment. B confuses rotation with isolation: rotating a credential that remains shared across all environments does not create independent security boundaries. C deliberately increases blast radius. D merely substitutes one globally shared key for another and therefore has the same architectural flaw. The supplied exam source marks A as correct. Relevant topics: Config Management, secrets management, API-key scoping, environment isolation, credential rotation, workspaces, least privilege, and production security.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 5,
+    "origNum": 5,
+    "domain": "Claude Code",
+    "stem": "A teammate has asked how to extend Claude Code with a custom Skill that the team can invoke during sessions. The Skill consists of a set of instructions and a few support scripts the team wants Claude to be able to call when the Skill is loaded. Where is the right place to define the Skill?",
+    "options": {
+      "A": "Define the Skill as a long inline instruction at the top of every CLAUDE.md file in the team's repositories so Claude has access to it on every session.",
+      "B": "Define the Skill inside the application's source code as a regular library module and call it from the application code instead of from Claude Code.",
+      "C": "Define the Skill in a Skills directory recognized by Claude Code, where Claude can discover and load it during sessions for the team's repositories.",
+      "D": "Define the Skill in a personal scratch directory on each developer's machine and load it manually before each Claude Code session that needs it."
+    },
+    "answer": "C",
+    "explanation": "Option C matches Claude Code's documented Skill architecture. Agent Skills are filesystembased extension artifacts rather than ordinary application modules or repeated prompt fragments. A Skill is represented by a directory containing a required SKILL.md file and can include optional supporting scripts, templates, examples, and reference material. Anthropic documents project Skills under .claude/skills/ < skill-name > /SKILL.md. Projectlevel Skills can be shared through Git and automatically discovered when Claude Code loads project settings. Supporting scripts can reside alongside the Skill and be referenced from SKILL.md. A incorrectly embeds reusable procedural material into every CLAUDE.md file, creating duplication and loading instructions even when they are irrelevant. B creates a conventional source-code library but does not register a Claude Code Skill. D makes the capability dependent on undocumented, developer-specific setup and undermines team reuse. Therefore, C uses the extension mechanism specifically designed for discoverable, reusable Claude capabilities. Relevant Study Guide topics: Agent Skills, .claude/skills, SKILL.md, supporting resources, filesystem discovery, project-level configuration, and reusable Claude Code capabilities.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 6,
+    "origNum": 6,
+    "domain": "Claude Code",
+    "stem": "You are configuring Claude Code for a new project. The team needs to set permissions, default model selections, and environment-specific behavior at the project level so the configuration is consistent across all developers working on the repository. The Claude Code mechanism you would use is...",
+    "options": {
+      "A": "A shared spreadsheet that lists configuration values for team members to reference and update by hand as the project evolves.",
+      "B": "Environment variables that each developer sets on their own machine when working with Claude Code on the project.",
+      "C": "A system prompt embedded in every Claude Code conversation by each developer at the start of every session in the project.",
+      "D": "The settings.json file, scoped at the project level so the configuration applies consistently across developers and persists with the repository."
+    },
+    "answer": "D",
+    "explanation": "D is directly aligned with Claude Code's configuration model. The supplied exam source marks D . Anthropic documents settings.json as the official mechanism for configuring Claude Code through hierarchical scopes. Shared project configuration is stored in .claude/settings.json , which is intended to be checked into source control and shared with the team. Project settings provide consistent repository-level behavior while still participating in Claude Code's configuration precedence. They can configure permissions, environment variables, tool behavior, and other supported project policies. Claude Code additionally distinguishes shared project settings from .claude/settings.local.json, which is intentionally excluded from source control and is suitable for developer-specific experimentation or machine-local overrides. A spreadsheet provides documentation but no executable configuration enforcement. B allows every developer's configuration to diverge and is appropriate only for values that genuinely belong to the local environment. C requires manual repetition and cannot reliably establish repository-wide policy. Therefore, shared project settings.json is the appropriate configuration-as-code mechanism. Relevant Claude Developer topics: Config Management, Claude Code configuration, settings scopes, project settings, permissions, environment configuration, team consistency, and source-controlled configuration .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 7,
+    "origNum": 7,
+    "domain": "Agents and Workflows",
+    "stem": "You are designing an agent that handles a multi-step research task. You want the agent to break the task into smaller pieces, hand each piece to a focused subagent, and consolidate the results. The agent pattern you would apply is...",
+    "options": {
+      "A": "An orchestrator and subagent pattern with specialized subagents assigned to each subtask.",
+      "B": "A memory pattern that stores the entire research history in advance, before any subtask begins execution.",
+      "C": "A context-window pruning pattern that drops each subtask's content after the agent moves on.",
+      "D": "A single tool-use loop that includes every tool the agent might need across all subtasks."
+    },
+    "answer": "A",
+    "explanation": "The supplied Claude Developer source explicitly marks A . The scenario contains the defining elements of an orchestrator/subagent architecture : decomposition of a larger objective, delegation of independent subtasks to specialized workers, and aggregation of their outputs by a coordinating agent. This architecture is appropriate when subtasks can be performed with focused context or specialized tools. Instead of forcing one agent to carry every intermediate detail, the orchestrator can formulate assignments, launch suitable subagents, receive focused summaries, and synthesize the final research output. Option B stores full history in advance without addressing task decomposition. Option C discards subtask results after moving on instead of consolidating them. Option D forces a single tool-use loop to carry every tool and intermediate detail in one overloaded context window. Therefore, A provides the cleanest orchestrator/subagent decomposition and synthesis pattern. Relevant Claude Developer topics: Agent Patterns, orchestrator/subagent architecture, delegation, context isolation, and result synthesis.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 8,
+    "origNum": 8,
+    "domain": "Prompt and Context Engineering",
+    "stem": "Your team is debating how to manage the prompts used in your Claude application. Some prompts are checked into the code repository, some live in a separate configuration file, and some are constructed inline at runtime. The result is inconsistent, and a recent prompt change went out without code review. What steps would you take?",
+    "options": {
+      "A": "Move all prompts out of version control to a separate spreadsheet that team members can edit freely as the application evolves over time.",
+      "B": "Move all prompts to inline runtime construction so the team can update them quickly through a streamlined process outside the standard code review workflow.",
+      "C": "Establish a single source of truth for prompts but keep change review optional, allowing developers to update prompts directly when changes are urgent.",
+      "D": "Establish a single source of truth for prompts, version-control them alongside code, and require code review for prompt changes."
+    },
+    "answer": "D",
+    "explanation": "Option D treats prompts as production configuration and executable application behavior rather than informal text. A prompt modification can change output format, tool-selection behavior, policy enforcement, downstream compatibility, token usage, or model quality just as materially as an ordinary source-code change. Consequently, prompt changes need traceability, review, testing, and rollback. A single source of truth prevents different application paths from silently using inconsistent prompt versions. Version control provides an immutable history showing who changed the prompt, what changed, and which application release used it. Pull-request review enables peer assessment and automated evaluation before deployment. The same configuration-as-code principle appears throughout Claude Code's project configuration model, where shared project configuration is designed to live with version-controlled project artifacts. A removes governance and creates an uncontrolled external state. B increases hidden runtime behavior and bypasses normal review. C solves fragmentation but leaves the exact governance failure described in the scenario-the ability to ship prompt changes without review. Therefore, D provides reproducibility and controlled change management. Relevant Study Guide topics: prompt versioning, configuration management, source control, change review, reproducibility, regression testing, and rollback.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 9,
+    "origNum": 9,
+    "domain": "Agents and Workflows",
+    "stem": "A team has deployed a multi-agent system in which a primary agent decomposes user requests and delegates subtasks to three specialized subagents: one for data retrieval, one for analysis, and one for report generation. In production, the team observes that subagents are making redundant tool calls, occasionally exceeding token budgets, and sometimes producing outputs that contradict each other - all of which the primary agent passes along without catching. What is the most appropriate way to address these failures?",
+    "options": {
+      "A": "Add retry logic to each subagent so that when a tool call fails, the subagent retries automatically before escalating - and configure each subagent to log its tool calls and outputs to a shared trace so the team can audit redundancy and contradictions after the fact.",
+      "B": "Give each subagent read access to the other subagents' outputs so they can identify and resolve contradictions without routing back through the primary agent.",
+      "C": "Strengthen the primary agent's management layer to enforce per-subagent tool budgets, validate outputs against a defined schema before passing them forward, and establish explicit handoff contracts between stages.",
+      "D": "Collapse the three subagents into a single large-context model call that handles retrieval, analysis, and generation in one pass."
+    },
+    "answer": "C",
+    "explanation": "C addresses the failures at the correct architectural layer: orchestration and supervision . The supplied exam item identifies C as correct. The primary agent is responsible not merely for forwarding subordinate output but for governing delegation, resource usage, stage boundaries, and result quality. Anthropic's current guidance recommends explicit control over subagent use because excessive delegation multiplies latency and cost. Its documentation specifically supports deterministic limits on subagent spawning and SDK budget controls such as max_budget_usd. Tool contracts can also use defined input schemas and strict validation so malformed data cannot silently propagate between processing stages. Explicit handoff contracts are equally important. Retrieval should provide an agreed structure to analysis; analysis should provide validated findings to report generation; and the manager should reject, retry, reconcile, or escalate outputs that violate those contracts. A improves observability but mainly detects problems after they occur. B destroys context isolation and can create additional coupling. D abandons useful specialization instead of correcting deficient supervision. Relevant Claude Developer topics: Agent Patterns, orchestrator/subagent architecture, delegation, budgets, handoff contracts, schema validation, output reconciliation, and multiagent governance .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 10,
+    "origNum": 10,
+    "domain": "Tools and MCPs",
+    "stem": "Your team is choosing how to add a capability to a Claude application. You want to apply the appropriate option, whether built-in tool, custom tool, Skill, or MCP server, based on the use case. You would choose the option that...",
+    "options": {
+      "A": "Is the most familiar to the team based on prior experience with similar capabilities.",
+      "B": "Is the newest available option among built-in tools, custom tools, Skills, and MCP servers.",
+      "C": "Is the easiest to build given the team's current development tools and workflows.",
+      "D": "Matches the use case's scope, reuse needs, and integration context."
+    },
+    "answer": "D",
+    "explanation": "Option D reflects the correct architecture-selection principle: extension mechanisms should be selected according to what the capability must accomplish rather than familiarity, novelty, or implementation convenience. Anthropic explicitly distinguishes Claude extension mechanisms by purpose. Built-in tools cover common capabilities already supported by the platform. Custom tools expose application-specific callable operations through defined schemas. Skills package reusable knowledge, instructions, and workflows. MCP connects Claude to external systems, APIs, databases, and services through a standardized protocol. The decision therefore depends on scope and integration boundaries. A reusable procedural workflow may belong in a Skill; access to an external enterprise system may warrant MCP; a narrowly application-specific operation can be a custom tool; and a built-in tool should generally be preferred when it already satisfies the requirement. A makes prior team experience the architectural criterion rather than requirements. B assumes newer technology is inherently better. C optimizes implementation convenience without considering maintainability, interoperability, or reuse. Therefore, D is the appropriate selection rule. Relevant Study Guide topics: built-in tools, custom tools, Skills, MCP, extension architecture, reuse boundaries, and capability selection.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 11,
+    "origNum": 11,
+    "domain": "Applications and Integration",
+    "stem": "You are designing a Claude application that will require structured JSON output for downstream processing. The output schema is well-defined, and downstream systems will reject malformed JSON.",
+    "options": {
+      "A": "Structure the prompt to request output in a schema that is described in plain English, with downstream systems parsing whatever shape Claude produces.",
+      "B": "Define a clear schema and structure the prompt to request output in that schema, with downstream systems handling any validation needed.",
+      "C": "Define a clear schema, structure the prompt to request output in that schema, and validate Claude's output against the schema before passing it downstream.",
+      "D": "Avoid structured output and use free-form text everywhere instead, on the grounds that free-form text is more flexible and handles edge cases better than structured schemas."
+    },
+    "answer": "C",
+    "explanation": "Option C establishes the strongest application boundary between probabilistic model generation and deterministic downstream processing. When another component requires JSON with a known contract, the application should explicitly define the expected structure and ensure that model output conforms to it before downstream execution. Anthropic's current Structured Outputs guidance states that structured outputs constrain responses to a specific schema and are intended to provide valid, parseable data for downstream processing. The current Claude API supports JSON Schema through output_config.format, while SDK helpers can additionally parse and validate returned data. The underlying engineering principle remains the same even when structured-output enforcement is unavailable: never allow unvalidated model-generated structures to become trusted machine input. Option A provides insufficient contractual control. Option B defines the schema but pushes validation too late, increasing the probability that malformed or semantically invalid data reaches dependent components. Option D sacrifices machine reliability entirely. Therefore, C correctly combines schema specification, explicit format guidance, and validation. This corresponds to Claude Developer topics covering structured outputs, defensive application design, schema validation, and reliable model-to-system interfaces. The question and options are reproduced from the supplied examination set.",
+    "docUpdate2026": {
+      "en": "Anthropic 2026 Docs Update: Use Structured Outputs (output_config.format with type: \"json_schema\") for constrained decoding so Claude is mathematically guaranteed to follow your schema.",
+      "vi": "Cập nhật Docs 2026: API hiện hỗ trợ Structured Outputs (output_config.format với json_schema) dùng constrained decoding để đảm bảo đầu ra khớp 100% JSON Schema."
+    }
+  },
+  {
+    "id": 12,
+    "origNum": 12,
+    "domain": "Prompt and Context Engineering",
+    "stem": "Your Claude application has been running for several conversation turns, and you notice the model occasionally references information that was discussed many turns ago but is no longer relevant. You suspect context drift is causing the model to weight stale content too heavily. How would you address the drift?",
+    "options": {
+      "A": "Increase the context window size so all turns of the conversation remain visible to the model in full detail.",
+      "B": "Reset the conversation after every turn so the model loses all prior turns when generating a response.",
+      "C": "Apply compaction to summarize older portions of the conversation so the gist remains while the specifics carry less weight.",
+      "D": "Truncate the conversation so the model sees only the most recent turn during each subsequent response."
+    },
+    "answer": "C",
+    "explanation": "Option C applies the appropriate context-management technique. The issue is not simply whether the older conversation can physically fit into the context window; it is that stale details remain prominent enough to interfere with the model's current task. Effective context engineering optimizes signal quality, not merely maximum token retention. Anthropic's context-editing documentation describes compaction as summarizing accumulated history and replacing the full history with a structured summary when context becomes large. This preserves important task state while substantially reducing low-value detail that can distract later reasoning. A retains precisely the stale material producing the problem and therefore does not address context drift. B destroys all useful continuity between turns, including valid goals, decisions, and intermediate state. D is similarly excessive because limiting Claude to only the latest turn discards information that may still be required. Compaction provides the correct middle ground: retain durable conclusions, current objectives, unresolved issues, and other high-signal state while compressing obsolete conversational detail. Relevant Study Guide topics: context engineering, compaction, conversation history, long-running agents, stale context, context drift, and high-signal state preservation.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 13,
+    "origNum": 13,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "A Claude application that worked well in testing is now occasionally returning outputs that mention information not present in the input. The development team initially assumed the model was hallucinating, so they asked you to troubleshoot. What would you do first?",
+    "options": {
+      "A": "Examine production traces to identify whether the issue is hallucination by the model, context loss, prompt injection, or another failure mode before recommending a fix.",
+      "B": "Replace the current model with a larger one to reduce the chance of hallucination, on the grounds that larger models tend to hallucinate less in typical applications.",
+      "C": "Apply a retrieval-augmented generation pattern to ground the responses in source content before any further investigation of the production traces.",
+      "D": "Add a system prompt instruction telling the model not to invent information, on the grounds that prompt-level instructions are the fastest fix for hallucination concerns."
+    },
+    "answer": "A",
+    "explanation": "Option A follows disciplined production debugging: diagnose the actual failure mode before changing architecture or prompts. An output containing unsupported information might indeed be hallucination, but similar symptoms can result from stale conversation state, incorrect retrieval, unexpected tool output, prompt injection, incorrect request construction, or mismatched model/configuration versions. A production trace should capture the user input, system instructions, relevant conversation history, retrieved content, tool calls and results, model/version, request parameters, response, and identifiers necessary to compare successful and failing cases. This establishes whether the model invented a fact or whether that fact entered context through another path. B changes the model before establishing causality. C may eventually be useful if the confirmed problem is insufficient grounding, but implementing RAG before diagnosis can hide rather than explain the defect. D similarly changes prompting before verifying that prompt behavior is responsible. The engineering sequence should be observe, reproduce, classify the failure, form a hypothesis, apply a targeted correction, and validate the correction with evaluations. Relevant Study Guide topics: production troubleshooting, observability, tracing, hallucination analysis, prompt injection, context failures, regression diagnosis, and lifecycle monitoring.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 14,
+    "origNum": 14,
+    "domain": "Agents and Workflows",
+    "stem": "You are designing a Claude application that maintains user sessions across multi-turn conversations. The product team has asked how the application will handle session lifecycle: when sessions should expire, how state is reset, and how the application avoids carrying stale context into new conversations. How would you design session lifecycle?",
+    "options": {
+      "A": "Define explicit session expiration rules, state reset triggers, and rules for starting fresh sessions so stale context does not leak into new conversations.",
+      "B": "Define a single short session timeout that applies across all conversations and treat the timeout as the application's complete session lifecycle mechanism.",
+      "C": "Define explicit session expiration rules but rely on users to start new conversations when they want fresh context, with no automatic reset triggers in the application.",
+      "D": "Define state reset triggers tied to specific application events but apply them across all sessions globally, with no per-session expiration rules."
+    },
+    "answer": "A",
+    "explanation": "A is the correct lifecycle architecture. The supplied Claude Certified Developer Foundations item explicitly selects A . A session is a state boundary, so its lifecycle must define when accumulated conversation state remains valid and when that state must be discarded. Anthropic's Managed Agents documentation establishes that a session maintains conversation history across multiple interactions and provides explicit session operations including creation, update, archive, and deletion. A therefore addresses all three required controls: expiration , reset , and fresh-session creation . Expiration prevents indefinitely retained conversational state. Reset triggers allow the application to clear state when events such as logout, workflow completion, tenant switching, or explicit user reset occur. Fresh-session rules prevent context belonging to an earlier task from influencing a logically unrelated conversation. B relies exclusively on timeout and does not cover event-driven resets. C places lifecycle correctness on users instead of the application. D applies global reset behavior and omits independent per-session expiration semantics. Relevant Claude Developer topics: Agent Architecture, session lifecycle, multi-turn state, context boundaries, state reset, stale-context prevention, and session management .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 15,
+    "origNum": 15,
+    "domain": "Model Selection and Optimization",
+    "stem": "The product team has asked you to choose a Claude model for a new feature. The team has provided functional requirements but has not specified performance, cost, or quality targets. The team's product manager says, \"Use whatever model gives us the best results.\" How would you respond?",
+    "options": {
+      "A": "Ask the product team to specify quality, latency, and cost targets, then select the model whose tradeoffs best fit those targets.",
+      "B": "Run every Claude model on a representative sample and pick whichever scores best on a generic benchmark.",
+      "C": "Choose a mid-tier model and ship the feature, because mid-tier models work for most use cases without specified targets.",
+      "D": "Choose the largest, highest-capability Claude model, on the grounds that \"best results\" is most likely to mean highest quality."
+    },
+    "answer": "A",
+    "explanation": "Option A is correct because model selection requires measurable non-functional requirements, not an undefined objective such as \"best.\" Anthropic's model-selection guidance explicitly frames the decision around capabilities, speed, and cost and recommends identifying those requirements before narrowing the candidate models. \"Quality\" must also be translated into task-specific success criteria-for example classification accuracy, extraction correctness, acceptable false-positive rate, or human preference. Latency may be constrained by an interactive SLA, and cost may be defined per request, per user, or per completed task. Once those thresholds exist, representative evaluations can compare candidate models using the actual prompts and data. B uses a generic benchmark that may not correlate with the application's workload. C chooses a model tier without requirements or evidence. D optimizes only for raw capability and ignores latency and cost, potentially producing an unnecessarily expensive architecture. Thus, requirements definition precedes technology selection. Relevant Study Guide topics: Understanding Reqs, functional versus non-functional requirements, quality thresholds, latency budgets, cost constraints, acceptance criteria, workload-specific evaluation, and model-selection tradeoffs.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 16,
+    "origNum": 16,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "Your team's Claude application has been in production for a year, and the team has decided to formalize its testing strategy. Currently, the team writes ad-hoc tests for individual features but has no overall testing approach. What testing approach would you formalize?",
+    "options": {
+      "A": "Adopt a test-driven development practice where unit tests are written before each feature is implemented and must pass before code is merged.",
+      "B": "Define unit tests for individual functions, integration tests for the Claude integration, and end-to-end tests for critical user flows, applied consistently across the codebase.",
+      "C": "Continue writing ad-hoc tests as features ship and introduce a peer review step to ensure each test adequately covers the feature being released.",
+      "D": "Define a single testing approach that uses end-to-end tests and apply it consistently across all new features as they are added to the codebase."
+    },
+    "answer": "B",
+    "explanation": "Option B establishes a layered testing strategy rather than relying on a single testing granularity. Unit tests validate deterministic functions and isolated components quickly. Integration tests verify boundaries between application code and Claude-related components such as API clients, tool execution, parsing, persistence, and error handling. End-to-end tests then validate the most important user workflows across the complete application stack. This separation is particularly useful for Claude applications because deterministic software failures and probabilistic model-quality failures should not be treated identically. Anthropic's evaluation guidance recommends defining specific, measurable success criteria and constructing representative test cases to determine whether model behavior meets those criteria. These evaluations complement conventional software tests rather than replacing them. A focuses exclusively on test-driven development; TDD can be valuable but does not define all required test levels. C preserves the existing ad-hoc methodology rather than establishing a repeatable quality strategy. D overuses expensive and slower end-to-end tests while omitting the faster diagnostic value of unit and integration tests. The supplied exam source marks B as correct. Relevant topics: SW Eng Foundations, test strategy, unit testing, integration testing, end-to-end testing, Claude evaluations, regression coverage, and production reliability.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 17,
+    "origNum": 17,
+    "domain": "Tools and MCPs",
+    "stem": "You are choosing between using STDIO-based communication and HTTP-based communication for an MCP server. The server will be invoked by a Claude Code session running locally. Which communication pattern would you use?",
+    "options": {
+      "A": "STDIO and HTTP simultaneously for redundancy, with the team running two communication patterns at the same time across Claude Code sessions.",
+      "B": "HTTP on the grounds that HTTP is preferable to STDIO in any context the application might encounter during normal operation.",
+      "C": "HTTP polling against the MCP server, treating HTTP as a substitute for the standard MCP communication patterns.",
+      "D": "STDIO because STDIO is well-suited to local process communication and avoids unnecessary network setup."
+    },
+    "answer": "D",
+    "explanation": "Option D is directly supported by both the supplied examination material and Claude Code's MCP documentation. The examination source selects STDIO for this local-process scenario. Claude Code's official MCP guidance distinguishes remote HTTP servers from local STDIO servers . Anthropic states that STDIO servers run as local processes and communicate through standard input and standard output. They are particularly suitable for local tools requiring direct machine access or for custom scripts. Claude Code can launch the process itself and communicate with it without creating, exposing, securing, or maintaining a network listener. HTTP is appropriate when the MCP server exists as a separately reachable network service, especially for cloud-hosted or shared services. That requirement is absent here: the server is being invoked locally from a Claude Code session. A creates duplicate transport infrastructure without a stated availability requirement. B incorrectly assumes one transport is universally superior regardless of deployment topology. C describes HTTP polling rather than the normal MCP transport relationship and introduces unnecessary request overhead. Therefore, local execution strongly favors STDIO; remote/shared deployment generally favors HTTP. Relevant Claude Developer topics: MCP architecture, STDIO transport, HTTP transport, Claude Code integrations, local process communication, and deployment topology .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 18,
+    "origNum": 18,
+    "domain": "Applications and Integration",
+    "stem": "Your Claude application is deployed to development, staging, and production environments. Each environment uses a different model version, different prompt versions, and different plugin dependencies, but the configuration is currently scattered across environment variables, hardcoded values, and undocumented setup scripts. How would you manage the configuration?",
+    "options": {
+      "A": "Use the latest available model version everywhere and stop pinning model versions, on the grounds that pinning adds maintenance overhead the team should aim to reduce.",
+      "B": "Move all configuration into hardcoded application code to reduce reliance on external configuration sources that are difficult to track over time.",
+      "C": "Consolidate the configuration into a version-controlled system documenting model version pinning, prompt versioning, and plugin dependencies for each environment.",
+      "D": "Standardize all environments to use the same configuration values to eliminate the differences between development, staging, and production."
+    },
+    "answer": "C",
+    "explanation": "Option C provides the required configuration-management discipline. Development, staging, and production may legitimately use different models, prompts, plugins, permissions, or service endpoints, but those differences must be explicit, reproducible, and auditable rather than scattered across undocumented mechanisms. Claude Code documentation follows the same configuration-as-code principle. Project-level configuration can live in source-controlled files such as .claude/settings.json, while project instructions are maintained in repository-level CLAUDE.md. Anthropic specifically distinguishes shared project settings from local developer configuration. A introduces uncontrolled model changes and regression risk. B hides configuration in application logic and makes environment differences harder to review. D ignores the fact that environments often require deliberate differences-for example, production credentials or pinned release versions. The correct strategy is therefore to define configuration centrally, pin compatibility-sensitive dependencies, record environment-specific overrides, review modifications through source control, and retain rollback history. Relevant Study Guide topics: configuration management, environment isolation, model versioning, prompt versioning, dependency management, reproducibility, and controlled deployment.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 19,
+    "origNum": 19,
+    "domain": "Tools and MCPs",
+    "stem": "Your Claude agent has access to a tool that retrieves customer records. A teammate has noticed that the agent occasionally calls the tool with arguments the schema does not declare, and the tool's downstream service returns an error each time. The teammate proposes loosening the schema so the tool accepts whatever arguments the model produces. How would you respond?",
+    "options": {
+      "A": "Add a system prompt instruction telling the model to produce schema-conforming arguments, treating the prompt instruction as the primary mechanism for keeping the agent's tool calls valid.",
+      "B": "Keep the schema strict, validate arguments before dispatching, and return a structured error so the agent can retry.",
+      "C": "Remove the schema entirely and rely on the downstream service to reject invalid calls, treating the downstream service as the team's primary enforcement layer.",
+      "D": "Loosen the schema as the teammate proposed so the downstream service receives every call the agent makes during normal operation."
+    },
+    "answer": "B",
+    "explanation": "The supplied question identifies B as the intended answer. Tool schemas are contracts between Claude and executable application code. When the downstream service accepts only a defined set of arguments, relaxing that schema merely shifts invalid data farther into the system and increases runtime failures. Anthropic's current tooling provides an even stronger implementation of this principle through strict tool use . Setting strict: true constrains tool inputs to the declared JSON Schema, preventing undeclared properties, missing required values, and incompatible parameter types where the supported schema subset is used. Anthropic explicitly recommends strict tool use for validated parameters, type-safe function calls, and reliable agentic workflows. In a non-strict or legacy implementation, the application should still validate arguments before dispatch and convert invalid calls into structured tool errors that Claude can interpret and potentially correct. A prompt instruction can reinforce behavior, but it should not replace deterministic validation. C and D weaken the system boundary and knowingly send invalid calls downstream. Therefore, maintain the contract rather than adapting the contract to malformed model output. Relevant Claude Developer topics: Agent Construction, tool schemas, strict tool use, JSON Schema, parameter validation, structured errors, retry behavior, and defensive execution boundaries .",
+    "docUpdate2026": {
+      "en": "Anthropic 2026 Docs Update: Set strict: true on tool definitions to guarantee schema-compliant tool arguments via constrained decoding.",
+      "vi": "Cập nhật Docs 2026: Có thể bật strict: true trong định nghĩa tool để ép tham số tool_use tuân thủ đúng input_schema ngay ở tầng model."
+    }
+  }
+]

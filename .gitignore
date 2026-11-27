@@ -1,0 +1,7 @@
+node_modules/
+ccdv-f-prep.zip
+_dist_stage/
+dist/
+data/audio-failed-*.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,290 @@
+[
+  {
+    "id": 77,
+    "origNum": 78,
+    "domain": "Agents and Workflows",
+    "stem": "A new agent your team built handles customer support tickets, but it routinely gets confused when a single ticket spans billing, shipping, and product issues. The agent often loses track of which sub-issue it has already addressed and revisits the same one. The team is considering architectural changes. What architectural change would you recommend?",
+    "options": {
+      "A": "Switch to a deterministic workflow that handles billing, shipping, and product issues in a fixed sequence.",
+      "B": "Add detailed prompting that instructs the agent to track which sub-issues have been resolved and which remain.",
+      "C": "Introduce an orchestrator agent that delegates billing, shipping, and product sub-issues to dedicated subagents.",
+      "D": "Increase the size of the agent's context window so it can hold the full ticket history at once."
+    },
+    "answer": "C",
+    "explanation": "Option C applies an orchestrator-worker architecture to a request containing several distinct domains. Rather than making one agent continuously switch between billing, shipping, and product reasoning, an orchestrator can decompose the ticket, delegate each concern to an appropriately scoped specialist, track completion, and consolidate the resulting recommendations. Anthropic describes this architecture directly: an orchestrator dynamically breaks down a task, delegates subtasks to worker agents, and synthesizes their results. Anthropic's multiagent Research system similarly uses a lead agent that coordinates specialized subagents operating with independent contexts. A rigid workflow is inappropriate because not every ticket contains the same combination or ordering of issues. B can improve behavior but leaves one agent responsible for managing all competing concerns and state. D increases raw context capacity without addressing decomposition or responsibility boundaries. C is therefore the strongest architectural change when separate issue categories can be handled independently and then reconciled by a coordinating component. Relevant Study Guide topics: orchestrator-workers, subagents, delegation, task decomposition, context isolation, coordination, and synthesis.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 78,
+    "origNum": 79,
+    "domain": "Claude Code",
+    "stem": "Your team uses several plugins across multiple Claude applications, and a recent plugin update introduced a regression. The team had not been tracking plugin versions, so the team cannot easily identify which version was previously working. How would you address this?",
+    "options": {
+      "A": "Stop using all plugins until the team can rebuild equivalent functionality directly into the application code, treating plugin avoidance as a way to remove version-related risk.",
+      "B": "Add explicit plugin version tracking to the project's configuration so the team can identify, pin, and upgrade plugin versions deliberately.",
+      "C": "Treat plugins as untrackable third-party code and rely on plugin authors to communicate breaking changes when they happen, with no internal version tracking.",
+      "D": "Upgrade every plugin to the latest version on a regular cadence to keep version drift small, on the grounds that drift contributes to regression risk."
+    },
+    "answer": "B",
+    "explanation": "Option B is correct because plugin dependencies and releases must be versioned deliberately if the team wants reproducible behavior and a reliable rollback path. Claude Code's plugin documentation supports explicit semantic versions in plugin manifests and marketplace entries, and the plugin system uses the resolved version as part of update detection and caching. Version constraints can also keep dependent plugins on a tested compatible range until the team intentionally upgrades. The incident happened because the team could not determine which plugin version had previously worked. Explicit tracking solves that directly: record the version in project configuration, pin knowngood releases where stability matters, test upgrades, and change versions through reviewed configuration updates. This creates traceability and makes regression isolation much faster. Option A removes useful extension functionality instead of managing it. Option C treats thirdparty change as uncontrollable even though the platform provides version-management mechanisms. Option D automatically moving everything to the latest release increases change frequency and can reproduce the same regression problem. Therefore, B is the correct configuration-management response. Relevant Study Guide topics: Claude Code plugins, semantic versioning, dependency constraints, reproducible configuration, controlled upgrades, rollback, and configuration management.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 79,
+    "origNum": 80,
+    "domain": "Agents and Workflows",
+    "stem": "You are designing an agent that handles a complex claim-processing workflow. Each claim moves through fact extraction, eligibility evaluation, and a decision step. The three subtasks have distinct success criteria, and some claims require iteration between fact extraction and eligibility evaluation before a decision can be reached. Which agent pattern would you apply?",
+    "options": {
+      "A": "A graph-based pattern that lets the agent move between subtasks based on the state of each claim, with each subtask evaluated against its own criteria.",
+      "B": "A streaming pattern that emits partial decisions as the agent processes each claim, refining the output until a final decision emerges from the stream.",
+      "C": "A single tool-use loop pattern that gives one agent access to all the tools needed for fact extraction, eligibility evaluation, and decision-making.",
+      "D": "A linear chain pattern that processes every claim through fact extraction, then eligibility evaluation, then decision, with no return paths between subtasks."
+    },
+    "answer": "A",
+    "explanation": "A is correct because the workflow is state-dependent, non-linear, and iterative . The source explicitly identifies the graph-based pattern as the intended architecture for this scenario. Each stage-fact extraction, eligibility evaluation, and decision-making-has its own completion criteria, and the process may need to move backward from eligibility evaluation to fact extraction when information is incomplete. A graph representation naturally models these conditional transitions and loops. Anthropic's current orchestration guidance supports workflows containing branching, loops, filtering, staged execution, and state-dependent control flow , rather than forcing every task through one fixed sequence. Dynamic workflow orchestration can use explicit control logic so the next processing stage depends on current state and previous results. B concerns progressive output delivery, not workflow-state transitions. C provides a generic agentic tool loop but does not explicitly model distinct states or transition criteria. D is unsuitable because it prohibits the required return path between extraction and eligibility evaluation. Therefore, a graph-based architecture provides the necessary conditional routing, iteration, and stage-specific validation. Relevant Claude Developer topics: Agent Patterns, graph workflows, state transitions, conditional branching, loops, stage-specific success criteria, and agent orchestration .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 80,
+    "origNum": 81,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "A teammate has asked why your Claude application sometimes produces a response that includes the prompt text repeated back, and other times produces a response with the prompt text rephrased. They suspect a bug in the application's request construction. How would you respond?",
+    "options": {
+      "A": "Tell the teammate that the variation is caused by the application sending two different prompts on different runs and propose a code change that pins the system prompt to a single version.",
+      "B": "Explain that LLMs generate output token by token, and variation in how prompt content appears in output is a property of generation, not a bug in request construction.",
+      "C": "Tell the teammate that the variation depends on which Claude model serves the request, and recommend pinning the application to a single model version to make the output behavior consistent.",
+      "D": "Confirm that the variation is a bug in the application's request construction and start investigating which part of the application is producing the inconsistent prompt text."
+    },
+    "answer": "B",
+    "explanation": "Option B reflects the fundamental generative behavior of large language models. Claude does not retrieve a fixed response template for a given prompt. Instead, it generates the response incrementally, selecting subsequent tokens according to the probability distribution produced by the model. Consequently, semantically equivalent runs can differ in wording, ordering, whether prompt language is quoted, and whether it is paraphrased. Anthropic's API documentation explicitly describes sampling parameters as controlling randomness in subsequent-token selection and also states that even configurations intended to minimize randomness do not make output completely deterministic. Current Claude model generations increasingly manage sampling internally, but the underlying principle remains: generative output is not guaranteed to be textually identical across equivalent calls. Therefore, seeing the original prompt echoed in one response and paraphrased in another does not, by itself, demonstrate malformed request construction. A real request-construction problem should instead be established through traces showing different system instructions, messages, parameters, or context. A, C, and D incorrectly infer specific implementation faults without supporting evidence. The supplied question identifies B as the correct response. Relevant topics: SW Eng Foundations, token generation, sampling, nondeterminism, debugging, and model behavior.",
+    "docUpdate2026": {
+      "en": "Anthropic 2026 Docs Update: Newer Claude models manage sampling internally (temperature/top_p deprecated); variation across runs is handled via structured output schemas and traces.",
+      "vi": "Cập nhật Docs 2026: Các model Claude mới tự quản lý sampling nội bộ (bỏ temperature/top_p); hãy kiểm tra trace hoặc dùng schema để kiểm soát định dạng."
+    }
+  },
+  {
+    "id": 81,
+    "origNum": 83,
+    "domain": "Model Selection and Optimization",
+    "stem": "Your application uses the Messages API to handle multi-turn conversations. Each new turn resends the entire conversation history, and your token costs are growing as conversations get longer. You suspect there is a more efficient approach. How would you address this?",
+    "options": {
+      "A": "Use prompt caching to reuse the static portions of the conversation context across turns instead of paying for them at the normal input-token rate on every request the application sends.",
+      "B": "Switch to the Batch API for every turn so the per-call cost is reduced, treating the batch as the team's primary cost-control mechanism for multi-turn work.",
+      "C": "Truncate every conversation to the last two messages so that token usage stays low and costs remain predictable across the application's normal operation.",
+      "D": "Summarize each conversation after every turn and replace the full history with the summary on the next request, reducing token count at the cost of fidelity."
+    },
+    "answer": "A",
+    "explanation": "Option A is the technically verified answer. Anthropic documents that multi-turn agentic requests resend the growing conversation context on subsequent turns. Prompt caching allows repeated prompt prefixes-such as system instructions, tool definitions, and prior unchanged conversation content-to be reused at the lower cache-read rate rather than repeatedly charged as ordinary uncached input. Anthropic specifically identifies caching repeated context as a major production cost optimization. B is incorrect even though the supplied PDF contains a duplicated screenshot in which B appears selected. The Batch API is designed for asynchronous workloads that can tolerate delayed completion; it is not the appropriate mechanism for every interactive turn in a multi-turn conversation. Because the user requested verified answers rather than blindly reproducing marked selections, A is retained. C discards potentially essential conversation state arbitrarily. D is a valid contextmanagement technique in some long-running workflows, but summarizing after every turn creates additional model work and loses detail; it does not exploit repeated-prefix caching. Therefore, A directly addresses the stated cost pattern while preserving conversation fidelity. Relevant Study Guide topics: Messages API, stateless conversation history, prompt caching, cached input tokens, multi-turn applications, token economics, and cost optimization.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 82,
+    "origNum": 84,
+    "domain": "Prompt and Context Engineering",
+    "stem": "A teammate is debugging a Claude application whose system prompt has grown to several hundred lines and now contains overlapping, contradictory, and obsolete instructions. How would you advise the teammate?",
+    "options": {
+      "A": "Add more explicit instructions so the most recent rules dominate the model's interpretation of the prompt during each request.",
+      "B": "Audit the prompt for overlap, contradiction, and obsolete content, then refactor so each instruction is clear, current, and non-redundant.",
+      "C": "Tighten only the contradictory rules first, treating the overlap and obsolete content as lower-priority work the team can address later.",
+      "D": "Split the prompt across multiple system prompts so the model sees a smaller portion at any given time."
+    },
+    "answer": "B",
+    "explanation": "Option B is correct. A large prompt containing overlapping, contradictory, or obsolete instructions creates instruction ambiguity and increases the likelihood that Claude will apply an unintended rule, over-weight irrelevant guidance, or produce inconsistent behavior. Anthropic's current prompting guidance reinforces this principle: Claude performs best when instructions are clear, explicit, and direct. Prompt design should minimize ambiguity and provide the model with precisely the context and behavioral requirements needed for the task. Refactoring should therefore remove obsolete requirements, consolidate duplicated instructions, resolve contradictions, and establish one authoritative formulation for each behavioral rule. The revised prompt should then be regression-tested against representative inputs. A makes an already overloaded prompt larger and relies on instruction ordering instead of eliminating conflicts. C addresses only one defect while retaining redundant and obsolete material. D does not inherently solve contradictions and may fragment authoritative instructions across multiple locations. Therefore, B addresses the root cause. Relevant Study Guide topics: system prompt design, prompt maintainability, instruction clarity, conflicting instructions, prompt refactoring, regression evaluation, and context quality.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 83,
+    "origNum": 85,
+    "domain": "Model Selection and Optimization",
+    "stem": "You are deciding between Claude models for a task. The team has identified three relevant tradeoff dimensions: quality, latency, and cost. The right model is the one that...",
+    "options": {
+      "A": "Meets the task's cost target within a defined latency budget, with quality validated against a representative sample of inputs after the model is selected.",
+      "B": "Satisfies the task's latency requirement first, then is evaluated against quality and cost thresholds to confirm the selection is acceptable across all three dimensions.",
+      "C": "Fits the task's quality, latency, and cost requirements together, recognizing that improving one dimension typically affects the others.",
+      "D": "Meets the task's quality requirements at an acceptable latency, with cost reviewed separately once the quality and latency bar has been established."
+    },
+    "answer": "C",
+    "explanation": "The supplied Claude Certified Developer Foundations source marks C . Model selection is a multidimensional engineering decision. There is no universally correct Claude model independent of workload requirements; the application must satisfy the required capability or quality while remaining within acceptable latency and cost envelopes. Anthropic's official model-selection guidance explicitly identifies capabilities, speed, and cost as core considerations and recommends testing models against workload-specific benchmarks rather than selecting them from a single metric. The guidance further recommends evaluating actual prompts and data, comparing response accuracy, quality, and edge-case behavior, and then weighing the resulting performance and cost tradeoffs. Options A, B, and D each establish one or two dimensions as primary and effectively defer the remainder. That can lead to a technically unsuitable model-for example, a cheap model that fails the quality threshold or a high-quality model whose latency makes the user experience unacceptable. The correct method is to define minimum acceptable thresholds across all relevant dimensions and benchmark candidate models against the actual workload. Relevant Claude Developer topics: Claude App Design, model selection, capability, quality, latency, cost, benchmarking, workload evaluation, tradeoff analysis, and production optimization .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 84,
+    "origNum": 86,
+    "domain": "Tools and MCPs",
+    "stem": "A teammate has asked you to explain why your Claude agent's tools include detailed descriptions in the tool definition, even when the tool name is already descriptive. The teammate suggests removing the descriptions to simplify the tool definitions. How would you respond?",
+    "options": {
+      "A": "Suggest replacing the descriptions with example calls embedded in the tool definition, treating example calls as a complete substitute for the prose description.",
+      "B": "Agree with the teammate because tool names are sufficient for the model to choose the right tool on every request the agent handles.",
+      "C": "Explain that the model uses the tool description to decide when to call the tool, and descriptions disambiguate cases where the tool name is not enough.",
+      "D": "Suggest moving the descriptions out of the tool definition and into a separate documentation file the team maintains so the tool definitions stay short and the descriptions remain available."
+    },
+    "answer": "C",
+    "explanation": "The supplied exam source identifies C . Tool descriptions are part of Claude's runtime decision context. A descriptive function name can indicate what a tool appears to do, but it may not clearly tell Claude when to use it, when not to use it, what assumptions apply, or how it differs from similar tools . Anthropic's official tool-use documentation states that Claude determines whether to call a tool based on the user's request and the tool's description. Its tool-definition guidance defines description as detailed plaintext describing what the tool does, when it should be used, and how it behaves. Anthropic's troubleshooting guidance also identifies ambiguous descriptions as a cause of selecting the wrong tool and recommends differentiating tools by when they should be used, not only by what they do. A can supplement descriptions with examples but should not universally replace them. B incorrectly assumes names provide sufficient semantics. D removes the information from Claude's actual decision context. Therefore, tool descriptions are operational metadata for model routing, not merely documentation for developers. Relevant Claude Developer topics: Agent Construction, tool definitions, tool descriptions, tool selection, schema design, disambiguation, routing, and reliable tool use .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 85,
+    "origNum": 87,
+    "domain": "Prompt and Context Engineering",
+    "stem": "Your Claude application processes 50-page legal contracts and produces summaries with citation references back to the source. The team is debating whether to send each contract whole or split it into smaller pieces. The contracts fit within Claude's context window. Initial testing shows that whole-document processing produces summaries with stronger cross-section reasoning but occasionally drifts on citation accuracy in later sections. Chunked processing produces stronger citation accuracy per chunk but loses cross-section reasoning. The team has not decided which property matters more. How would you guide the team's decision?",
+    "options": {
+      "A": "Review the citation accuracy results from chunked processing and determine whether the loss of cross- section reasoning produces summaries that still meet the application's quality bar.",
+      "B": "Identify which property matters more for the application's actual use case and let that decision drive the chunking approach, then validate the choice against representative contracts.",
+      "C": "Examine the use cases where cross-section reasoning failures occur and assess whether whole- document processing meets the application's accuracy requirements across a representative sample of contracts.",
+      "D": "Assess the cost and latency implications of both approaches against the application's performance requirements before recommending which processing strategy to adopt."
+    },
+    "answer": "B",
+    "explanation": "B is correct because the architecture cannot be chosen intelligently until the team defines which quality attribute is more important to the actual business use case . The examination source explicitly selects B. Whole-document and chunked processing each perform better on different dimensions, so there is no universally superior option. Anthropic's evaluation guidance emphasizes defining concrete success criteria first and validating candidate approaches against representative examples. The correct sequence is therefore to determine whether cross- section reasoning or citation precision is the more critical requirement, establish measurable acceptance thresholds, and evaluate both strategies on representative legal contracts. Anthropic's legal summarization guidance also confirms that chunking or metasummarization is useful for long documents, while acknowledging that processing an entire document can be appropriate when it fits within Claude's context window. For citations specifically, Anthropic provides native citation support that chunks document text into citationaddressable units and improves source-grounded citation behavior. A and C each privilege one quality dimension before establishing business priority. D focuses on cost and latency even though the unresolved problem is quality tradeoff. Relevant Claude Developer topics: Understanding Reqs, success criteria, requirement prioritization, long- context processing, chunking, citation accuracy, cross-document reasoning, representative evaluations, and architecture tradeoffs .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 86,
+    "origNum": 88,
+    "domain": "Prompt and Context Engineering",
+    "stem": "Your Claude application's outputs are inconsistent in format. The team's instructions are scattered across the system prompt and user messages, with some instructions stated only once and others repeated. How would you fix the inconsistency?",
+    "options": {
+      "A": "Move all instructions into the user message so the application's behavior is controlled at the input point.",
+      "B": "Consolidate behavioral and format instructions in the system prompt and keep user messages focused on the user's input.",
+      "C": "Place each instruction wherever the developer who first wrote it found most natural, retaining the original intent.",
+      "D": "Repeat all instructions in both the system prompt and the user message so the model sees each instruction more than once."
+    },
+    "answer": "B",
+    "explanation": "Option B creates a clear separation between persistent application instructions and perrequest user content. Stable behavioral rules-role, output conventions, formatting constraints, policies, and other instructions intended to apply across requests-belong in the system-level instruction layer. User messages should primarily carry task-specific input and requirements that vary from interaction to interaction. Anthropic's Messages API defines the system prompt specifically as the mechanism for providing overarching context and instructions to Claude. Current guidance likewise recommends the top-level system field for instructions that should apply from the beginning of the conversation, while more transient information belongs in conversation messages. A mixes persistent application behavior with user-controlled content and weakens separation of concerns. C preserves the inconsistent architecture responsible for the problem. D duplicates instructions unnecessarily, wastes context tokens, and increases the possibility that future edits create conflicting versions of the same rule. Consolidating stable instructions also makes prompts easier to version, evaluate, review, and maintain. Therefore, B is the correct design. Relevant Study Guide topics: system prompts, instruction hierarchy, prompt organization, formatting consistency, separation of concerns, and maintainable prompt construction.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 87,
+    "origNum": 89,
+    "domain": "Tools and MCPs",
+    "stem": "You are implementing a custom tool for your Claude agent. The tool needs to interact with an external pricing service that returns product data. Which of the following best practices would you apply as you develop this tool?",
+    "options": {
+      "A": "Omit the tool description and let the model infer when to use the tool based on the tool's name and the rest of the prompt context.",
+      "B": "Define the tool with a loose schema and let the model interpret the inputs flexibly on each call the agent makes.",
+      "C": "Implement the tool with no error handling and let the agent loop catch failures whenever the pricing service returns an error during operation.",
+      "D": "Define the tool with a clear schema, write a precise description for when to call it, and handle pricing service errors explicitly."
+    },
+    "answer": "D",
+    "explanation": "Option D combines the three key properties of a reliable Claude tool: an explicit contract, clear tool-selection guidance, and controlled execution failure handling. Anthropic's tool documentation defines user tools using a name, detailed description, and JSON input_schema. The description should explain what the tool does, when it should and should not be used, parameter semantics, and relevant limitations. Anthropic emphasizes that precise descriptions materially improve Claude's ability to select the correct tool. A clear schema prevents ambiguous parameter interpretation and allows validation before calling the external pricing API. Where stronger guarantees are required, Anthropic also supports strict tool use, which constrains generated tool inputs to the declared JSON Schema. The application's execution layer must also convert pricing-service failures into explicit, handled error paths rather than uncontrolled exceptions. A deprives Claude of critical selection information. B increases malformed-call risk. C delegates infrastructure reliability to the reasoning loop instead of implementing appropriate integration error handling. Therefore, D represents production-quality custom-tool construction. Relevant Study Guide topics: custom tools, JSON Schema, tool descriptions, validation, external API integration, and error handling.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 88,
+    "origNum": 90,
+    "domain": "Security and Safety",
+    "stem": "A teammate is reviewing the team's threat model for a Claude application and has asked you to identify the categories of AI-specific threats that the model should cover. The teammate has already listed traditional web application threats and wants to know what additional categories apply to a Claude application. Which AI-specific threat categories would you add?",
+    "options": {
+      "A": "Cross-site scripting and SQL injection, because these traditional web application threats apply with equal weight to any application that uses Claude in any way.",
+      "B": "Network-level denial of service and physical infrastructure attacks, because these categories cover the threats most likely to affect any Claude application in production.",
+      "C": "Prompt injection, data leakage from prompts or context, jailbreak attempts, and unsafe model output that bypasses application controls.",
+      "D": "Supply chain attacks on the Claude SDK because the SDK itself is the only point of vulnerability that a Claude application introduces beyond traditional web application threats."
+    },
+    "answer": "C",
+    "explanation": "Option C correctly identifies threat categories introduced or significantly amplified by LLMbased application architecture. Prompt injection attempts to manipulate Claude into following adversarial instructions. Jailbreaks seek to circumvent behavioral or application safeguards. Data leakage can expose confidential information contained in system prompts, retrieved context, tool results, or conversation state. Unsafe model output becomes particularly serious when output is consumed by downstream systems or translated into tool actions. Anthropic's official guardrail documentation explicitly distinguishes jailbreaks and direct prompt injection from indirect prompt injection. It recommends input screening, hardened system prompts, structured handling of untrusted tool content, least-privilege access, output screening, and continuous monitoring. Anthropic also warns that sensitive prompt/context data can leak and recommends post-processing and output filtering where required. Traditional threats such as SQL injection or XSS remain relevant to the surrounding application, but they are not the additional AI-specific categories requested. B similarly describes conventional infrastructure threats. D is far too narrow because the SDK is only one component of the attack surface. The supplied exam source explicitly marks C. Relevant topics: Claude App Design, threat modeling, prompt injection, jailbreaks, data leakage, output safety, least privilege, and defense in depth.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 89,
+    "origNum": 91,
+    "domain": "Applications and Integration",
+    "stem": "You are building a Claude application that needs to maintain a persistent connection to a service that streams real-time updates. The team is unsure what communication pattern to use. Which communication pattern would you use?",
+    "options": {
+      "A": "Repeated short-lived HTTP polling requests, where the application opens a new HTTP connection each time it checks for updates.",
+      "B": "A WebSocket, because WebSockets are designed for bidirectional, persistent, real-time communication between the client and the streaming service.",
+      "C": "A single long HTTP request the server holds open indefinitely, with no standard WebSocket framing on the connection.",
+      "D": "File-based communication where the service writes new updates to disk and the application polls the file system for changes."
+    },
+    "answer": "B",
+    "explanation": "Option B is the appropriate software-engineering communication pattern when the application requires a persistent, low-latency, bidirectional channel. WebSockets establish a connection using an HTTP Upgrade handshake and then maintain a TCP-based communication channel in which either side can send messages independently. This eliminates the repeated connection setup and request overhead associated with conventional polling. RFC 6455 defines WebSocket specifically as a protocol enabling two-way communication and explains that it provides a single TCP connection as an alternative to HTTP polling for interactive communication. Option A can work for infrequent updates, but repeatedly opening HTTP requests adds latency, headers, and server/client overhead and is unsuitable when continuous real-time communication is the stated requirement. C resembles long polling or an ad-hoc streaming connection but lacks the standardized framing, lifecycle behavior, and interoperability provided by WebSocket. D introduces filesystem polling and is not an appropriate network-streaming architecture. The important certification principle is selecting a communication mechanism based on application requirements rather than merely choosing an available protocol. For persistent two-way streaming, WebSocket provides the intended abstraction. Relevant Claude Developer topics are software engineering foundations, client-server communication, persistent connections, HTTP versus WebSocket patterns, streaming, and real-time application architecture.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 90,
+    "origNum": 92,
+    "domain": "Security and Safety",
+    "stem": "You are establishing the guardrail strategy for a Claude application. The team wants to ensure guardrail failure does not expose the application to unsafe behavior. The guardrail strategy would...",
+    "options": {
+      "A": "Layer multiple guardrails so a single guardrail failure does not expose the application to unsafe behavior.",
+      "B": "Apply guardrails at the application output level only and route flagged responses to a human reviewer before they are delivered to the user.",
+      "C": "Implement a single comprehensive system prompt guardrail and validate its coverage against the application's full range of expected inputs.",
+      "D": "Apply guardrails at the model level only and rely on the model's built-in safety behaviors to handle any cases the guardrail does not explicitly cover."
+    },
+    "answer": "A",
+    "explanation": "Option A is correct because the safest guardrail architecture is defense in depth, not dependence on one control. Anthropic's guardrail guidance explicitly recommends combining multiple safeguards: input screening and validation, hardened system instructions, safe handling of untrusted tool content, least-privilege permissions, output screening, monitoring, and red-team testing. The important engineering property is independence: if one layer misses an attack or unsafe request, another layer can still prevent harmful behavior or block delivery. Option B places control only at the output boundary. Human review can be useful for highrisk cases, but it does not protect tool execution, data access, prompt injection, or other failures that can occur before final output. Option C relies on a single system-prompt control; system instructions are probabilistic and cannot provide complete enforcement against adversarial or malformed inputs. Option D is weaker still because model-level safety alone does not enforce application-specific policies. Therefore, A best matches Claude Developer security guidance: layer preventive, detective, and enforcement controls so there is no single guardrail whose failure exposes the application. Relevant Study Guide topics: guardrails, prompt injection, input validation, output screening, least privilege, defense in depth, and production monitoring.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 91,
+    "origNum": 93,
+    "domain": "Agents and Workflows",
+    "stem": "You are designing a Claude application that will process customer support tickets in two stages: a triage stage that classifies tickets and a response stage that drafts replies. The team is debating whether to use a single Claude call that handles both stages or separate Claude calls for each stage. How would you structure the application?",
+    "options": {
+      "A": "Use a single Claude call for triage and then use a non-Claude rule-based system for response generation, on the grounds that rule-based systems are more reliable for drafting replies.",
+      "B": "Use multiple Claude calls in parallel that each draft a complete ticket reply, then have a fourth Claude call select the best one to send to the customer.",
+      "C": "Use separate Claude calls for triage and response, because each stage has distinct inputs, outputs, and success criteria that benefit from focused prompts.",
+      "D": "Use a single Claude call for both stages, on the grounds that a single call is cheaper than multiple calls in any production Claude application setup."
+    },
+    "answer": "C",
+    "explanation": "Option C follows a prompt-chaining/workflow decomposition pattern. Ticket classification and reply generation are materially different tasks. Triage may require a constrained category, priority, or routing decision, while response generation requires richer context, tone, policy compliance, and customer-facing language. Splitting the stages allows each Claude call to use a prompt, context set, model configuration, output format, and evaluation criterion appropriate to that specific responsibility. Anthropic's guidance on effective agentic systems distinguishes predictable workflows from open-ended agents and recommends using the simplest architecture that meets requirements. Predefined workflows are particularly appropriate where work can be divided into clear processing stages. This decomposition also creates useful engineering boundaries: the triage output can be validated before becoming input to the drafting stage; triage accuracy and response quality can be evaluated independently; and either stage can later be optimized without rewriting the entire process. A unnecessarily restricts the second stage to rules. B introduces expensive parallel generation and a selection step without a stated requirement. D optimizes solely for call count while sacrificing task separation and observability. The supplied exam source marks C. Relevant topics: Agent Patterns, prompt chaining, workflow decomposition, focused prompts, stage-level evaluation, and modular Claude application design.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 92,
+    "origNum": 94,
+    "domain": "Applications and Integration",
+    "stem": "You are integrating Claude into an application written in Python. The Claude SDK provides a Python client that wraps the underlying REST API. How would you integrate the SDK?",
+    "options": {
+      "A": "Call the REST API directly with raw HTTP requests so the application avoids the SDK's abstraction between the application code and the API.",
+      "B": "Use the Claude Python SDK and let it handle authentication, retries, and response parsing through its standard documented patterns for Python integrations.",
+      "C": "Use a different LLM provider's SDK and translate the responses into Claude's API shape so the application can switch providers in the future.",
+      "D": "Skip the SDK and embed Claude calls in shell commands invoked from Python, so that the application runs the calls outside the main Python process."
+    },
+    "answer": "B",
+    "explanation": "Option B is correct because the official Anthropic Python SDK is the supported abstraction for calling the Claude REST API from Python. Anthropic documents both synchronous and asynchronous clients, standardized request/response objects, streaming support, error classes, timeouts, request IDs, and built-in retry behavior for common transient failures. Using those documented primitives reduces boilerplate and keeps integration behavior aligned with the API. Option A is technically possible, but it unnecessarily reimplements authentication headers, serialization, error mapping, retries, timeouts, and response handling that the SDK already provides. Direct HTTP is appropriate only when there is a specific reason not to use the supported client. Option C introduces another provider's abstraction and a translation layer that is unrelated to the stated requirement and increases compatibility risk. Option D invokes shell commands from Python, creating needless process-management, security, and error- handling complexity. The correct engineering principle is to use the highest-level supported client that satisfies the application's requirements while retaining access to lower-level HTTP controls when genuinely needed. Therefore, B is the appropriate Claude integration pattern. Relevant Study Guide topics: Python SDK, REST abstraction, authentication, retries, exceptions, response parsing, synchronous/asynchronous clients, and maintainable API integration.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 93,
+    "origNum": 95,
+    "domain": "Prompt and Context Engineering",
+    "stem": "Your agent makes 10 to 15 tool calls per task, and you have noticed it sometimes loses track of earlier results by the time it reaches later steps. The agent's context window is large enough to hold all the messages, but the relevant information appears to get buried as the conversation grows. How would you address this?",
+    "options": {
+      "A": "Switch to a different agentic framework that advertises automatic context-window management as a built-in feature.",
+      "B": "Reduce the number of tool calls per task by combining several existing tools into larger, multi-purpose tools.",
+      "C": "Increase the context window further so all tool outputs from every prior step remain in full detail throughout the task.",
+      "D": "Apply a context-management pattern that summarizes or prunes older tool outputs while preserving the active task state."
+    },
+    "answer": "D",
+    "explanation": "Option D is correct because the problem is not insufficient nominal context capacity; it is degraded signal quality as the working context grows. Anthropic's context-window guidance explicitly states that more context is not automatically better. As conversations expand, recall and accuracy can degrade through \"context rot,\" so long-running agents need active context management rather than simply retaining every prior tool result. A good pattern preserves the active task state while compacting, summarizing, or pruning stale intermediate outputs. Anthropic documents server-side compaction for long-running conversations and context-editing /pruning approaches that clear old tool results when they no longer contribute useful information. This keeps high-value constraints and conclusions visible without carrying every verbose response forward. Option A changes frameworks without fixing the architectural cause. Option B may reduce call count but also creates larger multi-purpose tools and does not guarantee better context quality. Option C increases capacity while preserving the same low-signal accumulation, so the relevant facts can remain buried. Therefore, D best implements context engineering for agentic workloads. Relevant Study Guide topics: context engineering, context rot, compaction, tool-result pruning, long-running agents, state preservation, and context-window optimization.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 94,
+    "origNum": 96,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "Your Claude application's prompt was written months ago and has not been updated. The team has discovered through evals that the prompt produces good results on common cases but underperforms on a specific category of inputs that has grown in volume. How would you respond?",
+    "options": {
+      "A": "Iterate on the prompt to address the underperforming category, validate the change with evals, and continue refining as needed.",
+      "B": "Tell users to avoid the underperforming category by adding warnings in the application's user interface about handled inputs.",
+      "C": "Replace the prompt with a new one aligned to the underperforming category, treating any common-case performance change as a known tradeoff.",
+      "D": "Add the underperforming category to a separate Claude application with its own prompt so the original prompt does not change."
+    },
+    "answer": "A",
+    "explanation": "The correct response is iterative prompt improvement backed by evaluation , making A the appropriate choice. The supplied Claude Certified Developer Foundations material explicitly selects A. When production input distribution changes, a prompt that previously met requirements can become inadequate. The correct engineering response is not to preserve the prompt merely because it once worked; prompts are application components that should evolve with observed workload behavior. Anthropic's official evaluation guidance describes prompt development as a cycle involving test cases, an initial prompt, iterative testing and refinement, final validation, and deployment. Success criteria should be specific and measurable, and evaluations should include representative cases that expose known failure modes. The underperforming category should therefore be incorporated into the evaluation set. The team can modify instructions, examples, context organization, or other prompt components, then compare the revised prompt against both the newly important category and existing common cases. This prevents improvement in one segment from silently producing regressions elsewhere. B avoids the defect instead of correcting it. C risks degrading previously successful behavior. D creates unnecessary architectural fragmentation. Relevant Claude Developer topics: prompt iteration, evaluation-driven development, regression testing, representative test sets, prompt optimization, and production feedback loops .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 95,
+    "origNum": 97,
+    "domain": "Applications and Integration",
+    "stem": "Your team is preparing to roll out a configuration change that updates several prompt versions across a Claude application used by multiple downstream systems. The change has already been tested in staging, but the team has not assessed how the prompt change will affect each downstream system that depends on the application's output. What would you do before rolling out the change?",
+    "options": {
+      "A": "Assess the configuration impact on each downstream system before rolling out, and coordinate with downstream system owners as needed.",
+      "B": "Document the prompt version changes in the application changelog and proceed with the rollout, treating the staging test results as sufficient evidence of impact across all downstream systems.",
+      "C": "Notify downstream system owners that a change is coming and schedule the rollout for the following week, without conducting a formal impact assessment.",
+      "D": "Limit the rollout to systems that were explicitly included in staging testing, and defer all other downstream systems until a later release cycle."
+    },
+    "answer": "A",
+    "explanation": "A is the appropriate configuration-change control. The supplied examination item selects A . A prompt is not merely editorial text; in a Claude application it functions as executable behavioral configuration. Changing a prompt can alter output structure, field population, language, classifications, tool-use decisions, refusal behavior, or other assumptions on which downstream consumers depend. Staging success therefore proves only the scenarios actually covered by staging. Before production rollout, the team must perform impact analysis across every dependent system, identify contractual expectations, run representative regressions, and coordinate changes where a consumer may be affected. This is especially important where downstream applications parse structured output or expect stable semantics. Anthropic's Structured Outputs guidance illustrates why interface contracts matter: missing fields, inconsistent types, and schema violations can break consuming applications. Even when output remains syntactically valid, prompt changes can produce semantic changes that require consumer validation. B assumes staging coverage is universal. C communicates the change without determining its consequences. D arbitrarily defers systems instead of assessing them. Relevant Claude Developer topics: Config Management, configuration impact assessment, prompt versioning, dependency management, change control, downstream contracts, regression testing, and coordinated deployment .",
+    "docUpdate2026": null
+  }
+]

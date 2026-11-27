@@ -1,0 +1,296 @@
+[
+  {
+    "id": 20,
+    "origNum": 20,
+    "domain": "Applications and Integration",
+    "stem": "Your team is integrating Claude into an existing REST API service. The service handles concurrent requests, and you are deciding how to structure the Claude API calls within the existing async codebase. How would you structure the Claude calls?",
+    "options": {
+      "A": "Run Claude API calls in a separate thread pool isolated from the rest of the service so the main event loop is not affected.",
+      "B": "Replace the existing async REST service with a synchronous service to match the call style of synchronous Claude SDK clients.",
+      "C": "Use the Claude SDK's async client and structure Claude calls as awaitable operations alongside the rest of the service's async code.",
+      "D": "Make synchronous Claude API calls and block the async event loop until each call completes before processing the next request."
+    },
+    "answer": "C",
+    "explanation": "Option C is the natural integration model for an application that already uses asynchronous I/O. Claude API calls are network-bound operations, so blocking the application's event loop while waiting for responses would reduce concurrency and impair throughput. The Anthropic Python SDK explicitly provides AsyncAnthropic, and its documented usage awaits client.messages.create() directly. It also supports an aiohttp backend when improved asynchronous concurrency is desired. This means Claude requests can participate in the same cooperative asynchronous execution model as other database, HTTP, or service calls. While one request waits for remote I/O, the runtime can continue serving other work rather than dedicating the event loop to an idle blocking operation. A can be used when integrating unavoidable blocking libraries into async software, but it adds thread-pool management when an official asynchronous client already exists. B needlessly redesigns a concurrent REST service around a synchronous integration. D is specifically harmful because blocking the event loop prevents normal concurrent request processing. Therefore, C uses the abstraction provided for exactly this architecture. Relevant Study Guide topics: Claude SDK clients, asynchronous APIs, awaitable I/O, concurrency, RESTservice integration, and scalable application architecture.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 21,
+    "origNum": 21,
+    "domain": "Prompt and Context Engineering",
+    "stem": "You are writing a system prompt for a Claude application that needs to produce output in a specific JSON shape. The downstream system will reject any output that does not match the schema. Your prompt would need to...",
+    "options": {
+      "A": "Instruct Claude to use whichever output format it considers most appropriate for each request the application handles.",
+      "B": "Instruct Claude to return JSON sometimes and free text other times so the application's output captures both formats.",
+      "C": "Omit any reference to the format and rely on a post-processing step in the application to reshape Claude's output.",
+      "D": "Include explicit constraints describing the required JSON schema and an instruction to produce only output matching that schema."
+    },
+    "answer": "D",
+    "explanation": "The supplied question selects D . If a downstream component requires an exact machinereadable structure, the expected structure must be communicated explicitly rather than left to Claude's discretion. The prompt should define required fields, types, nesting, permissible values where relevant, and instruct Claude not to emit surrounding prose. Anthropic's consistency guidance states that developers should precisely specify the desired output format when format consistency matters. More importantly, current Claude APIs provide Structured Outputs for cases requiring guaranteed JSON Schema conformance; Anthropic explicitly recommends Structured Outputs instead of prompt-only techniques when valid schema-compliant JSON is mandatory. Therefore, D is the strongest prompt choice among the listed alternatives. In a contemporary production implementation, the design can be strengthened further by supplying the schema through Claude's structured- output configuration and performing downstream semantic validation where business rules exceed JSON Schema. A permits arbitrary formatting. B intentionally creates inconsistent representations. C assumes post- processing can reliably reconstruct missing or ambiguously formatted information, which is significantly less robust than specifying the contract up front. Relevant Claude Developer topics: system prompts, JSON formatting, structured outputs, schema constraints, output contracts, validation, and downstream integration reliability .",
+    "docUpdate2026": {
+      "en": "Anthropic 2026 Docs Update: Prefer output_config.format (json_schema) alongside prompt instructions when strict machine-readable JSON is required.",
+      "vi": "Cập nhật Docs 2026: Nên kết hợp output_config.format (json_schema) cùng prompt khi cần đầu ra JSON chuẩn xác cho hệ thống phía sau."
+    }
+  },
+  {
+    "id": 22,
+    "origNum": 22,
+    "domain": "Applications and Integration",
+    "stem": "The team is debating whether to integrate with the Claude API directly or through a thirdparty abstraction layer that supports multiple LLM providers. The team has identified that all current and projected use cases run on Claude, no internal customer has requested LLM portability, and the team's product roadmap does not mention multi-provider support over the next two years. The third-party abstraction would add roughly 15 percent overhead in code complexity and introduce one additional dependency. Which integration approach would you recommend?",
+    "options": {
+      "A": "The third-party abstraction layer, on the grounds that multi-provider support is valuable for any application as a matter of long-term flexibility across vendors.",
+      "B": "Both integration paths in parallel, where the application uses each path on different runs to compare which performs better in production over time.",
+      "C": "A custom multi-provider abstraction layer the team builds in-house so that the team controls every part of the abstraction the application uses for its API calls.",
+      "D": "Direct integration with Claude through its SDK, because no multi-provider need exists and abstraction would add complexity that does not pay off."
+    },
+    "answer": "D",
+    "explanation": "D follows the principle of choosing the simplest architecture that satisfies demonstrated requirements . The supplied examination item explicitly marks D. In this scenario, portability is neither a present functional requirement nor a foreseeable roadmap requirement. Adding an abstraction therefore creates measurable complexity without delivering an identified product capability. Anthropic provides official general-purpose SDKs for Claude in multiple languages. These expose the Messages API directly while adding idiomatic interfaces, type safety, streaming support, retries, and error handling. Anthropic separately describes compatibility layers and framework-specific libraries as alternative integration surfaces rather than requirements for ordinary Claude development. A third-party abstraction becomes rational when there is a genuine requirement for multiple providers, vendor switching, standardized cross-model interfaces, or an existing architectural platform that mandates it. None exists here. Building that flexibility speculatively increases dependencies, debugging surface, version- compatibility work, and the possibility that provider-specific Claude capabilities are hidden behind a lowest- common-denominator API. A optimizes for hypothetical future requirements. B doubles operational complexity. C creates an even larger maintenance burden. Relevant Claude Developer topics: Claude App Design, SDK selection, abstraction boundaries, dependency management, YAGNI, integration architecture, and provider portability requirements .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 23,
+    "origNum": 23,
+    "domain": "Applications and Integration",
+    "stem": "Your team's Claude agent has accumulated several customizations that bypass the SDK's defaults, including custom history management, retry logic, and error handling. A new team member has proposed reverting all the customizations to maintain the codebase more easily. The tech lead disagrees and says each customization was added for a reason. How would you advise the team?",
+    "options": {
+      "A": "Revert all customizations to the SDK's defaults to standardize the codebase.",
+      "B": "Keep all customizations, trusting that the tech lead's original reasoning is still valid.",
+      "C": "Migrate the agent off the SDK and rebuild it with a custom loop.",
+      "D": "Decide on each customization individually based on its original reason and the SDK's current capabilities."
+    },
+    "answer": "D",
+    "explanation": "The correct approach is to evaluate each customization independently against both its original requirement and the capabilities currently supplied by the Claude SDK. Custom code has an ongoing maintenance cost, but automatically removing it is unsafe because some modifications may encode genuine application requirements that the standard SDK behavior still does not address. Conversely, automatically retaining every customization can preserve obsolete complexity after the SDK has evolved. This is particularly relevant because Anthropic's SDKs already provide capabilities that developers might otherwise implement themselves. Official Claude API documentation states that SDKs provide built-in request formatting, error handling, retries, timeouts, and other integration functionality. For example, transient connection, rate-limit, and server errors are retried automatically with exponential backoff. Therefore, each custom history, retry, or error-management layer should be reviewed for its actual purpose. If an SDK primitive now provides equivalent behavior, removing duplicate code improves maintainability. If the customization still satisfies a distinct requirement, it should remain. The supplied exam source explicitly identifies D as the intended answer. Relevant topics: Agent Construction, SDK capabilities, abstraction boundaries, technical-debt management, retries, error handling, and agent state management.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 24,
+    "origNum": 24,
+    "domain": "Security and Safety",
+    "stem": "Your Claude application's content policy specifies categories of content it should not produce under any circumstance. The application currently has no mechanism to enforce this policy, and content matching these categories is appearing in the application's output. How would you enforce the content policy?",
+    "options": {
+      "A": "Enhance the system prompt to contain explicit instructions for the categories to avoid, complete with examples of each category. Treat the strengthened prompt as the primary enforcement mechanism for the application's content policy across all responses.",
+      "B": "Remove the content policy entirely and let any output reach users during normal operation, accepting whatever content the application produces in response to incoming traffic.",
+      "C": "Move enforcement to users by asking them to report content policy violations after the violating content has already reached them in the application's responses.",
+      "D": "Add deterministic output filtering that checks responses against the content policy before they reach users."
+    },
+    "answer": "D",
+    "explanation": "Option D is the strongest enforcement design because an unconditional content policy requires an application- level control between model generation and user delivery. Prompt instructions are valuable for steering Claude, but they are probabilistic controls and should not be treated as the sole enforcement mechanism when prohibited categories must never be exposed. Anthropic's guardrail guidance recommends layered safeguards including screening, validation, monitoring, and filtering rather than relying exclusively on prompts. Its prompt-leak guidance specifically recommends output screening and post-processing, including deterministic techniques such as keyword matching, regular expressions, or other textprocessing mechanisms where appropriate. A improves the probability of policy compliance but cannot guarantee that every generated response will satisfy an externally defined application policy. B explicitly abandons the requirement. C detects violations only after exposure, which is unsuitable when the content must not reach users. A production architecture can combine system instructions, structured classification, policy engines, deterministic rules, and model-based moderation, but the decisive requirement is enforcement before output delivery. Relevant Claude Developer topics are guardrails, output filtering, content moderation, deterministic enforcement, defense in depth, safe application boundaries, and production Claude application design.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 25,
+    "origNum": 25,
+    "domain": "Claude Code",
+    "stem": "Your team uses Claude Code across multiple repositories. You want the team's rules and general coding standards to apply to all repositories, and other rules to apply only to specific repositories. The team is currently duplicating instructions across every repository's CLAUDE.md file. How would you address this?",
+    "options": {
+      "A": "Move all instructions to a separate documentation site that developers consult during Claude Code sessions across all repositories.",
+      "B": "Use a CLAUDE.md hierarchy that scopes general standards broadly and project-specific context within each repository's local CLAUDE.md.",
+      "C": "Stop using CLAUDE.md altogether and ask each developer to configure Claude Code manually for each project they work on.",
+      "D": "Use a single repository's CLAUDE.md as the central source of truth and link to it from every other repository's CLAUDE.md file."
+    },
+    "answer": "B",
+    "explanation": "B is directly supported by both the supplied examination source and Claude Code's configuration model. The source marks the hierarchical CLAUDE.md approach as correct. Claude Code supports instructions at multiple scopes, allowing broadly applicable standards to be separated from project-specific context rather than duplicated across every repository. Anthropic documents several CLAUDE.md scopes. Organization-managed instructions can apply broadly; user-level instructions in ~/.claude/CLAUDE.md apply across a user's projects; project instructions in ./CLAUDE.md or ./.claude/CLAUDE.md provide repository-specific architecture, conventions, commands, and workflows. Claude Code loads applicable files according to the directory hierarchy, allowing broad instructions and more specific local instructions to coexist. This arrangement improves maintainability because common coding standards are defined once at the appropriate scope, while each repository retains only the context unique to that project. A documentation website does not automatically inject rules into Claude Code context. C creates inconsistent manual configuration. D improperly couples unrelated repositories to one repository's configuration. Relevant Claude Developer topics: Config Management, CLAUDE.md hierarchy, organization scope, user scope, project scope, repository configuration, instruction inheritance, and configuration reuse .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 26,
+    "origNum": 26,
+    "domain": "Applications and Integration",
+    "stem": "The Claude application your team built has grown over six months, and the prompt-handling code has accumulated duplication and tangled control flow. The functionality is working, but new features are getting harder to add. How would you address this?",
+    "options": {
+      "A": "Plan a refactoring pass to consolidate duplicated logic, separate concerns, and simplify control flow before adding new features.",
+      "B": "Refactor the prompt-handling code in small increments as part of each new feature ticket, treating the cleanup as a side effect of feature work.",
+      "C": "Continue adding features and plan a refactoring pass after the next two release cycles when the team has more bandwidth for internal work.",
+      "D": "Move all the prompt-handling code into a single large function to reduce the number of files developers have to navigate when reading the code."
+    },
+    "answer": "A",
+    "explanation": "The supplied Claude Developer item selects A . The symptoms-duplicated logic, tangled control flow, and increasing difficulty adding features-indicate accumulated technical debt in a component that has become structurally difficult to change. Because the problem is already materially reducing development velocity, deliberate refactoring should occur before additional feature pressure compounds it. The objective is behavioral preservation with structural improvement. Duplicated prompt construction should be consolidated where the behavior is genuinely shared. Prompt preparation, configuration, API invocation, validation, error handling, and post-processing should have clear responsibilities. Control flow should be simplified so each stage is testable independently. Existing tests should first capture important current behavior so refactoring can proceed without silently changing application semantics. B can be appropriate for minor cleanup, but the question describes broad systemic complexity. Mixing substantial structural refactoring into unrelated feature tickets makes scope, review, and regression analysis harder. C knowingly allows the debt to compound. D centralizes complexity rather than removing it and violates separation of concerns. Relevant Claude Developer topics: SW Eng Foundations, refactoring, technical debt, DRY, separation of concerns, maintainability, modular design, regression testing, and control-flow simplification .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 27,
+    "origNum": 27,
+    "domain": "Prompt and Context Engineering",
+    "stem": "Your Claude application runs long agentic workflows where the agent makes many tool calls, and the conversation history grows quickly. After about 20 tool calls, you notice the agent's responses become less focused and sometimes ignore earlier task constraints. How would you address this?",
+    "options": {
+      "A": "Remove tool calling from the workflow entirely so the agent operates as a single textgeneration step with no tool outputs accumulating in the context window.",
+      "B": "Apply context engineering techniques such as tool output pruning or compaction to keep the active task state visible while reducing the volume of older content.",
+      "C": "Increase the model's context window so the agent can hold every tool output at full detail across the entire workflow no matter how many tool calls it accumulates.",
+      "D": "Restart the agent every five tool calls to prevent any drift, with the agent losing all task state at each restart point during the workflow."
+    },
+    "answer": "B",
+    "explanation": "Option B addresses the actual architectural failure: low-value historical material is crowding out the high- signal information required for current reasoning. A larger context window does not guarantee better attention to important constraints. Effective agent architecture actively manages what remains in context as the workflow progresses. Anthropic's Context Editing documentation explicitly provides tool-result clearing for agentic workflows with heavy tool usage. Once Claude has processed an older result, verbose file contents, search output, or API responses may no longer need to remain in full. Older results can therefore be removed while recent and important state remains available. Anthropic also documents compaction, where accumulated history is summarized and replaced with a smaller representation that preserves important task state. A removes an important agent capability rather than solving context growth. C retains all accumulated noise and merely gives it more space. D repeatedly destroys valuable task state and creates artificial workflow boundaries. Therefore, B preserves goals, decisions, unresolved constraints, and necessary results while reducing irrelevant historical content. Relevant Study Guide topics: context engineering, toolresult clearing, compaction, long-running agents, context quality, and task-state preservation.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 28,
+    "origNum": 28,
+    "domain": "Claude Code",
+    "stem": "You are setting up the configuration management approach for a new Claude Code project. Your team will use CLAUDE.md files and settings.json files to control behavior, and you want to make sure changes are tracked and reviewable. The configuration management approach would...",
+    "options": {
+      "A": "Duplicate CLAUDE.md and settings.json files in multiple repositories to provide redundancy, on the grounds that a single source of truth is risky for project configuration.",
+      "B": "Version-control CLAUDE.md and settings.json files in a separate repository from the project's source code, so configuration evolves independently from the application code over time.",
+      "C": "Version-control CLAUDE.md alongside the project's source code and settings.json files in a separate repository from the project's source code.",
+      "D": "Version-control CLAUDE.md and settings.json files alongside the project's source code, with changes reviewed through standard pull request workflows the team applies."
+    },
+    "answer": "D",
+    "explanation": "D applies configuration as code and is the answer explicitly selected in the supplied examination source. Claude Code treats project configuration as part of the repository's working context. Anthropic documents project-level CLAUDE.md as the mechanism for providing project instructions and context, while shared project configuration belongs in .claude/settings.json. Crucially, Anthropic states that .claude/settings.json is intended to be checked into source control and shared with the team . Keeping these files alongside the code establishes a single versioned relationship between application behavior and the configuration that influences Claude Code. Standard pull requests then provide diffs, peer review, ownership controls, CI validation, audit history, and straightforward rollback. A particular commit can therefore reproduce both source code and its associated Claude project configuration. A creates competing copies and synchronization risk. B artificially separates behavior configuration from the code version it affects. C creates the same problem specifically for settings.json. Developer-local values remain distinct: .claude/settings.local.json exists specifically for settings that should not be committed. Relevant Claude Developer topics: Config Management, CLAUDE.md, settings.json, configuration as code, source control, pull-request review, reproducibility, auditability, and team-shared Claude Code configuration .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 29,
+    "origNum": 29,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "You maintain a Claude application that uses Claude Sonnet 4.5 across several production workflows. Anthropic released Claude Sonnet 4.7, which your evaluation suite shows performing 8% better on your highest-volume task. However, this version produces different output formatting on two of your structured- extraction prompts that downstream consumers parse with regex-based code. To roll out the upgrade, you would...",
+    "options": {
+      "A": "Adjust the prompts to constrain output format, re-run evaluations against the expected parsing-layer schema, then roll the model out with a feature flag and the option to revert per workflow.",
+      "B": "Switch the model identifier in the application's configuration to the new model, then monitor production for parsing failures to be fixed as failures surface.",
+      "C": "Rewrite the downstream parsing code to accept a wider range of output formats to ensure the application is resilient to future model upgrades without requiring prompt changes.",
+      "D": "Keep the older model in production to preserve the fragile parsing layer that may risk breaking with any model change."
+    },
+    "answer": "A",
+    "explanation": "Option A is correct because a model upgrade should be treated as a controlled application change, not a simple identifier substitution. Anthropic's evaluation guidance recommends defining measurable success criteria and running task-specific evaluations that mirror real production behavior, including edge cases. Its model-migration guidance likewise recommends testing replacement models before moving production workloads. Here, the new model improves the highest-volume task but changes output formatting on structured-extraction prompts. That means the migration has both a quality benefit and a compatibility risk. The correct response is to tighten the output contract, re-run evaluations against the parsing/schema boundary, then deploy progressively with a feature flag and a per-workflow rollback path. This limits blast radius and preserves a known-good recovery option. Option B pushes an unverified behavior change directly into production. Option C makes downstream parsing permissive, which can conceal schema drift instead of enforcing a stable contract. Option D permanently preserves a fragile implementation and discards the measured quality improvement. Taking the model version stated in the question as the scenario, A is the correct lifecycle strategy. Relevant Study Guide topics: model migration, regression evaluation, structured output, compatibility testing, progressive rollout, rollback, and production change management.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 30,
+    "origNum": 30,
+    "domain": "Applications and Integration",
+    "stem": "You are building a Claude application that needs to deliver model output to end users as it is generated, instead of waiting for the full response to complete. The Claude API mechanism you would use is...",
+    "options": {
+      "A": "Structured JSON output, which delivers responses only after the model has finalized the JSON shape across the entire response.",
+      "B": "Streaming responses, which deliver tokens incrementally as the model generates them so users see output progressively.",
+      "C": "The Batch API, which delivers full responses after a delay suitable for non-interactive workloads.",
+      "D": "Prompt caching, which speeds up the cost profile of future requests and does not affect the delivery timing of the first response."
+    },
+    "answer": "B",
+    "explanation": "Option B is the intended and technically correct answer. The supplied Claude Developer exam source selects streaming responses. Streaming allows the client application to begin receiving output before generation of the complete message has finished, reducing perceived latency for interactive user experiences. Anthropic's official Messages API documentation states that setting stream: true causes responses to be delivered incrementally through Server-Sent Events (SSE) . Claude can stream text deltas as well as other event types, including structured tool-use and extendedthinking events where applicable. Anthropic's SDKs provide corresponding synchronous or asynchronous streaming helpers. The application consumes events as they arrive, updates the UI progressively, and then handles the final event or stop reason when generation completes. This architecture is particularly useful for chat interfaces and other latency-sensitive interactive experiences. A addresses output structure, not progressive transmission. C is designed for asynchronous, throughput- oriented processing rather than immediate user interaction. D reduces processing cost and latency for repeated prompt prefixes but does not itself turn a response into an incremental stream. Relevant Claude Developer topics: Messages API, streaming, SSE, incremental tokens, latency, event handling, interactive applications, and API response mechanics .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 31,
+    "origNum": 31,
+    "domain": "Model Selection and Optimization",
+    "stem": "Your team is preparing a new Claude application for production, and the product team has asked for a cost projection. The team needs to estimate the cost based on expected request volume, average input length, and average output length. How would you build the projection?",
+    "options": {
+      "A": "Build a cost model that uses the average per-request cost from a similar Claude application the team built last year, scaling that figure by expected request volume.",
+      "B": "Build a cost model that combines expected request volume, average input tokens, average output tokens, the chosen model's pricing, and any caching benefits.",
+      "C": "Build a cost model that combines expected request volume and average input tokens, treating output tokens as a small enough share of cost to leave out of the projection.",
+      "D": "Build a cost model based on expected request volume and the chosen model's pricing, treating average input and output token counts as variables to be estimated post-launch."
+    },
+    "answer": "B",
+    "explanation": "Option B is correct because Claude API cost is fundamentally driven by usage volume multiplied by the token economics of the selected model and features. A credible projection must therefore estimate requests, average input tokens per request, average output tokens per request, applicable input/output prices, and expected prompt-cache behavior. Anthropic's pricing documentation treats input, output, cache writes, and cache reads as distinct billable categories, with cache hits priced below standard input processing. A practical forecast can be modeled as: request volume × expected per-request input cost plus request volume × expected per-request output cost, adjusted for cache-write/read rates and any other applicable pricing modifiers. The model should also include ranges for variance rather than only one point estimate, because token lengths and cache-hit rates will fluctuate in production. Option A assumes a historical application has the same token profile and pricing, which may be false. Option C omits output tokens even though output pricing can be a material share of cost. Option D postpones the very token estimates the product team needs before launch. Therefore, B is the complete projection method. Relevant Study Guide topics: token accounting, model pricing, prompt caching, cost forecasting, workload sizing, and production economics.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 32,
+    "origNum": 32,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "A Claude application is occasionally refusing to answer questions that should be in scope, including questions the application has answered correctly in the past. You want to investigate. What is the first step of your investigation?",
+    "options": {
+      "A": "Test whether removing or adjusting those instructions resolves the behavior.",
+      "B": "Examine traces of the refused requests to identify what triggers the refusal, whether input patterns, system prompt content, or other context.",
+      "C": "Assess whether the refusals cluster around specific input patterns, question types, or time periods by analyzing the distribution of refused requests in the logs.",
+      "D": "Identify which questions have been refused and compare them against previously answered questions to determine what changed between the successful and refused interactions."
+    },
+    "answer": "B",
+    "explanation": "The supplied exam source marks B as correct. The first debugging action should be evidence collection rather than immediately modifying prompts or configuration. A trace exposes the complete conditions under which the refusal occurred: user input, system instructions, accumulated conversation state, tool results, parameters, and resulting model output. This is important because a refusal can originate from several interacting causes. A particular input pattern may trigger it; system instructions may unintentionally conflict with the requested task; prior conversational context may alter Claude's interpretation; or contextual information may make an otherwise acceptable request appear out of scope. Without examining the failing execution path, changing instructions is speculative. Option A jumps directly to remediation before identifying the cause. C provides useful aggregate analysis but is more appropriate after individual failing executions have been inspected. D is also valuable for comparative debugging, but determining what changed requires the detailed execution data that traces provide. The correct troubleshooting sequence is therefore: capture or inspect representative failed traces, determine the trigger, compare against successful interactions, formulate a hypothesis, make a targeted change, and re- evaluate. Relevant Claude Developer topics: Systems Life Cycle, observability, production debugging, tracing, failure analysis, refusals, regression investigation, and evaluation-driven remediation .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 33,
+    "origNum": 33,
+    "domain": "Tools and MCPs",
+    "stem": "You are extending a Claude agent with a capability that needs to be reusable across multiple teams in the organization, with each team able to invoke and use it independently. How would you build the capability?",
+    "options": {
+      "A": "As a custom tool embedded in this team's agent only, with other teams able to copy the implementation into their own agents when they need the capability.",
+      "B": "As a shared library that each team imports into its own Claude application code, with each team responsible for keeping the library up to date in its integration.",
+      "C": "As a Skill or MCP server because both are purpose-built for cross-team reuse independently by each consuming team.",
+      "D": "As a wrapper around an existing built-in tool that adds the missing functionality, on the grounds that built-in tools cover the reuse pattern when extended carefully."
+    },
+    "answer": "C",
+    "explanation": "Option C is correct because Skills and MCP are first-class Claude extension mechanisms intended to make capabilities reusable rather than embedding one-off logic inside a single agent. Claude documentation describes Skills as reusable knowledge, instructions, and workflows that can be loaded when relevant. It describes MCP as the standard mechanism for connecting Claude to external services, tools, prompts, and resources. Claude Code plugins can package Skills and MCP servers for distribution across projects and teams. Option A tightly couples the capability to one team's agent and requires copying code, creating version drift and duplicated maintenance. Option B is technically reusable software, but it leaves every consuming Claude application responsible for its own integration and does not expose the capability through Claude's native extension interfaces. Option D assumes an existing built-in tool is the correct abstraction even though the scenario specifically requires an independently reusable capability. The precise choice between Skill and MCP depends on what is being reused: use a Skill for reusable instructions/workflows; use MCP when the capability exposes external data or actions. Therefore, C best reflects the Claude Developer extension model. Relevant topics: Agent Skills, MCP, plugins, tool integration, reuse, and cross-team capability distribution.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 34,
+    "origNum": 34,
+    "domain": "Model Selection and Optimization",
+    "stem": "You are designing a Claude application that helps medical researchers analyze multi-step clinical case studies. The application must work through differential diagnoses by considering symptom patterns, weighing evidence across competing hypotheses, and showing intermediate reasoning steps before producing a final recommendation. The team is choosing among Claude's available model options. The model option best suited to this use case is...",
+    "options": {
+      "A": "Zero-shot prompting alone with no model option adjustments, which keeps the application's configuration as simple as possible.",
+      "B": "Extended thinking, which lets the model reason through the differential diagnosis steps before producing the final recommendation.",
+      "C": "Fast mode, which prioritizes the lowest possible latency at the expense of reasoning depth on complex tasks.",
+      "D": "A smaller model with a tighter context window, which encourages the model to focus its limited capacity on the task."
+    },
+    "answer": "B",
+    "explanation": "Option B is the best answer because the task requires deliberate multi-step reasoning over competing hypotheses before a final recommendation. Anthropic's thinking documentation explains that enabling thinking gives Claude additional reasoning capacity before producing the final response, and larger thinking budgets can improve performance on complex analytical tasks. That maps directly to a differential-diagnosis workflow involving evidence comparison, hypothesis elimination, and multi-stage synthesis. Option A uses ordinary zero-shot prompting and does not specifically allocate additional reasoning capacity. Option C explicitly optimizes for minimum latency at the expense of reasoning depth, which conflicts with the complexity requirement. Option D reduces model and context capacity and therefore has no principled relationship to better differential reasoning. One current-platform nuance is important: manual \"extended thinking\" is the legacy configuration on supported Claude 4.5/4.6 models, while newer models use adaptive thinking. That does not change the question's underlying answer: among the listed choices, B is the only option that intentionally provides a reasoning phase for complex analysis. Relevant Study Guide topics: thinking, reasoning budgets, complex- task model configuration, latency-quality tradeoffs, and model selection.",
+    "docUpdate2026": {
+      "en": "Anthropic 2026 Docs Update: Manual extended thinking (thinking: {type: \"enabled\", budget_tokens}) is legacy on newer Claude 4.6/4.7 models; newer models use Adaptive Thinking (thinking: {type: \"adaptive\"}) with output_config.effort.",
+      "vi": "Cập nhật Docs 2026: Cấu hình extended thinking thủ công (budget_tokens) là kiểu cũ; các model Claude mới (4.6/4.7) dùng Adaptive Thinking (thinking: {type: \"adaptive\"}) kết hợp output_config.effort."
+    }
+  },
+  {
+    "id": 35,
+    "origNum": 35,
+    "domain": "Applications and Integration",
+    "stem": "Your Claude application uses structured output that is consumed by downstream code. The team wants to handle malformed or unexpected output gracefully so it does not crash downstream systems. The best choice for handling this issue would be to...",
+    "options": {
+      "A": "Crash on any unexpected output and require manual recovery on affected requests the application handles during normal operation.",
+      "B": "Silently drop any output that does not match expectations so downstream systems do not see the malformed output the application receives from the model.",
+      "C": "Use the output the model produces and leave schema enforcement to a later phase of production after the application is more complete.",
+      "D": "Apply defensive parsing to handle unexpected fields, missing values, and type mismatches that the downstream code might otherwise crash on."
+    },
+    "answer": "D",
+    "explanation": "Option D applies a fundamental production engineering principle: treat externally generated data as potentially malformed and parse it defensively before use. Downstream application logic should not assume that every field exists, every type is correct, or every unexpected property can safely be ignored. Instead, the parser should validate expected structures, handle optional or missing values deliberately, reject incompatible types, and convert failures into controlled application errors rather than process crashes. Anthropic's Structured Outputs documentation identifies exactly these failure classes for unconstrained model output: malformed JSON, missing required fields, inconsistent types, and schema violations can break downstream applications. Current Structured Outputs and strict tool-use capabilities can eliminate many schema-level failures through constrained decoding, but defensive handling remains an important software boundary when unexpected data can still arise from external services, legacy paths, or semantic validation requirements. A creates unnecessary outages. B hides failures and discards potentially recoverable data without observability. C deliberately postpones a reliability requirement until after deployment . The supplied question identifies D as correct. Relevant topics: Claude App Design, defensive programming, structured output, schema validation, parsing, error handling, downstream reliability, and type safety.",
+    "docUpdate2026": null
+  },
+  {
+    "id": 36,
+    "origNum": 36,
+    "domain": "Eval, Testing, and Debugging",
+    "stem": "Your Claude application is producing inconsistent outputs for similar inputs, even when using the same model and prompt. You want to debug the issue systematically. Your debugging approach would...",
+    "options": {
+      "A": "Lower the model's temperature and re-run the inconsistent inputs to determine whether the parameter change reduces output variability across runs.",
+      "B": "Retry every request that produces an unexpected output and log the results to identify whether repeated calls converge on a consistent response pattern.",
+      "C": "Assume inconsistent outputs reflect normal LLM non-determinism and document the variability as an accepted characteristic of the application's behavior.",
+      "D": "Capture full traces of input, system prompt, user messages, model output, and parameters, then analyze the differences between consistent and inconsistent runs."
+    },
+    "answer": "D",
+    "explanation": "The examination source explicitly identifies D . Non-determinism is a normal LLM property, but that fact does not justify assuming every inconsistency is unavoidable. Systematic diagnosis begins by capturing the complete execution conditions for successful and unsuccessful runs. A useful trace should expose the actual user input, system prompt, prior messages or context, tools and tool results where applicable, model identifier, request parameters, output, stop reason, and relevant execution events. Current Anthropic agent infrastructure exposes session, span, and agent events specifically to provide observability into session state and execution progress. This makes comparison possible: the engineer can determine whether apparently \"same\" calls actually differ in accumulated context, tool state, model configuration, parameters, or external data. A changes a variable before establishing the cause and, on newer Claude releases, temperature may not even be configurable. B generates additional samples but does not ensure the underlying conditions are understood. C prematurely classifies unexplained behavior as acceptable nondeterminism. The correct sequence is observe, compare, form a hypothesis, reproduce, modify, and evaluate . Relevant Claude Developer topics: observability, tracing, debugging, model nondeterminism, request- state capture, failure reproduction, and production diagnostics .",
+    "docUpdate2026": {
+      "en": "Anthropic 2026 Docs Update: Sampling controls like temperature, top_p, and top_k are deprecated on the newest Claude models (e.g., Opus 4.7) and passing non-default values returns HTTP 400.",
+      "vi": "Cập nhật Docs 2026: Các tham số sampling (temperature, top_p, top_k) đã bị deprecated trên một số model Claude mới nhất (như Opus 4.7); truyền giá trị khác mặc định sẽ trả lỗi HTTP 400."
+    }
+  },
+  {
+    "id": 37,
+    "origNum": 37,
+    "domain": "Tools and MCPs",
+    "stem": "The product team has described a new Claude feature in business terms: \"agents should help our analysts produce client memos faster.\" You need to convert this into actionable technical requirements for the engineering team. Your first step would be to...",
+    "options": {
+      "A": "Ask the analysts about the current memo production process to see where they think Claude could be introduced as a prompt-driven drafting step.",
+      "B": "Assess what similar agent-based features have been built internally or in the industry and use those precedents to scope the technical approach.",
+      "C": "Examine what model capabilities and tier options are available and determine which best supports the memo drafting workflow described by the product team.",
+      "D": "Interpret the functional and infrastructure requirements implied by the business goal."
+    },
+    "answer": "D",
+    "explanation": "The supplied examination source identifies D as correct. The statement \"produce client memos faster\" is a business objective , not an implementable engineering requirement. The first engineering activity is therefore requirements decomposition: determine what functionality is required and what technical characteristics must support it. Functional requirements might specify how analysts provide source information, what stages the agent performs, whether it researches, outlines, drafts, revises, or cites material, which systems it accesses, what output it returns, and where human approval occurs. Infrastructure and non-functional requirements then define latency, access control, confidentiality, context size, availability, auditability, model selection, integration interfaces, token cost, observability, and operational constraints. Anthropic's developer lifecycle similarly separates defining measurable success criteria from choosing and implementing model capabilities. Its evaluation guidance emphasizes establishing specific, measurable success criteria before optimizing a model or prompt. Claude's agent configuration also separates implementation components such as the model, system prompt, tools, MCP servers, and Skills-choices that logically follow requirement definition. A is useful discovery but prematurely assumes a prompt-driven drafting implementation. B is precedent- driven rather than requirement-driven. C selects technology before defining what the system must accomplish. Relevant topics: Understanding Reqs, functional requirements, infrastructure requirements, non- functional requirements, acceptance criteria, and solution decomposition .",
+    "docUpdate2026": null
+  },
+  {
+    "id": 38,
+    "origNum": 38,
+    "domain": "Applications and Integration",
+    "stem": "Your Claude application makes high-volume API calls during business hours and very few calls overnight. The team is concerned about staying within rate limits during peak hours and wants to understand how the Claude API enforces those limits. How would you proceed?",
+    "options": {
+      "A": "Review the API documentation for streaming endpoints and evaluate whether migrating peak-hour calls to streaming reduces exposure to rate limit enforcement.",
+      "B": "Assess the average payload size of current API calls and consolidate requests where possible to reduce the total number of calls made during peak hours.",
+      "C": "Identify the rate limits, design the application to stay within them during peak hours, and use exponential backoff when limits are reached.",
+      "D": "Examine the peak-hour request patterns in your application logs and smooth traffic by distributing requests more evenly across the business-hours window."
+    },
+    "answer": "C",
+    "explanation": "The supplied question marks C , and Anthropic's API documentation directly supports it. Claude API rate limits are enforced using dimensions such as requests per minute (RPM), input tokens per minute (ITPM), and output tokens per minute (OTPM) . Anthropic also notes that short traffic bursts can exceed effective limits even when a longer-term average appears acceptable. Applications should therefore determine the organization's actual configured limits, model peak traffic against those boundaries, throttle or queue work as necessary, and handle 429 responses correctly. Rate-limit responses include a retry-after value indicating when another request should be attempted. Anthropic's official SDKs automatically retry transient connection failures, rate-limit errors, and server errors with exponential backoff by default. Streaming does not exempt requests from rate limits, making A technically incorrect. Consolidating payloads in B may reduce request count but could increase token consumption and does not by itself address all rate- limit dimensions. D may smooth traffic, but it is only one optimization and does not substitute for rate-limit- aware application logic. Relevant Claude Developer topics: Claude API Mechanics, rate limits, RPM, ITPM, OTPM, HTTP 429, retry-after, exponential backoff, throttling, and capacity planning",
+    "docUpdate2026": null
+  }
+]
