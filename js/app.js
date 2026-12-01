@@ -300,19 +300,20 @@
     `;
   }
 
-  function renderSentenceBreakdown(q, activeTab = 'all') {
+  function renderSentenceBreakdown(q, activeTab = 'all', revealAnswer = true) {
     const sentences = q.sentences || [];
     const tabs = [
       { id: 'all', label: `Tất cả (${sentences.length} câu)` },
       { id: 'stem', label: 'Đề bài' },
-      { id: 'A', label: 'Đáp án A' },
-      { id: 'B', label: 'Đáp án B' },
-      { id: 'C', label: 'Đáp án C' },
-      { id: 'D', label: 'Đáp án D' }
+      { id: 'A', label: 'Phương án A' },
+      { id: 'B', label: 'Phương án B' },
+      { id: 'C', label: 'Phương án C' },
+      { id: 'D', label: 'Phương án D' }
     ];
     const filtered = activeTab === 'all' ? sentences : sentences.filter((s) => s.part === activeTab);
 
-    const partLabel = (p) => (p === 'stem' ? 'Đề bài' : `Phương án ${p}${p === q.answer ? ' ✓ Đáp án đúng' : ''}`);
+    const partLabel = (p) =>
+      p === 'stem' ? 'Đề bài' : `Phương án ${p}${revealAnswer && p === q.answer ? ' ✓ Đáp án đúng' : ''}`;
 
     return `
       <div>
@@ -332,7 +333,7 @@
           <div class="sentence-card">
             <div class="sentence-top">
               <div>
-                <span class="mui-chip ${s.part === q.answer ? 'mui-chip-success' : 'mui-chip-neutral'}" style="margin-bottom: 6px;">${esc(partLabel(s.part))}</span>
+                <span class="mui-chip ${revealAnswer && s.part === q.answer ? 'mui-chip-success' : 'mui-chip-neutral'}" style="margin-bottom: 6px;">${esc(partLabel(s.part))}</span>
                 <div class="sentence-en">${esc(s.en)}</div>
                 <div class="sentence-vi">${esc(s.vi)}</div>
               </div>
@@ -430,7 +431,7 @@
             ? `<div style="font-size: 14.5px; line-height: 1.65;">
                  ${renderBilingualText(q.explanation, q.explanationVi, 'tech-exp-en', 'question-stem-vi')}
                </div>`
-            : renderSentenceBreakdown(q, session.activeBreakdownTab)
+            : renderSentenceBreakdown(q, session.activeBreakdownTab, true)
         }
       </div>
     `;
@@ -670,7 +671,7 @@
                          <strong style="font-size:14px;">📘 Gợi ý Ngữ pháp &amp; Từ mới từng câu</strong>
                          <button type="button" class="mui-btn mui-btn-outlined mui-btn-sm" id="hidePeekEnglishBtn">Thu gọn</button>
                        </div>
-                       ${renderSentenceBreakdown(q, session.activeBreakdownTab)}
+                       ${renderSentenceBreakdown(q, session.activeBreakdownTab, false)}
                      </div>`
                   : `<div style="margin-top: 14px;">
                        <button type="button" class="mui-btn mui-btn-outlined mui-btn-sm" id="peekEnglishBtn">
