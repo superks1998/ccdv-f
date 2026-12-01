@@ -83,7 +83,9 @@ test('exportNotesToMarkdown exports saved vocab and question notes', () => {
       v_0001: {
         vocabId: 'v_0001',
         term: 'on the grounds that',
-        ipa: '/ɒn ðə ɡraʊndz ðæt/',
+        ipa: '/ɑːn ðə ɡraʊndz ðæt/',
+        ipaUs: '/ɑːn ðə ɡraʊndz ðæt/',
+        ipaUk: '/ɒn ðə ɡraʊndz ðæt/',
         pos: 'connector',
         meaningVi: 'với lý do rằng',
         customNote: 'Hay gặp trong đáp án sai',
@@ -95,6 +97,8 @@ test('exportNotesToMarkdown exports saved vocab and question notes', () => {
   };
   const md = NotesStore.exportNotesToMarkdown(state, raw95);
   assert.ok(md.includes('on the grounds that'));
+  assert.ok(md.includes('US `/ɑːn ðə ɡraʊndz ðæt/`'));
+  assert.ok(md.includes('UK `/ɒn ðə ɡraʊndz ðæt/`'));
   assert.ok(md.includes('[Đã thuộc]'));
   assert.ok(md.includes('Nhớ phân biệt prompt vs context'));
 });

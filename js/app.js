@@ -94,20 +94,43 @@
     return { us, uk };
   }
 
-  function renderVocabAudioButtons(item) {
+  function getVocabIpaPair(item) {
+    const key = getVocabKey(item);
+    const dictEntry = VOCAB_DICT[key] || item;
+    const ipaUs = dictEntry.ipaUs || item.ipaUs || dictEntry.ipa || item.ipa || '';
+    const ipaUk = dictEntry.ipaUk || item.ipaUk || ipaUs;
+    return { ipaUs, ipaUk };
+  }
+
+  function renderVocabPronRows(item) {
+    const { us, uk } = getVocabAudioPaths(item);
+    const { ipaUs, ipaUk } = getVocabIpaPair(item);
+    return `
+      <div class="vocab-pron-list">
+        <div class="vocab-pron-row">
+          <button type="button" class="audio-btn" data-play-audio="${esc(us)}" data-play-text="${esc(item.term)}" data-play-accent="us" data-rate="1.0" title="Nghe giọng Anh - Mỹ (US)">
+            🔊 US
+          </button>
+          <span class="vocab-ipa">${esc(ipaUs)}</span>
+        </div>
+        <div class="vocab-pron-row">
+          <button type="button" class="audio-btn" data-play-audio="${esc(uk)}" data-play-text="${esc(item.term)}" data-play-accent="uk" data-rate="1.0" title="Nghe giọng Anh - Anh (UK)">
+            🔊 UK
+          </button>
+          <span class="vocab-ipa">${esc(ipaUk)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderVocabSlowBtn(item) {
     const { us, uk } = getVocabAudioPaths(item);
     const curAccent = getAccent();
     const slowSrc = curAccent === 'uk' ? uk : us;
     const slowTag = curAccent === 'uk' ? 'UK' : 'US';
     return `
-      <button type="button" class="audio-btn" data-play-audio="${esc(us)}" data-play-text="${esc(item.term)}" data-play-accent="us" data-rate="1.0" title="Nghe giọng Anh - Mỹ (US)">
-        🔊 US
-      </button>
-      <button type="button" class="audio-btn" data-play-audio="${esc(uk)}" data-play-text="${esc(item.term)}" data-play-accent="uk" data-rate="1.0" title="Nghe giọng Anh - Anh (UK)">
-        🔊 UK
-      </button>
       <button type="button" class="audio-btn" data-play-audio="${esc(slowSrc)}" data-play-text="${esc(item.term)}" data-play-accent="${curAccent}" data-rate="0.75" title="Nghe chậm 0.75x (${slowTag})">
-        🐢 0.75x
+        🐢 0.75x (${slowTag})
       </button>
     `;
   }
@@ -257,10 +280,13 @@
       delete store.vocabNotes[key];
     } else {
       const { us, uk } = getVocabAudioPaths(vocabItem);
+      const { ipaUs, ipaUk } = getVocabIpaPair(vocabItem);
       store.vocabNotes[key] = {
         vocabId: key,
         term: vocabItem.term,
-        ipa: vocabItem.ipa,
+        ipa: ipaUs,
+        ipaUs,
+        ipaUk,
         pos: vocabItem.pos,
         meaningVi: vocabItem.meaningVi,
         noteVi: vocabItem.noteVi || '',
@@ -277,22 +303,21 @@
   function renderVocabCard(v, questionId) {
     const key = getVocabKey(v);
     const { us, uk } = getVocabAudioPaths(v);
+    const { ipaUs, ipaUk } = getVocabIpaPair(v);
     const saved = isVocabSaved(key);
 
     return `
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <div>
-            <span class="vocab-term">${esc(v.term)}</span>
-            <span class="vocab-ipa">${esc(v.ipa)}</span>
-          </div>
+          <span class="vocab-term">${esc(v.term)}</span>
           <span class="vocab-pos">${esc(v.pos || 'phrase')}</span>
         </div>
         <div style="font-size: 13px;"><strong>${esc(v.meaningVi)}</strong></div>
         ${v.noteVi ? `<div style="font-size: 12px; color: var(--mui-text-secondary);">${esc(v.noteVi)}</div>` : ''}
-        <div class="vocab-actions" style="margin-top: 4px;">
-          ${renderVocabAudioButtons(v)}
-          <button type="button" class="audio-btn ${saved ? 'is-playing' : ''}" data-save-vocab="${esc(key)}" data-qid="${esc(questionId)}" data-term="${esc(v.term)}" data-ipa="${esc(v.ipa)}" data-pos="${esc(v.pos || 'phrase')}" data-meaning="${esc(v.meaningVi)}" data-note="${esc(v.noteVi || '')}" data-audio="${esc(us)}" data-audiouk="${esc(uk)}">
+        ${renderVocabPronRows(v)}
+        <div class="vocab-actions" style="margin-top: 4px; flex-wrap: wrap;">
+          ${renderVocabSlowBtn(v)}
+          <button type="button" class="audio-btn ${saved ? 'is-playing' : ''}" data-save-vocab="${esc(key)}" data-qid="${esc(questionId)}" data-term="${esc(v.term)}" data-ipa="${esc(ipaUs)}" data-ipauk="${esc(ipaUk)}" data-pos="${esc(v.pos || 'phrase')}" data-meaning="${esc(v.meaningVi)}" data-note="${esc(v.noteVi || '')}" data-audio="${esc(us)}" data-audiouk="${esc(uk)}">
             ${saved ? '✓ Đã lưu' : '+ Take Note'}
           </button>
         </div>
@@ -961,17 +986,15 @@
                       return `
                         <div class="vocab-card" style="margin-bottom: 8px; ${isMastered ? 'opacity: 0.72;' : ''}">
                           <div class="vocab-card-head">
-                            <div>
-                              <span class="vocab-term">${esc(v.term)}</span>
-                              <span class="vocab-ipa">${esc(v.ipa)}</span>
-                            </div>
+                            <span class="vocab-term">${esc(v.term)}</span>
                             <span class="vocab-pos">${esc(v.pos)}</span>
                           </div>
                           <div style="font-size: 13.5px;"><strong>${esc(v.meaningVi)}</strong></div>
                           ${v.noteVi ? `<div style="font-size: 12px; color: var(--mui-text-secondary);">${esc(v.noteVi)}</div>` : ''}
+                          ${renderVocabPronRows(v)}
                           <input type="text" class="mui-input" data-custom-vocab-note="${esc(key)}" placeholder="Thêm ghi chú riêng của bạn..." value="${esc(v.customNote || '')}" style="font-size: 12.5px; padding: 5px 8px; margin-top: 4px;" />
-                          <div class="vocab-actions" style="margin-top: 4px;">
-                            ${renderVocabAudioButtons(v)}
+                          <div class="vocab-actions" style="margin-top: 4px; flex-wrap: wrap;">
+                            ${renderVocabSlowBtn(v)}
                             <button type="button" class="audio-btn ${isMastered ? 'is-playing' : ''}" data-toggle-mastered="${esc(key)}">${isMastered ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}</button>
                             <button type="button" class="audio-btn" data-remove-vocab="${esc(key)}" style="color: var(--mui-error);">🗑 Xóa</button>
                           </div>
@@ -1254,6 +1277,8 @@
           vocabId: saveVocabBtn.dataset.saveVocab,
           term: saveVocabBtn.dataset.term,
           ipa: saveVocabBtn.dataset.ipa,
+          ipaUs: saveVocabBtn.dataset.ipa,
+          ipaUk: saveVocabBtn.dataset.ipauk,
           pos: saveVocabBtn.dataset.pos,
           meaningVi: saveVocabBtn.dataset.meaning,
           noteVi: saveVocabBtn.dataset.note,

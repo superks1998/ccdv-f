@@ -41,12 +41,14 @@ test('merged questions-data.js has 95 unique enriched questions and full A-D bre
   }
 });
 
-test('vocab-data.js entries have valid IPA, Vietnamese meaning, and existing non-empty US + UK MP3 audio', () => {
+test('vocab-data.js entries have valid US + UK IPA, Vietnamese meaning, and existing non-empty US + UK MP3 audio', () => {
   const win = loadBrowserBundle(V_JS);
   const vocab = Object.values(win.CCDVF_VOCAB);
   assert.ok(vocab.length > 300, `Expected >300 unique vocab items, got ${vocab.length}`);
   for (const v of vocab) {
-    assert.ok(v.term && v.ipa && v.meaningVi, `Incomplete vocab ${v.vocabId}`);
+    assert.ok(v.term && v.ipa && v.ipaUs && v.ipaUk && v.meaningVi, `Incomplete vocab/IPA on ${v.vocabId}`);
+    assert.ok(v.ipaUs.startsWith('/') && v.ipaUs.endsWith('/'), `Invalid ipaUs on ${v.vocabId}: ${v.ipaUs}`);
+    assert.ok(v.ipaUk.startsWith('/') && v.ipaUk.endsWith('/'), `Invalid ipaUk on ${v.vocabId}: ${v.ipaUk}`);
     for (const rel of [v.audioFile, v.audioFileUk]) {
       assert.ok(rel, `Missing audio path on ${v.vocabId}`);
       const audioPath = `d:\\Code\\ccdv-f-prep\\${rel.replace(/\//g, '\\')}`;

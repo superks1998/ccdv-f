@@ -747,8 +747,8 @@ body.dark-mode .select-pill.active {
 
 .vocab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
   margin-top: 10px;
 }
 
@@ -759,7 +759,7 @@ body.dark-mode .select-pill.active {
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .vocab-card-head {
@@ -773,12 +773,37 @@ body.dark-mode .select-pill.active {
   font-weight: 700;
   font-size: 14px;
   color: var(--mui-primary);
+  overflow-wrap: anywhere;
+}
+
+.vocab-pron-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--mui-border);
+}
+
+.vocab-pron-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vocab-pron-row .audio-btn {
+  flex-shrink: 0;
+  min-width: 62px;
+  justify-content: center;
 }
 
 .vocab-ipa {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--mui-text-secondary);
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 .vocab-pos {

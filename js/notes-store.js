@@ -68,7 +68,10 @@
     } else {
       for (const item of vocabItems) {
         const mastered = (state.masteredVocabIds || []).includes(item.vocabId || item.term) ? ' [Đã thuộc]' : '';
-        lines.push(`- **${item.term}** \`${item.ipa || ''}\` *(${item.pos || 'phrase'})*${mastered}: ${item.meaningVi}`);
+        const ipaUs = item.ipaUs || item.ipa || '';
+        const ipaUk = item.ipaUk || '';
+        const ipaText = ipaUk && ipaUk !== ipaUs ? `US \`${ipaUs}\` • UK \`${ipaUk}\`` : `\`${ipaUs}\``;
+        lines.push(`- **${item.term}** ${ipaText} *(${item.pos || 'phrase'})*${mastered}: ${item.meaningVi}`);
         if (item.noteVi) lines.push(`  - Ghi chú: ${item.noteVi}`);
         if (item.customNote) lines.push(`  - Take note cá nhân: ${item.customNote}`);
         if (item.questionId) lines.push(`  - Xuất hiện ở: Câu #${item.questionId}`);

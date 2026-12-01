@@ -1,0 +1,1537 @@
+[
+  {
+    "vocabId": "v_0001",
+    "ipaUs": "/ˈtiːmmeɪt/",
+    "ipaUk": "/ˈtiːmmeɪt/"
+  },
+  {
+    "vocabId": "v_0002",
+    "ipaUs": "/ˈkɑːntekst ˌendʒɪˈnɪrɪŋ/",
+    "ipaUk": "/ˈkɒntekst ˌendʒɪˈnɪərɪŋ/"
+  },
+  {
+    "vocabId": "v_0003",
+    "ipaUs": "/prɑːmpt ˌendʒɪˈnɪrɪŋ/",
+    "ipaUk": "/prɒmpt ˌendʒɪˈnɪərɪŋ/"
+  },
+  {
+    "vocabId": "v_0004",
+    "ipaUs": "/ˌɪntərˈtʃeɪndʒəbli/",
+    "ipaUk": "/ˌɪntəˈtʃeɪndʒəbli/"
+  },
+  {
+    "vocabId": "v_0005",
+    "ipaUs": "/əˈplaɪ tuː/",
+    "ipaUk": "/əˈplaɪ tuː/"
+  },
+  {
+    "vocabId": "v_0006",
+    "ipaUs": "/ˈlɔːŋ ˌrʌnɪŋ/",
+    "ipaUk": "/ˈlɒŋ ˌrʌnɪŋ/"
+  },
+  {
+    "vocabId": "v_0007",
+    "ipaUs": "/ˈmʌlti step/",
+    "ipaUk": "/ˈmʌlti step/"
+  },
+  {
+    "vocabId": "v_0008",
+    "ipaUs": "/dɪˈskraɪb/",
+    "ipaUk": "/dɪˈskraɪb/"
+  },
+  {
+    "vocabId": "v_0009",
+    "ipaUs": "/dɪˈstɪŋkʃən/",
+    "ipaUk": "/dɪˈstɪŋkʃən/"
+  },
+  {
+    "vocabId": "v_0010",
+    "ipaUs": "/ˈfoʊkəs ɑːn/",
+    "ipaUk": "/ˈfəʊkəs ɒn/"
+  },
+  {
+    "vocabId": "v_0011",
+    "ipaUs": "/waɪl/",
+    "ipaUk": "/waɪl/"
+  },
+  {
+    "vocabId": "v_0012",
+    "ipaUs": "/ˈseʃən/",
+    "ipaUk": "/ˈseʃən/"
+  },
+  {
+    "vocabId": "v_0013",
+    "ipaUs": "/tɜːrm/",
+    "ipaUk": "/tɜːm/"
+  },
+  {
+    "vocabId": "v_0014",
+    "ipaUs": "/rɪˈpleɪs/",
+    "ipaUk": "/rɪˈpleɪs/"
+  },
+  {
+    "vocabId": "v_0015",
+    "ipaUs": "/əˈkrɔːs ði ˈɪndəstri/",
+    "ipaUk": "/əˈkrɒs ði ˈɪndəstri/"
+  },
+  {
+    "vocabId": "v_0016",
+    "ipaUs": "/ʃeɪp/",
+    "ipaUk": "/ʃeɪp/"
+  },
+  {
+    "vocabId": "v_0017",
+    "ipaUs": "/tɜːrn/",
+    "ipaUk": "/tɜːn/"
+  },
+  {
+    "vocabId": "v_0018",
+    "ipaUs": "/teɪk steps tuː/",
+    "ipaUk": "/teɪk steps tuː/"
+  },
+  {
+    "vocabId": "v_0019",
+    "ipaUs": "/ˈreləvənt steɪt/",
+    "ipaUk": "/ˈreləvənt steɪt/"
+  },
+  {
+    "vocabId": "v_0020",
+    "ipaUs": "/əˈdres/",
+    "ipaUk": "/əˈdres/"
+  },
+  {
+    "vocabId": "v_0021",
+    "ipaUs": "/ˈwɜːrkfloʊ/",
+    "ipaUk": "/ˈwɜːkfləʊ/"
+  },
+  {
+    "vocabId": "v_0022",
+    "ipaUs": "/ˌoʊvərˈlæpɪŋ/",
+    "ipaUk": "/ˌəʊvəˈlæpɪŋ/"
+  },
+  {
+    "vocabId": "v_0023",
+    "ipaUs": "/ˌwel ˈleɪbəld/",
+    "ipaUk": "/ˌwel ˈleɪbld/"
+  },
+  {
+    "vocabId": "v_0024",
+    "ipaUs": "/ˈdemənstreɪt/",
+    "ipaUk": "/ˈdemənstreɪt/"
+  },
+  {
+    "vocabId": "v_0025",
+    "ipaUs": "/ˈaʊtpʊt ˈfɔːrmæt/",
+    "ipaUk": "/ˈaʊtpʊt ˈfɔːmæt/"
+  },
+  {
+    "vocabId": "v_0026",
+    "ipaUs": "/ɡaɪd/",
+    "ipaUk": "/ɡaɪd/"
+  },
+  {
+    "vocabId": "v_0027",
+    "ipaUs": "/bɪˈheɪvjər/",
+    "ipaUk": "/bɪˈheɪvjə/"
+  },
+  {
+    "vocabId": "v_0028",
+    "ipaUs": "/ˌæplɪˈkeɪʃən/",
+    "ipaUk": "/ˌæplɪˈkeɪʃən/"
+  },
+  {
+    "vocabId": "v_0029",
+    "ipaUs": "/ɡaɪd bɪˈheɪvjər/",
+    "ipaUk": "/ɡaɪd bɪˈheɪvjə/"
+  },
+  {
+    "vocabId": "v_0030",
+    "ipaUs": "/ˈmʌlti ʃɑːt ˈprɑːmptɪŋ/",
+    "ipaUk": "/ˈmʌlti ʃɒt ˈprɒmptɪŋ/"
+  },
+  {
+    "vocabId": "v_0031",
+    "ipaUs": "/ɪnˈkluːd/",
+    "ipaUk": "/ɪnˈkluːd/"
+  },
+  {
+    "vocabId": "v_0032",
+    "ipaUs": "/mætʃ/",
+    "ipaUk": "/mætʃ/"
+  },
+  {
+    "vocabId": "v_0033",
+    "ipaUs": "/ˈzɪroʊ ʃɑːt ˈprɑːmptɪŋ/",
+    "ipaUk": "/ˈzɪərəʊ ʃɒt ˈprɒmptɪŋ/"
+  },
+  {
+    "vocabId": "v_0034",
+    "ipaUs": "/rɪˈlaɪ ɑːn/",
+    "ipaUk": "/rɪˈlaɪ ɒn/"
+  },
+  {
+    "vocabId": "v_0035",
+    "ipaUs": "/kənˈsɪstəntli/",
+    "ipaUk": "/kənˈsɪstəntli/"
+  },
+  {
+    "vocabId": "v_0036",
+    "ipaUs": "/ˈɪnkʌmɪŋ rɪˈkwests/",
+    "ipaUk": "/ˈɪnkʌmɪŋ rɪˈkwests/"
+  },
+  {
+    "vocabId": "v_0037",
+    "ipaUs": "/ɪmˈbed/",
+    "ipaUk": "/ɪmˈbed/"
+  },
+  {
+    "vocabId": "v_0038",
+    "ipaUs": "/rɪˈtriːv/",
+    "ipaUk": "/rɪˈtriːv/"
+  },
+  {
+    "vocabId": "v_0039",
+    "ipaUs": "/æt ˈrʌntaɪm/",
+    "ipaUk": "/æt ˈrʌntaɪm/"
+  },
+  {
+    "vocabId": "v_0040",
+    "ipaUs": "/ˈrefərəns məˈtɪriəl/",
+    "ipaUk": "/ˈrefrəns məˈtɪəriəl/"
+  },
+  {
+    "vocabId": "v_0041",
+    "ipaUs": "/ˈkʌstəm ˈmɑːdəl/",
+    "ipaUk": "/ˈkʌstəm ˈmɒdl/"
+  },
+  {
+    "vocabId": "v_0042",
+    "ipaUs": "/dɪˈplɔɪmənt/",
+    "ipaUk": "/dɪˈplɔɪmənt/"
+  },
+  {
+    "vocabId": "v_0043",
+    "ipaUs": "/ˈdʊrɪŋ ˌɑːpəˈreɪʃən/",
+    "ipaUk": "/ˈdjʊərɪŋ ˌɒpəˈreɪʃən/"
+  },
+  {
+    "vocabId": "v_0044",
+    "ipaUs": "/ˈaʊtpʊt/",
+    "ipaUk": "/ˈaʊtpʊt/"
+  },
+  {
+    "vocabId": "v_0045",
+    "ipaUs": "/ˈbriːfli/",
+    "ipaUk": "/ˈbriːfli/"
+  },
+  {
+    "vocabId": "v_0046",
+    "ipaUs": "/muːv ɑːn/",
+    "ipaUk": "/muːv ɒn/"
+  },
+  {
+    "vocabId": "v_0047",
+    "ipaUs": "/ˈkjuːmjələtɪv/",
+    "ipaUk": "/ˈkjuːmjələtɪv/"
+  },
+  {
+    "vocabId": "v_0048",
+    "ipaUs": "/ˈkɑːntekst ˈwɪndoʊ/",
+    "ipaUk": "/ˈkɒntekst ˈwɪndəʊ/"
+  },
+  {
+    "vocabId": "v_0049",
+    "ipaUs": "/ˈreləvənt/",
+    "ipaUk": "/ˈreləvənt/"
+  },
+  {
+    "vocabId": "v_0050",
+    "ipaUs": "/ˈhændəl/",
+    "ipaUk": "/ˈhændl/"
+  },
+  {
+    "vocabId": "v_0051",
+    "ipaUs": "/əˈkjuːmjəleɪt/",
+    "ipaUk": "/əˈkjuːmjəleɪt/"
+  },
+  {
+    "vocabId": "v_0052",
+    "ipaUs": "/ˈpruːnɪŋ/",
+    "ipaUk": "/ˈpruːnɪŋ/"
+  },
+  {
+    "vocabId": "v_0053",
+    "ipaUs": "/rɪˈmuːv/",
+    "ipaUk": "/rɪˈmuːv/"
+  },
+  {
+    "vocabId": "v_0054",
+    "ipaUs": "/prɑːmpt ˈkæʃɪŋ/",
+    "ipaUk": "/prɒmpt ˈkæʃɪŋ/"
+  },
+  {
+    "vocabId": "v_0055",
+    "ipaUs": "/ˈsʌbsɪkwənt/",
+    "ipaUk": "/ˈsʌbsɪkwənt/"
+  },
+  {
+    "vocabId": "v_0056",
+    "ipaUs": "/swɪtʃ tuː/",
+    "ipaUk": "/swɪtʃ tuː/"
+  },
+  {
+    "vocabId": "v_0057",
+    "ipaUs": "/ɪˈfɪʃəntli/",
+    "ipaUk": "/ɪˈfɪʃəntli/"
+  },
+  {
+    "vocabId": "v_0058",
+    "ipaUs": "/ˈtreɪdɔːf/",
+    "ipaUk": "/ˈtreɪdɒf/"
+  },
+  {
+    "vocabId": "v_0059",
+    "ipaUs": "/ɪnˈdefɪnətli/",
+    "ipaUk": "/ɪnˈdefɪnətli/"
+  },
+  {
+    "vocabId": "v_0060",
+    "ipaUs": "/fʊl ˈrekərd/",
+    "ipaUk": "/fʊl ˈrekɔːd/"
+  },
+  {
+    "vocabId": "v_0061",
+    "ipaUs": "/ˈeksɪkjuːt/",
+    "ipaUk": "/ˈeksɪkjuːt/"
+  },
+  {
+    "vocabId": "v_0062",
+    "ipaUs": "/ˈsiːkrəts ˈmænɪdʒər/",
+    "ipaUk": "/ˈsiːkrəts ˈmænɪdʒə/"
+  },
+  {
+    "vocabId": "v_0063",
+    "ipaUs": "/stɔːr/",
+    "ipaUk": "/stɔː/"
+  },
+  {
+    "vocabId": "v_0064",
+    "ipaUs": "/dɪˈbeɪt/",
+    "ipaUk": "/dɪˈbeɪt/"
+  },
+  {
+    "vocabId": "v_0065",
+    "ipaUs": "/ˈsteɪdʒɪŋ/",
+    "ipaUk": "/ˈsteɪdʒɪŋ/"
+  },
+  {
+    "vocabId": "v_0066",
+    "ipaUs": "/əˈkrɔːs/",
+    "ipaUk": "/əˈkrɒs/"
+  },
+  {
+    "vocabId": "v_0067",
+    "ipaUs": "/ɪnˈvaɪrənmənt/",
+    "ipaUk": "/ɪnˈvaɪrənmənt/"
+  },
+  {
+    "vocabId": "v_0068",
+    "ipaUs": "/dɪˈstɪŋkt/",
+    "ipaUk": "/dɪˈstɪŋkt/"
+  },
+  {
+    "vocabId": "v_0069",
+    "ipaUs": "/ˈkɑːmprəmaɪz/",
+    "ipaUk": "/ˈkɒmprəmaɪz/"
+  },
+  {
+    "vocabId": "v_0070",
+    "ipaUs": "/ˈlaɪfsaɪkəl/",
+    "ipaUk": "/ˈlaɪfsaɪkl/"
+  },
+  {
+    "vocabId": "v_0071",
+    "ipaUs": "/ˈroʊteɪt/",
+    "ipaUk": "/rəʊˈteɪt/"
+  },
+  {
+    "vocabId": "v_0072",
+    "ipaUs": "/æt ˈrændəm ˈɪntərvəlz/",
+    "ipaUk": "/æt ˈrændəm ˈɪntəvlz/"
+  },
+  {
+    "vocabId": "v_0073",
+    "ipaUs": "/ɑːn ðə ɡraʊndz ðæt/",
+    "ipaUk": "/ɒn ðə ɡraʊndz ðæt/"
+  },
+  {
+    "vocabId": "v_0074",
+    "ipaUs": "/ˌaɪsəˈleɪʃən/",
+    "ipaUk": "/ˌaɪsəˈleɪʃən/"
+  },
+  {
+    "vocabId": "v_0075",
+    "ipaUs": "/sɪmˈplɪsəti/",
+    "ipaUk": "/sɪmˈplɪsəti/"
+  },
+  {
+    "vocabId": "v_0076",
+    "ipaUs": "/ˌprɑːpəˈɡeɪʃən/",
+    "ipaUk": "/ˌprɒpəˈɡeɪʃən/"
+  },
+  {
+    "vocabId": "v_0077",
+    "ipaUs": "/ˌɑːpəˈreɪʃənəl ˈtreɪdɔːf/",
+    "ipaUk": "/ˌɒpəˈreɪʃənl ˈtreɪdɒf/"
+  },
+  {
+    "vocabId": "v_0078",
+    "ipaUs": "/ˈrɪski/",
+    "ipaUk": "/ˈrɪski/"
+  },
+  {
+    "vocabId": "v_0079",
+    "ipaUs": "/dɪˈplɔɪ/",
+    "ipaUk": "/dɪˈplɔɪ/"
+  },
+  {
+    "vocabId": "v_0080",
+    "ipaUs": "/ɪkˈstend/",
+    "ipaUk": "/ɪkˈstend/"
+  },
+  {
+    "vocabId": "v_0081",
+    "ipaUs": "/ɪnˈvoʊk/",
+    "ipaUk": "/ɪnˈvəʊk/"
+  },
+  {
+    "vocabId": "v_0082",
+    "ipaUs": "/kənˈsɪst ʌv/",
+    "ipaUk": "/kənˈsɪst ɒv/"
+  },
+  {
+    "vocabId": "v_0083",
+    "ipaUs": "/səˈpɔːrt skrɪpts/",
+    "ipaUk": "/səˈpɔːt skrɪpts/"
+  },
+  {
+    "vocabId": "v_0084",
+    "ipaUs": "/loʊd/",
+    "ipaUk": "/ləʊd/"
+  },
+  {
+    "vocabId": "v_0085",
+    "ipaUs": "/raɪt pleɪs/",
+    "ipaUk": "/raɪt pleɪs/"
+  },
+  {
+    "vocabId": "v_0086",
+    "ipaUs": "/dɪˈfaɪn/",
+    "ipaUk": "/dɪˈfaɪn/"
+  },
+  {
+    "vocabId": "v_0087",
+    "ipaUs": "/ˈɪnlaɪn/",
+    "ipaUk": "/ˈɪnlaɪn/"
+  },
+  {
+    "vocabId": "v_0088",
+    "ipaUs": "/rɪˈpɑːzətɔːri/",
+    "ipaUk": "/rɪˈpɒzətri/"
+  },
+  {
+    "vocabId": "v_0089",
+    "ipaUs": "/hæv ˈækses tuː/",
+    "ipaUk": "/hæv ˈækses tuː/"
+  },
+  {
+    "vocabId": "v_0090",
+    "ipaUs": "/ˈsɔːrs koʊd/",
+    "ipaUk": "/ˈsɔːs kəʊd/"
+  },
+  {
+    "vocabId": "v_0091",
+    "ipaUs": "/ˈlaɪbreri ˈmɑːdʒuːl/",
+    "ipaUk": "/ˈlaɪbrəri ˈmɒdʒuːl/"
+  },
+  {
+    "vocabId": "v_0092",
+    "ipaUs": "/ɪnˈsted ʌv/",
+    "ipaUk": "/ɪnˈsted ɒv/"
+  },
+  {
+    "vocabId": "v_0093",
+    "ipaUs": "/dəˈrektəri/",
+    "ipaUk": "/dəˈrektəri/"
+  },
+  {
+    "vocabId": "v_0094",
+    "ipaUs": "/ˈrekəɡnaɪz/",
+    "ipaUk": "/ˈrekəɡnaɪz/"
+  },
+  {
+    "vocabId": "v_0095",
+    "ipaUs": "/dɪˈskʌvər/",
+    "ipaUk": "/dɪˈskʌvə/"
+  },
+  {
+    "vocabId": "v_0096",
+    "ipaUs": "/skrætʃ dəˈrektəri/",
+    "ipaUk": "/skrætʃ dəˈrektəri/"
+  },
+  {
+    "vocabId": "v_0097",
+    "ipaUs": "/ˈmænjuəli/",
+    "ipaUk": "/ˈmænjuəli/"
+  },
+  {
+    "vocabId": "v_0098",
+    "ipaUs": "/kənˈfɪɡjər/",
+    "ipaUk": "/kənˈfɪɡə/"
+  },
+  {
+    "vocabId": "v_0099",
+    "ipaUs": "/ˈprɑːdʒekt/",
+    "ipaUk": "/ˈprɒdʒekt/"
+  },
+  {
+    "vocabId": "v_0100",
+    "ipaUs": "/pərˈmɪʃən/",
+    "ipaUk": "/pəˈmɪʃən/"
+  },
+  {
+    "vocabId": "v_0101",
+    "ipaUs": "/ɪnˈvaɪrənmənt spəˈsɪfɪk/",
+    "ipaUk": "/ɪnˈvaɪrənmənt spəˈsɪfɪk/"
+  },
+  {
+    "vocabId": "v_0102",
+    "ipaUs": "/kənˈsɪstənt/",
+    "ipaUk": "/kənˈsɪstənt/"
+  },
+  {
+    "vocabId": "v_0103",
+    "ipaUs": "/ˈmekənɪzəm/",
+    "ipaUk": "/ˈmekənɪzəm/"
+  },
+  {
+    "vocabId": "v_0104",
+    "ipaUs": "/wʊd juːz/",
+    "ipaUk": "/wʊd juːz/"
+  },
+  {
+    "vocabId": "v_0105",
+    "ipaUs": "/ˈspredʃiːt/",
+    "ipaUk": "/ˈspredʃiːt/"
+  },
+  {
+    "vocabId": "v_0106",
+    "ipaUs": "/baɪ hænd/",
+    "ipaUk": "/baɪ hænd/"
+  },
+  {
+    "vocabId": "v_0107",
+    "ipaUs": "/ɪˈvɑːlv/",
+    "ipaUk": "/ɪˈvɒlv/"
+  },
+  {
+    "vocabId": "v_0108",
+    "ipaUs": "/ɪnˈvaɪrənmənt ˈveriəbəl/",
+    "ipaUk": "/ɪnˈvaɪrənmənt ˈveəriəbl/"
+  },
+  {
+    "vocabId": "v_0109",
+    "ipaUs": "/ɑːn ðer oʊn/",
+    "ipaUk": "/ɒn ðeər əʊn/"
+  },
+  {
+    "vocabId": "v_0110",
+    "ipaUs": "/ˈsɪstəm prɑːmpt/",
+    "ipaUk": "/ˈsɪstəm prɒmpt/"
+  },
+  {
+    "vocabId": "v_0111",
+    "ipaUs": "/æt ðə stɑːrt ʌv/",
+    "ipaUk": "/æt ðə stɑːt ɒv/"
+  },
+  {
+    "vocabId": "v_0112",
+    "ipaUs": "/skoʊp/",
+    "ipaUk": "/skəʊp/"
+  },
+  {
+    "vocabId": "v_0113",
+    "ipaUs": "/pərˈsɪst/",
+    "ipaUk": "/pəˈsɪst/"
+  },
+  {
+    "vocabId": "v_0114",
+    "ipaUs": "/ˈeɪdʒənt/",
+    "ipaUk": "/ˈeɪdʒənt/"
+  },
+  {
+    "vocabId": "v_0115",
+    "ipaUs": "/ˈriːsɜːrtʃ tæsk/",
+    "ipaUk": "/rɪˈsɜːtʃ tɑːsk/"
+  },
+  {
+    "vocabId": "v_0116",
+    "ipaUs": "/breɪk ˈɪntuː/",
+    "ipaUk": "/breɪk ˈɪntuː/"
+  },
+  {
+    "vocabId": "v_0117",
+    "ipaUs": "/hænd tuː/",
+    "ipaUk": "/hænd tuː/"
+  },
+  {
+    "vocabId": "v_0118",
+    "ipaUs": "/kənˈsɑːlɪdeɪt/",
+    "ipaUk": "/kənˈsɒlɪdeɪt/"
+  },
+  {
+    "vocabId": "v_0119",
+    "ipaUs": "/ˈeɪdʒənt ˈpætərn/",
+    "ipaUk": "/ˈeɪdʒənt ˈpætən/"
+  },
+  {
+    "vocabId": "v_0120",
+    "ipaUs": "/əˈplaɪ/",
+    "ipaUk": "/əˈplaɪ/"
+  },
+  {
+    "vocabId": "v_0121",
+    "ipaUs": "/ˈɔːrkəstreɪtər/",
+    "ipaUk": "/ˈɔːkəstreɪtə/"
+  },
+  {
+    "vocabId": "v_0122",
+    "ipaUs": "/ˈspeʃəlaɪzd/",
+    "ipaUk": "/ˈspeʃəlaɪzd/"
+  },
+  {
+    "vocabId": "v_0123",
+    "ipaUs": "/əˈsaɪn tuː/",
+    "ipaUk": "/əˈsaɪn tuː/"
+  },
+  {
+    "vocabId": "v_0124",
+    "ipaUs": "/ɪn ədˈvæns/",
+    "ipaUk": "/ɪn ədˈvɑːns/"
+  },
+  {
+    "vocabId": "v_0125",
+    "ipaUs": "/ɪnˈtaɪər/",
+    "ipaUk": "/ɪnˈtaɪə/"
+  },
+  {
+    "vocabId": "v_0126",
+    "ipaUs": "/ˌeksɪˈkjuːʃən/",
+    "ipaUk": "/ˌeksɪˈkjuːʃən/"
+  },
+  {
+    "vocabId": "v_0127",
+    "ipaUs": "/drɑːp/",
+    "ipaUk": "/drɒp/"
+  },
+  {
+    "vocabId": "v_0128",
+    "ipaUs": "/ˈsʌbtæsk/",
+    "ipaUk": "/ˈsʌbtɑːsk/"
+  },
+  {
+    "vocabId": "v_0129",
+    "ipaUs": "/ˈtuːl juːs luːp/",
+    "ipaUk": "/ˈtuːl juːs luːp/"
+  },
+  {
+    "vocabId": "v_0130",
+    "ipaUs": "/ˈsɪŋɡəl/",
+    "ipaUk": "/ˈsɪŋɡl/"
+  },
+  {
+    "vocabId": "v_0131",
+    "ipaUs": "/ˈmænɪdʒ/",
+    "ipaUk": "/ˈmænɪdʒ/"
+  },
+  {
+    "vocabId": "v_0132",
+    "ipaUs": "/tʃek ˈɪntuː/",
+    "ipaUk": "/tʃek ˈɪntuː/"
+  },
+  {
+    "vocabId": "v_0133",
+    "ipaUs": "/kənˌfɪɡjəˈreɪʃən faɪl/",
+    "ipaUk": "/kənˌfɪɡəˈreɪʃən faɪl/"
+  },
+  {
+    "vocabId": "v_0134",
+    "ipaUs": "/kənˈstrʌkt/",
+    "ipaUk": "/kənˈstrʌkt/"
+  },
+  {
+    "vocabId": "v_0135",
+    "ipaUs": "/ˌɪnkənˈsɪstənt/",
+    "ipaUk": "/ˌɪnkənˈsɪstənt/"
+  },
+  {
+    "vocabId": "v_0136",
+    "ipaUs": "/ɡoʊ aʊt/",
+    "ipaUk": "/ɡəʊ aʊt/"
+  },
+  {
+    "vocabId": "v_0137",
+    "ipaUs": "/ˈkoʊd rɪˌvjuː/",
+    "ipaUk": "/ˈkəʊd rɪˌvjuː/"
+  },
+  {
+    "vocabId": "v_0138",
+    "ipaUs": "/teɪk steps/",
+    "ipaUk": "/teɪk steps/"
+  },
+  {
+    "vocabId": "v_0139",
+    "ipaUs": "/step/",
+    "ipaUk": "/step/"
+  },
+  {
+    "vocabId": "v_0140",
+    "ipaUs": "/ˈvɜːrʒən kənˈtroʊl/",
+    "ipaUk": "/ˈvɜːʃən kənˈtrəʊl/"
+  },
+  {
+    "vocabId": "v_0141",
+    "ipaUs": "/ˈoʊvər taɪm/",
+    "ipaUk": "/ˈəʊvə taɪm/"
+  },
+  {
+    "vocabId": "v_0142",
+    "ipaUs": "/ˈrʌntaɪm kənˈstrʌkʃən/",
+    "ipaUk": "/ˈrʌntaɪm kənˈstrʌkʃən/"
+  },
+  {
+    "vocabId": "v_0143",
+    "ipaUs": "/ˈstriːmlaɪnd/",
+    "ipaUk": "/ˈstriːmlaɪnd/"
+  },
+  {
+    "vocabId": "v_0144",
+    "ipaUs": "/ˈsɪŋɡəl sɔːrs əv truːθ/",
+    "ipaUk": "/ˈsɪŋɡl sɔːs əv truːθ/"
+  },
+  {
+    "vocabId": "v_0145",
+    "ipaUs": "/ˈɑːpʃənəl/",
+    "ipaUk": "/ˈɒpʃənl/"
+  },
+  {
+    "vocabId": "v_0146",
+    "ipaUs": "/ˈɜːrdʒənt/",
+    "ipaUk": "/ˈɜːdʒənt/"
+  },
+  {
+    "vocabId": "v_0147",
+    "ipaUs": "/ɪˈstæblɪʃ/",
+    "ipaUk": "/ɪˈstæblɪʃ/"
+  },
+  {
+    "vocabId": "v_0148",
+    "ipaUs": "/ˈvɜːrʒən kənˈtroʊl/",
+    "ipaUk": "/ˈvɜːʃən kənˈtrəʊl/"
+  },
+  {
+    "vocabId": "v_0149",
+    "ipaUs": "/əˌlɔːŋˈsaɪd/",
+    "ipaUk": "/əˌlɒŋˈsaɪd/"
+  },
+  {
+    "vocabId": "v_0150",
+    "ipaUs": "/ˌdiːkəmˈpoʊz/",
+    "ipaUk": "/ˌdiːkəmˈpəʊz/"
+  },
+  {
+    "vocabId": "v_0151",
+    "ipaUs": "/ˈdelɪɡeɪt/",
+    "ipaUk": "/ˈdelɪɡeɪt/"
+  },
+  {
+    "vocabId": "v_0152",
+    "ipaUs": "/ˈdeɪtə rɪˈtriːvəl/",
+    "ipaUk": "/ˈdeɪtə rɪˈtriːvl/"
+  },
+  {
+    "vocabId": "v_0153",
+    "ipaUs": "/rɪˈdʌndənt/",
+    "ipaUk": "/rɪˈdʌndənt/"
+  },
+  {
+    "vocabId": "v_0154",
+    "ipaUs": "/ɪkˈsiːd/",
+    "ipaUk": "/ɪkˈsiːd/"
+  },
+  {
+    "vocabId": "v_0155",
+    "ipaUs": "/ˌkɑːntrəˈdɪkt/",
+    "ipaUk": "/ˌkɒntrəˈdɪkt/"
+  },
+  {
+    "vocabId": "v_0156",
+    "ipaUs": "/pæs əˈlɔːŋ/",
+    "ipaUk": "/pɑːs əˈlɒŋ/"
+  },
+  {
+    "vocabId": "v_0157",
+    "ipaUs": "/əˈproʊpriət/",
+    "ipaUk": "/əˈprəʊpriət/"
+  },
+  {
+    "vocabId": "v_0158",
+    "ipaUs": "/ˈfeɪljər/",
+    "ipaUk": "/ˈfeɪljə/"
+  },
+  {
+    "vocabId": "v_0159",
+    "ipaUs": "/ˈeskəleɪt/",
+    "ipaUk": "/ˈeskəleɪt/"
+  },
+  {
+    "vocabId": "v_0160",
+    "ipaUs": "/ˈɔːdɪt/",
+    "ipaUk": "/ˈɔːdɪt/"
+  },
+  {
+    "vocabId": "v_0161",
+    "ipaUs": "/ˈæftər ðə fækt/",
+    "ipaUk": "/ˈɑːftə ðə fækt/"
+  },
+  {
+    "vocabId": "v_0162",
+    "ipaUs": "/riːd ˈækses/",
+    "ipaUk": "/riːd ˈækses/"
+  },
+  {
+    "vocabId": "v_0163",
+    "ipaUs": "/rɪˈzɑːlv/",
+    "ipaUk": "/rɪˈzɒlv/"
+  },
+  {
+    "vocabId": "v_0164",
+    "ipaUs": "/ruːt/",
+    "ipaUk": "/ruːt/"
+  },
+  {
+    "vocabId": "v_0165",
+    "ipaUs": "/ɪnˈfɔːrs/",
+    "ipaUk": "/ɪnˈfɔːs/"
+  },
+  {
+    "vocabId": "v_0166",
+    "ipaUs": "/ˈvælɪdeɪt əˈɡenst/",
+    "ipaUk": "/ˈvælɪdeɪt əˈɡenst/"
+  },
+  {
+    "vocabId": "v_0167",
+    "ipaUs": "/ˈhændɔːf ˈkɑːntrækt/",
+    "ipaUk": "/ˈhændɒf ˈkɒntrækt/"
+  },
+  {
+    "vocabId": "v_0168",
+    "ipaUs": "/ɪkˈsplɪsɪt/",
+    "ipaUk": "/ɪkˈsplɪsɪt/"
+  },
+  {
+    "vocabId": "v_0169",
+    "ipaUs": "/kəˈlæps/",
+    "ipaUk": "/kəˈlæps/"
+  },
+  {
+    "vocabId": "v_0170",
+    "ipaUs": "/ɪn wʌn pæs/",
+    "ipaUk": "/ɪn wʌn pɑːs/"
+  },
+  {
+    "vocabId": "v_0171",
+    "ipaUs": "/ˌkeɪpəˈbɪləti/",
+    "ipaUk": "/ˌkeɪpəˈbɪləti/"
+  },
+  {
+    "vocabId": "v_0172",
+    "ipaUs": "/æd tuː/",
+    "ipaUk": "/æd tuː/"
+  },
+  {
+    "vocabId": "v_0173",
+    "ipaUs": "/ˈbɪlt ɪn tuːl/",
+    "ipaUk": "/ˈbɪlt ɪn tuːl/"
+  },
+  {
+    "vocabId": "v_0174",
+    "ipaUs": "/ˈjuːs keɪs/",
+    "ipaUk": "/ˈjuːs keɪs/"
+  },
+  {
+    "vocabId": "v_0175",
+    "ipaUs": "/ˈɑːpʃən/",
+    "ipaUk": "/ˈɒpʃən/"
+  },
+  {
+    "vocabId": "v_0176",
+    "ipaUs": "/tʃuːz/",
+    "ipaUk": "/tʃuːz/"
+  },
+  {
+    "vocabId": "v_0177",
+    "ipaUs": "/fəˈmɪliər/",
+    "ipaUk": "/fəˈmɪliə/"
+  },
+  {
+    "vocabId": "v_0178",
+    "ipaUs": "/ˈpraɪər ɪkˈspɪriəns/",
+    "ipaUk": "/ˈpraɪər ɪkˈspɪəriəns/"
+  },
+  {
+    "vocabId": "v_0179",
+    "ipaUs": "/əˈveɪləbəl/",
+    "ipaUk": "/əˈveɪləbl/"
+  },
+  {
+    "vocabId": "v_0180",
+    "ipaUs": "/əˈmʌŋ/",
+    "ipaUk": "/əˈmʌŋ/"
+  },
+  {
+    "vocabId": "v_0181",
+    "ipaUs": "/ˈɡɪvən/",
+    "ipaUk": "/ˈɡɪvən/"
+  },
+  {
+    "vocabId": "v_0182",
+    "ipaUs": "/dɪˈveləpmənt tuːlz/",
+    "ipaUk": "/dɪˈveləpmənt tuːlz/"
+  },
+  {
+    "vocabId": "v_0183",
+    "ipaUs": "/ˌriːˈjuːs/",
+    "ipaUk": "/ˌriːˈjuːs/"
+  },
+  {
+    "vocabId": "v_0184",
+    "ipaUs": "/ˌɪntɪˈɡreɪʃən ˈkɑːntekst/",
+    "ipaUk": "/ˌɪntɪˈɡreɪʃən ˈkɒntekst/"
+  },
+  {
+    "vocabId": "v_0185",
+    "ipaUs": "/ˈstrʌktʃərd ˈdʒeɪsɑːn ˈaʊtpʊt/",
+    "ipaUk": "/ˈstrʌktʃəd ˈdʒeɪsɒn ˈaʊtpʊt/"
+  },
+  {
+    "vocabId": "v_0186",
+    "ipaUs": "/ˈdaʊnstriːm/",
+    "ipaUk": "/ˈdaʊnstriːm/"
+  },
+  {
+    "vocabId": "v_0187",
+    "ipaUs": "/ˈskiːmə/",
+    "ipaUk": "/ˈskiːmə/"
+  },
+  {
+    "vocabId": "v_0188",
+    "ipaUs": "/rɪˈdʒekt/",
+    "ipaUk": "/rɪˈdʒekt/"
+  },
+  {
+    "vocabId": "v_0189",
+    "ipaUs": "/ˌmælˈfɔːrmd/",
+    "ipaUk": "/ˌmælˈfɔːmd/"
+  },
+  {
+    "vocabId": "v_0190",
+    "ipaUs": "/pleɪn ˈɪŋɡlɪʃ/",
+    "ipaUk": "/pleɪn ˈɪŋɡlɪʃ/"
+  },
+  {
+    "vocabId": "v_0191",
+    "ipaUs": "/pɑːrs/",
+    "ipaUk": "/pɑːz/"
+  },
+  {
+    "vocabId": "v_0192",
+    "ipaUs": "/ˈstrʌktʃər/",
+    "ipaUk": "/ˈstrʌktʃə/"
+  },
+  {
+    "vocabId": "v_0193",
+    "ipaUs": "/ˌvælɪˈdeɪʃən/",
+    "ipaUk": "/ˌvælɪˈdeɪʃən/"
+  },
+  {
+    "vocabId": "v_0194",
+    "ipaUs": "/pæs ˈdaʊnstriːm/",
+    "ipaUk": "/pɑːs ˈdaʊnstriːm/"
+  },
+  {
+    "vocabId": "v_0195",
+    "ipaUs": "/ˈfriː fɔːrm tekst/",
+    "ipaUk": "/ˈfriː fɔːm tekst/"
+  },
+  {
+    "vocabId": "v_0196",
+    "ipaUs": "/ˈfleksəbəl/",
+    "ipaUk": "/ˈfleksəbl/"
+  },
+  {
+    "vocabId": "v_0197",
+    "ipaUs": "/ˈedʒ keɪs/",
+    "ipaUk": "/ˈedʒ keɪs/"
+  },
+  {
+    "vocabId": "v_0198",
+    "ipaUs": "/ˈrefərəns/",
+    "ipaUk": "/ˈrefrəns/"
+  },
+  {
+    "vocabId": "v_0199",
+    "ipaUs": "/əˈkeɪʒənəli/",
+    "ipaUk": "/əˈkeɪʒənəli/"
+  },
+  {
+    "vocabId": "v_0200",
+    "ipaUs": "/ˈkɑːntekst drɪft/",
+    "ipaUk": "/ˈkɒntekst drɪft/"
+  },
+  {
+    "vocabId": "v_0201",
+    "ipaUs": "/weɪt/",
+    "ipaUk": "/weɪt/"
+  },
+  {
+    "vocabId": "v_0202",
+    "ipaUs": "/steɪl/",
+    "ipaUk": "/steɪl/"
+  },
+  {
+    "vocabId": "v_0203",
+    "ipaUs": "/drɪft/",
+    "ipaUk": "/drɪft/"
+  },
+  {
+    "vocabId": "v_0204",
+    "ipaUs": "/ɪnˈkriːs/",
+    "ipaUk": "/ɪnˈkriːs/"
+  },
+  {
+    "vocabId": "v_0205",
+    "ipaUs": "/ɪn fʊl ˈdiːteɪl/",
+    "ipaUk": "/ɪn fʊl ˈdiːteɪl/"
+  },
+  {
+    "vocabId": "v_0206",
+    "ipaUs": "/ˌriːˈset/",
+    "ipaUk": "/ˌriːˈset/"
+  },
+  {
+    "vocabId": "v_0207",
+    "ipaUs": "/ˈpraɪər/",
+    "ipaUk": "/ˈpraɪə/"
+  },
+  {
+    "vocabId": "v_0208",
+    "ipaUs": "/kəmˈpækʃən/",
+    "ipaUk": "/kəmˈpækʃən/"
+  },
+  {
+    "vocabId": "v_0209",
+    "ipaUs": "/dʒɪst/",
+    "ipaUk": "/dʒɪst/"
+  },
+  {
+    "vocabId": "v_0210",
+    "ipaUs": "/ˈkæri weɪt/",
+    "ipaUk": "/ˈkæri weɪt/"
+  },
+  {
+    "vocabId": "v_0211",
+    "ipaUs": "/ˈtrʌŋkeɪt/",
+    "ipaUk": "/trʌŋˈkeɪt/"
+  },
+  {
+    "vocabId": "v_0212",
+    "ipaUs": "/moʊst ˈriːsənt/",
+    "ipaUk": "/məʊst ˈriːsənt/"
+  },
+  {
+    "vocabId": "v_0213",
+    "ipaUs": "/ˈmenʃən/",
+    "ipaUk": "/ˈmenʃən/"
+  },
+  {
+    "vocabId": "v_0214",
+    "ipaUs": "/ˈprezənt/",
+    "ipaUk": "/ˈprezənt/"
+  },
+  {
+    "vocabId": "v_0215",
+    "ipaUs": "/ɪˈnɪʃəli/",
+    "ipaUk": "/ɪˈnɪʃəli/"
+  },
+  {
+    "vocabId": "v_0216",
+    "ipaUs": "/həˈluːsɪneɪt/",
+    "ipaUk": "/həˈluːsɪneɪt/"
+  },
+  {
+    "vocabId": "v_0217",
+    "ipaUs": "/ˈtrʌbəlʃuːt/",
+    "ipaUk": "/ˈtrʌblʃuːt/"
+  },
+  {
+    "vocabId": "v_0218",
+    "ipaUs": "/fɜːrst/",
+    "ipaUk": "/fɜːst/"
+  },
+  {
+    "vocabId": "v_0219",
+    "ipaUs": "/wʊd duː/",
+    "ipaUk": "/wʊd duː/"
+  },
+  {
+    "vocabId": "v_0220",
+    "ipaUs": "/prəˈdʌkʃən treɪs/",
+    "ipaUk": "/prəˈdʌkʃən treɪs/"
+  },
+  {
+    "vocabId": "v_0221",
+    "ipaUs": "/prɑːmpt ɪnˈdʒekʃən/",
+    "ipaUk": "/prɒmpt ɪnˈdʒekʃən/"
+  },
+  {
+    "vocabId": "v_0222",
+    "ipaUs": "/ˈfeɪljər moʊd/",
+    "ipaUk": "/ˈfeɪljə məʊd/"
+  },
+  {
+    "vocabId": "v_0223",
+    "ipaUs": "/tend tuː/",
+    "ipaUk": "/tend tuː/"
+  },
+  {
+    "vocabId": "v_0224",
+    "ipaUs": "/tʃæns ʌv/",
+    "ipaUk": "/tʃɑːns ɒv/"
+  },
+  {
+    "vocabId": "v_0225",
+    "ipaUs": "/rɪˈtriːvəl ɔːɡˈmentɪd ˌdʒenəˈreɪʃən/",
+    "ipaUk": "/rɪˈtriːvl ɔːɡˈmentɪd ˌdʒenəˈreɪʃən/"
+  },
+  {
+    "vocabId": "v_0226",
+    "ipaUs": "/ɡraʊnd/",
+    "ipaUk": "/ɡraʊnd/"
+  },
+  {
+    "vocabId": "v_0227",
+    "ipaUs": "/ˈfɜːrðər/",
+    "ipaUk": "/ˈfɜːðə/"
+  },
+  {
+    "vocabId": "v_0228",
+    "ipaUs": "/ɪnˈvent/",
+    "ipaUk": "/ɪnˈvent/"
+  },
+  {
+    "vocabId": "v_0229",
+    "ipaUs": "/kənˈsɜːrn/",
+    "ipaUk": "/kənˈsɜːn/"
+  },
+  {
+    "vocabId": "v_0230",
+    "ipaUs": "/meɪnˈteɪn/",
+    "ipaUk": "/meɪnˈteɪn/"
+  },
+  {
+    "vocabId": "v_0231",
+    "ipaUs": "/ˈmʌlti tɜːrn/",
+    "ipaUk": "/ˈmʌlti tɜːn/"
+  },
+  {
+    "vocabId": "v_0232",
+    "ipaUs": "/ɪkˈspaɪər/",
+    "ipaUk": "/ɪkˈspaɪə/"
+  },
+  {
+    "vocabId": "v_0233",
+    "ipaUs": "/ˈkæri ˈɪntuː/",
+    "ipaUk": "/ˈkæri ˈɪntuː/"
+  },
+  {
+    "vocabId": "v_0234",
+    "ipaUs": "/ˈseʃən ˈlaɪfsaɪkəl/",
+    "ipaUk": "/ˈseʃən ˈlaɪfsaɪkl/"
+  },
+  {
+    "vocabId": "v_0235",
+    "ipaUs": "/dɪˈzaɪn/",
+    "ipaUk": "/dɪˈzaɪn/"
+  },
+  {
+    "vocabId": "v_0236",
+    "ipaUs": "/ˈtrɪɡər/",
+    "ipaUk": "/ˈtrɪɡə/"
+  },
+  {
+    "vocabId": "v_0237",
+    "ipaUs": "/freʃ/",
+    "ipaUk": "/freʃ/"
+  },
+  {
+    "vocabId": "v_0238",
+    "ipaUs": "/liːk ˈɪntuː/",
+    "ipaUk": "/liːk ˈɪntuː/"
+  },
+  {
+    "vocabId": "v_0239",
+    "ipaUs": "/ˈtaɪmaʊt/",
+    "ipaUk": "/ˈtaɪmaʊt/"
+  },
+  {
+    "vocabId": "v_0240",
+    "ipaUs": "/kəmˈpliːt/",
+    "ipaUk": "/kəmˈpliːt/"
+  },
+  {
+    "vocabId": "v_0241",
+    "ipaUs": "/ˌɔːtəˈmætɪk/",
+    "ipaUk": "/ˌɔːtəˈmætɪk/"
+  },
+  {
+    "vocabId": "v_0242",
+    "ipaUs": "/taɪd tuː/",
+    "ipaUk": "/taɪd tuː/"
+  },
+  {
+    "vocabId": "v_0243",
+    "ipaUs": "/ˈɡloʊbəli/",
+    "ipaUk": "/ˈɡləʊbəli/"
+  },
+  {
+    "vocabId": "v_0244",
+    "ipaUs": "/pɜːr ˈseʃən/",
+    "ipaUk": "/pɜː ˈseʃən/"
+  },
+  {
+    "vocabId": "v_0245",
+    "ipaUs": "/ˈprɑːdʌkt tiːm/",
+    "ipaUk": "/ˈprɒdʌkt tiːm/"
+  },
+  {
+    "vocabId": "v_0246",
+    "ipaUs": "/ˈfiːtʃər/",
+    "ipaUk": "/ˈfiːtʃə/"
+  },
+  {
+    "vocabId": "v_0247",
+    "ipaUs": "/ˈfʌŋkʃənəl rɪˈkwaɪərmənts/",
+    "ipaUk": "/ˈfʌŋkʃənl rɪˈkwaɪəmənts/"
+  },
+  {
+    "vocabId": "v_0248",
+    "ipaUs": "/ˈspesɪfaɪ/",
+    "ipaUk": "/ˈspesɪfaɪ/"
+  },
+  {
+    "vocabId": "v_0249",
+    "ipaUs": "/ˈtɑːrɡɪt/",
+    "ipaUk": "/ˈtɑːɡɪt/"
+  },
+  {
+    "vocabId": "v_0250",
+    "ipaUs": "/ˈprɑːdʌkt ˈmænɪdʒər/",
+    "ipaUk": "/ˈprɒdʌkt ˈmænɪdʒə/"
+  },
+  {
+    "vocabId": "v_0251",
+    "ipaUs": "/wʌtˈevər/",
+    "ipaUk": "/wɒtˈevə/"
+  },
+  {
+    "vocabId": "v_0252",
+    "ipaUs": "/rɪˈspɑːnd/",
+    "ipaUk": "/rɪˈspɒnd/"
+  },
+  {
+    "vocabId": "v_0253",
+    "ipaUs": "/wʊd/",
+    "ipaUk": "/wʊd/"
+  },
+  {
+    "vocabId": "v_0254",
+    "ipaUs": "/ˈleɪtənsi/",
+    "ipaUk": "/ˈleɪtənsi/"
+  },
+  {
+    "vocabId": "v_0255",
+    "ipaUs": "/fɪt/",
+    "ipaUk": "/fɪt/"
+  },
+  {
+    "vocabId": "v_0256",
+    "ipaUs": "/ˌreprɪˈzentətɪv ˈsæmpəl/",
+    "ipaUk": "/ˌreprɪˈzentətɪv ˈsɑːmpl/"
+  },
+  {
+    "vocabId": "v_0257",
+    "ipaUs": "/dʒəˈnerɪk ˈbentʃmɑːrk/",
+    "ipaUk": "/dʒəˈnerɪk ˈbentʃmɑːk/"
+  },
+  {
+    "vocabId": "v_0258",
+    "ipaUs": "/ˈmɪd tɪr/",
+    "ipaUk": "/ˈmɪd tɪə/"
+  },
+  {
+    "vocabId": "v_0259",
+    "ipaUs": "/ʃɪp/",
+    "ipaUk": "/ʃɪp/"
+  },
+  {
+    "vocabId": "v_0260",
+    "ipaUs": "/ˈhaɪəst ˌkeɪpəˈbɪləti/",
+    "ipaUk": "/ˈhaɪɪst ˌkeɪpəˈbɪləti/"
+  },
+  {
+    "vocabId": "v_0261",
+    "ipaUs": "/biː ˈlaɪkli tuː/",
+    "ipaUk": "/biː ˈlaɪkli tuː/"
+  },
+  {
+    "vocabId": "v_0262",
+    "ipaUs": "/ɪn prəˈdʌkʃən/",
+    "ipaUk": "/ɪn prəˈdʌkʃən/"
+  },
+  {
+    "vocabId": "v_0263",
+    "ipaUs": "/ˈfɔːrməlaɪz/",
+    "ipaUk": "/ˈfɔːməlaɪz/"
+  },
+  {
+    "vocabId": "v_0264",
+    "ipaUs": "/ˈtestɪŋ ˈstrætədʒi/",
+    "ipaUk": "/ˈtestɪŋ ˈstrætədʒi/"
+  },
+  {
+    "vocabId": "v_0265",
+    "ipaUs": "/ˌæd ˈhɑːk/",
+    "ipaUk": "/ˌæd ˈhɒk/"
+  },
+  {
+    "vocabId": "v_0266",
+    "ipaUs": "/ˌɪndɪˈvɪdʒuəl/",
+    "ipaUk": "/ˌɪndɪˈvɪdʒuəl/"
+  },
+  {
+    "vocabId": "v_0267",
+    "ipaUs": "/ˌoʊvərˈɔːl/",
+    "ipaUk": "/ˌəʊvərˈɔːl/"
+  },
+  {
+    "vocabId": "v_0268",
+    "ipaUs": "/əˈproʊtʃ/",
+    "ipaUk": "/əˈprəʊtʃ/"
+  },
+  {
+    "vocabId": "v_0269",
+    "ipaUs": "/əˈdɑːpt/",
+    "ipaUk": "/əˈdɒpt/"
+  },
+  {
+    "vocabId": "v_0270",
+    "ipaUs": "/ˈtest ˌdrɪvən dɪˈveləpmənt/",
+    "ipaUk": "/ˈtest ˌdrɪvən dɪˈveləpmənt/"
+  },
+  {
+    "vocabId": "v_0271",
+    "ipaUs": "/mɜːrdʒ/",
+    "ipaUk": "/mɜːdʒ/"
+  },
+  {
+    "vocabId": "v_0272",
+    "ipaUs": "/ˈjuːnɪt test/",
+    "ipaUk": "/ˈjuːnɪt test/"
+  },
+  {
+    "vocabId": "v_0273",
+    "ipaUs": "/ˌɪntɪˈɡreɪʃən test/",
+    "ipaUk": "/ˌɪntɪˈɡreɪʃən test/"
+  },
+  {
+    "vocabId": "v_0274",
+    "ipaUs": "/ˌend tuː ˈend test/",
+    "ipaUk": "/ˌend tuː ˈend test/"
+  },
+  {
+    "vocabId": "v_0275",
+    "ipaUs": "/ˈkoʊdbeɪs/",
+    "ipaUk": "/ˈkəʊdbeɪs/"
+  },
+  {
+    "vocabId": "v_0276",
+    "ipaUs": "/pɪr rɪˈvjuː/",
+    "ipaUk": "/pɪə rɪˈvjuː/"
+  },
+  {
+    "vocabId": "v_0277",
+    "ipaUs": "/ˈædɪkwətli/",
+    "ipaUk": "/ˈædɪkwətli/"
+  },
+  {
+    "vocabId": "v_0278",
+    "ipaUs": "/ˌes tiː diː aɪ ˈoʊ/",
+    "ipaUk": "/ˌes tiː diː aɪ ˈəʊ/"
+  },
+  {
+    "vocabId": "v_0279",
+    "ipaUs": "/ˌem siː ˈpiː ˈsɜːrvər/",
+    "ipaUk": "/ˌem siː ˈpiː ˈsɜːvə/"
+  },
+  {
+    "vocabId": "v_0280",
+    "ipaUs": "/ˈloʊkəli/",
+    "ipaUk": "/ˈləʊkəli/"
+  },
+  {
+    "vocabId": "v_0281",
+    "ipaUs": "/kəˌmjuːnɪˈkeɪʃən ˈpætərn/",
+    "ipaUk": "/kəˌmjuːnɪˈkeɪʃən ˈpætən/"
+  },
+  {
+    "vocabId": "v_0282",
+    "ipaUs": "/ˈpætərn/",
+    "ipaUk": "/ˈpætən/"
+  },
+  {
+    "vocabId": "v_0283",
+    "ipaUs": "/ˌsaɪməlˈteɪniəsli/",
+    "ipaUk": "/ˌsɪməlˈteɪniəsli/"
+  },
+  {
+    "vocabId": "v_0284",
+    "ipaUs": "/rɪˈdʌndənsi/",
+    "ipaUk": "/rɪˈdʌndənsi/"
+  },
+  {
+    "vocabId": "v_0285",
+    "ipaUs": "/ˈprefrəbəl/",
+    "ipaUk": "/ˈprefrəbl/"
+  },
+  {
+    "vocabId": "v_0286",
+    "ipaUs": "/ɪnˈkaʊntər/",
+    "ipaUk": "/ɪnˈkaʊntə/"
+  },
+  {
+    "vocabId": "v_0287",
+    "ipaUs": "/ˈpoʊlɪŋ/",
+    "ipaUk": "/ˈpəʊlɪŋ/"
+  },
+  {
+    "vocabId": "v_0288",
+    "ipaUs": "/ˈsʌbstɪtuːt fɔːr/",
+    "ipaUk": "/ˈsʌbstɪtjuːt fɔː/"
+  },
+  {
+    "vocabId": "v_0289",
+    "ipaUs": "/ˌwel ˈsuːtɪd/",
+    "ipaUk": "/ˌwel ˈsuːtɪd/"
+  },
+  {
+    "vocabId": "v_0290",
+    "ipaUs": "/ˈloʊkəl ˈprɑːses/",
+    "ipaUk": "/ˈləʊkl ˈprəʊses/"
+  },
+  {
+    "vocabId": "v_0291",
+    "ipaUs": "/ˈnetwɜːrk ˈsetʌp/",
+    "ipaUk": "/ˈnetwɜːk ˈsetʌp/"
+  },
+  {
+    "vocabId": "v_0292",
+    "ipaUs": "/dɪˈplɔɪ tuː/",
+    "ipaUk": "/dɪˈplɔɪ tuː/"
+  },
+  {
+    "vocabId": "v_0293",
+    "ipaUs": "/prəˈdʌkʃən/",
+    "ipaUk": "/prəˈdʌkʃən/"
+  },
+  {
+    "vocabId": "v_0294",
+    "ipaUs": "/dɪˈpendənsi/",
+    "ipaUk": "/dɪˈpendənsi/"
+  },
+  {
+    "vocabId": "v_0295",
+    "ipaUs": "/ˈskætərd/",
+    "ipaUk": "/ˈskætəd/"
+  },
+  {
+    "vocabId": "v_0296",
+    "ipaUs": "/ˈhɑːrdkoʊdɪd/",
+    "ipaUk": "/ˈhɑːdkəʊdɪd/"
+  },
+  {
+    "vocabId": "v_0297",
+    "ipaUs": "/ʌnˈdɑːkjəmentɪd/",
+    "ipaUk": "/ʌnˈdɒkjʊmentɪd/"
+  },
+  {
+    "vocabId": "v_0298",
+    "ipaUs": "/kənˌfɪɡjəˈreɪʃən/",
+    "ipaUk": "/kənˌfɪɡəˈreɪʃən/"
+  },
+  {
+    "vocabId": "v_0299",
+    "ipaUs": "/pɪn/",
+    "ipaUk": "/pɪn/"
+  },
+  {
+    "vocabId": "v_0300",
+    "ipaUs": "/ˈmeɪntənəns ˈoʊvərhed/",
+    "ipaUk": "/ˈmeɪntənəns ˈəʊvəhed/"
+  },
+  {
+    "vocabId": "v_0301",
+    "ipaUs": "/eɪm tuː/",
+    "ipaUk": "/eɪm tuː/"
+  },
+  {
+    "vocabId": "v_0302",
+    "ipaUs": "/rɪˈlaɪəns/",
+    "ipaUk": "/rɪˈlaɪəns/"
+  },
+  {
+    "vocabId": "v_0303",
+    "ipaUs": "/træk/",
+    "ipaUk": "/træk/"
+  },
+  {
+    "vocabId": "v_0304",
+    "ipaUs": "/kənˈsɑːlɪdeɪt ˈɪntuː/",
+    "ipaUk": "/kənˈsɒlɪdeɪt ˈɪntuː/"
+  },
+  {
+    "vocabId": "v_0305",
+    "ipaUs": "/ˈvɜːrʒən kənˈtroʊld/",
+    "ipaUk": "/ˈvɜːʃən kənˈtrəʊld/"
+  },
+  {
+    "vocabId": "v_0306",
+    "ipaUs": "/ˈdɑːkjəment/",
+    "ipaUk": "/ˈdɒkjʊment/"
+  },
+  {
+    "vocabId": "v_0307",
+    "ipaUs": "/ˈstændərdaɪz/",
+    "ipaUk": "/ˈstændədaɪz/"
+  }
+]
