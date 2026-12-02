@@ -1,5 +1,9 @@
 (function () {
-  const QUESTIONS = window.CCDVF_QUESTIONS || [];
+  const BASE_QUESTIONS = window.CCDVF_QUESTIONS || [];
+  const EXTRA_QUESTIONS = window.CCDVF_EXTRA || [];
+  const LOW_PRIORITY = window.CCDVF_LOW_PRIORITY || {};
+  const QUESTIONS = BASE_QUESTIONS.concat(EXTRA_QUESTIONS);
+  const origLabel = (q) => (q.extra ? `Mới ${q.origNum}` : `Gốc #${q.origNum}`);
   const VOCAB_DICT = window.CCDVF_VOCAB || {};
   const VOCAB_LIST = Object.values(VOCAB_DICT);
   const { selectExamQuestions, gradeSession, formatTime, DOMAIN_WEIGHTS_V11 } = window.QuizEngine;
@@ -12,7 +16,7 @@
 
   const setupConfig = {
     mode: 'practice', // 'practice' | 'exam'
-    preset: 'exam70', // 'exam70' | 'all95' | 'custom' | 'domain' | 'wrong' | 'flagged'
+    preset: 'exam70', // 'exam70' | 'all95' | 'custom' | 'domain' | 'newonly' | 'wrong' | 'flagged'
     customCount: 30,
     selectedDomains: [],
     minutes: 120,
@@ -477,7 +481,7 @@
         <div class="mui-card mui-card-pad">
           <h2 style="margin: 0 0 6px;">Cấu hình phiên ôn luyện / thi thử</h2>
           <p style="margin: 0 0 18px; color: var(--mui-text-secondary); font-size: 14px;">
-            Dữ liệu đã chuẩn hóa từ 97 câu dump (khử 2 câu trùng còn <strong>${QUESTIONS.length} câu duy nhất</strong>), đối chiếu Anthropic CCDV-F v1.1 (70 câu / 120 phút).
+            Dữ liệu gồm ${BASE_QUESTIONS.length} câu dump đã chuẩn hóa (khử trùng) và ${EXTRA_QUESTIONS.length} câu bổ sung theo guide v1.1 — tổng <strong>${QUESTIONS.length} câu</strong>, đối chiếu Anthropic CCDV-F v1.1 (70 câu / 120 phút).
           </p>
 
           <div class="form-section">
@@ -500,6 +504,7 @@
               <button type="button" class="select-pill ${setupConfig.preset === 'exam70' ? 'active' : ''}" data-set-preset="exam70">Đề chuẩn 70 câu (v1.1)</button>
               <button type="button" class="select-pill ${setupConfig.preset === 'all95' ? 'active' : ''}" data-set-preset="all95">Toàn bộ ${QUESTIONS.length} câu</button>
               <button type="button" class="select-pill ${setupConfig.preset === 'domain' ? 'active' : ''}" data-set-preset="domain">Theo Domain</button>
+              <button type="button" class="select-pill ${setupConfig.preset === 'newonly' ? 'active' : ''}" data-set-preset="newonly" title="Chỉ các câu mới soạn theo guide v1.1, không gồm câu dump cũ">Đề kiểu mới (${EXTRA_QUESTIONS.length} câu, không câu cũ)</button>
               <button type="button" class="select-pill ${setupConfig.preset === 'custom' ? 'active' : ''}" data-set-preset="custom">Tùy chọn số câu</button>
               <button type="button" class="select-pill ${setupConfig.preset === 'wrong' ? 'active' : ''}" data-set-preset="wrong">Câu làm sai (${wrongCount})</button>
               <button type="button" class="select-pill ${setupConfig.preset === 'flagged' ? 'active' : ''}" data-set-preset="flagged">Câu gắn cờ (${flagCount})</button>
@@ -661,7 +666,8 @@
           <div class="question-header">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <strong style="font-size: 16px;">Câu ${session.currentIndex + 1} / ${total}</strong>
-              <span class="mui-chip mui-chip-neutral" title="Số thứ tự gốc trong file dump">Gốc #${q.origNum}</span>
+              <span class="mui-chip mui-chip-neutral" title="Số thứ tự gốc trong file dump (câu 'Mới' là câu bổ sung theo guide v1.1)">${origLabel(q)}</span>
+              ${LOW_PRIORITY[q.id] ? `<span class="mui-chip mui-chip-warning" title="${esc(LOW_PRIORITY[q.id])}">Ít ưu tiên v1.1</span>` : ''}
               <span class="mui-chip">${esc(q.domain)}</span>
               <span class="mui-chip ${session.mode === 'exam' ? 'mui-chip-warning' : 'mui-chip-success'}">
                 ${session.mode === 'exam' ? 'Thi thật' : 'Ôn thi'}
@@ -907,7 +913,7 @@
                     <div class="mui-card mui-card-pad" style="margin-bottom: 18px; border-width: 1.5px;">
                       <div class="question-header">
                         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                          <strong>Câu ${idx + 1} (Gốc #${q.origNum})</strong>
+                          <strong>Câu ${idx + 1} (${origLabel(q)})</strong>
                           <span class="mui-chip">${esc(q.domain)}</span>
                           <span class="mui-chip ${detail.status === 'correct' ? 'mui-chip-success' : 'mui-chip-error'}">
                             ${detail.status === 'correct' ? 'Đúng' : detail.status === 'wrong' ? `Sai (chọn ${detail.picked})` : 'Chưa làm'}

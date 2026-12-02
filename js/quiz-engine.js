@@ -86,6 +86,8 @@
     if (preset === 'domain' && selectedDomains.length > 0) {
       const allowed = new Set(selectedDomains);
       pool = pool.filter((q) => allowed.has(q.domain));
+    } else if (preset === 'newonly') {
+      pool = pool.filter((q) => q.extra === true);
     } else if (preset === 'wrong') {
       const wrongSet = new Set(wrongIds);
       pool = pool.filter((q) => wrongSet.has(q.id));

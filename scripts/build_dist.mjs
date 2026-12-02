@@ -23,7 +23,8 @@ export function buildDist() {
     ['js/notes-store.js', 'js/notes-store.js'],
     ['js/app.js', 'js/app.js'],
     ['data/questions-data.js', 'data/questions-data.js'],
-    ['data/vocab-data.js', 'data/vocab-data.js']
+    ['data/vocab-data.js', 'data/vocab-data.js'],
+    ['data/extra-questions.js', 'data/extra-questions.js']
   ];
 
   for (const [srcRel, dstRel] of copyList) {

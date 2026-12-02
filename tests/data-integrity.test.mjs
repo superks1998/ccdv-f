@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const Q_JS = 'd:\\Code\\ccdv-f-prep\\data\\questions-data.js';
+const E_JS = 'd:\\Code\\ccdv-f-prep\\data\\extra-questions.js';
 const V_JS = 'd:\\Code\\ccdv-f-prep\\data\\vocab-data.js';
 
 function loadBrowserBundle(filePath) {
@@ -54,6 +55,23 @@ test('vocab-data.js entries have valid US + UK IPA, Vietnamese meaning, and exis
       const audioPath = `d:\\Code\\ccdv-f-prep\\${rel.replace(/\//g, '\\')}`;
       assert.ok(fs.existsSync(audioPath), `Missing audio file ${audioPath}`);
       assert.ok(fs.statSync(audioPath).size > 500, `Empty audio file ${audioPath}`);
+    }
+  }
+});
+
+test('extra-questions.js has 10 v1.1 questions with full A-D breakdowns and low-priority map', () => {
+  const win = loadBrowserBundle(E_JS);
+  const extra = win.CCDVF_EXTRA;
+  const low = win.CCDVF_LOW_PRIORITY;
+  assert.ok(Array.isArray(extra));
+  assert.equal(extra.length, 10);
+  assert.ok(low && typeof low === 'object' && low[31] && low[58]);
+  for (const q of extra) {
+    assert.equal(q.extra, true);
+    assert.ok(q.stemVi && q.explanationVi);
+    const parts = new Set((q.sentences || []).map((s) => s.part));
+    for (const p of ['stem', 'A', 'B', 'C', 'D']) {
+      assert.ok(parts.has(p), `Missing part ${p} on extra Q${q.id}`);
     }
   }
 });

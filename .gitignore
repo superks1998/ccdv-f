@@ -1,6 +1,8 @@
 node_modules/
 ccdv-f-prep.zip
+visionary-licorice-*.zip
 _dist_stage/
+_import_tmp/
 dist/
 data/audio-failed-*.json
 .DS_Store

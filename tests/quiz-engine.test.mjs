@@ -110,3 +110,14 @@ test('NotesStore default preferences include US accent and bilingual mode', () =
   assert.equal(def.prefs.englishHelper, true);
 });
 
+test('selectExamQuestions with preset newonly selects only extra v1.1 questions', () => {
+  const mixed = [
+    ...raw95.slice(0, 5),
+    { id: 101, origNum: 'M1', extra: true, domain: 'Eval, Testing, and Debugging', stem: 'Extra 1', options: { A: 'a', B: 'b', C: 'c', D: 'd' }, answer: 'A' },
+    { id: 102, origNum: 'M2', extra: true, domain: 'Claude Code', stem: 'Extra 2', options: { A: 'a', B: 'b', C: 'c', D: 'd' }, answer: 'B' }
+  ];
+  const picked = QuizEngine.selectExamQuestions(mixed, { preset: 'newonly', shuffleQuestions: false });
+  assert.equal(picked.length, 2);
+  assert.deepEqual(picked.map((q) => q.id), [101, 102]);
+});
+

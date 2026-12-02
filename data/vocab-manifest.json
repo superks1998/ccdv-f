@@ -14,7 +14,8 @@
       1,
       58,
       80,
-      82
+      82,
+      106
     ]
   },
   {
@@ -82,7 +83,8 @@
       48,
       59,
       60,
-      88
+      88,
+      106
     ]
   },
   {
@@ -129,7 +131,8 @@
     "audioFileUk": "audio/uk/v_0008.mp3",
     "questionIds": [
       1,
-      50
+      50,
+      105
     ]
   },
   {
@@ -191,7 +194,9 @@
     "audioFileUk": "audio/uk/v_0012.mp3",
     "questionIds": [
       1,
-      56
+      56,
+      104,
+      105
     ]
   },
   {
@@ -436,7 +441,8 @@
     "audioFileUk": "audio/uk/v_0027.mp3",
     "questionIds": [
       2,
-      50
+      50,
+      102
     ]
   },
   {
@@ -517,7 +523,8 @@
     "audioFileUk": "audio/uk/v_0032.mp3",
     "questionIds": [
       2,
-      21
+      21,
+      105
     ]
   },
   {
@@ -601,7 +608,8 @@
       2,
       39,
       67,
-      84
+      84,
+      110
     ]
   },
   {
@@ -776,7 +784,8 @@
       27,
       41,
       77,
-      85
+      85,
+      103
     ]
   },
   {
@@ -910,7 +919,8 @@
       3,
       55,
       64,
-      77
+      77,
+      101
     ]
   },
   {
@@ -989,7 +999,8 @@
     "audioFileUk": "audio/uk/v_0061.mp3",
     "questionIds": [
       3,
-      74
+      74,
+      108
     ]
   },
   {
@@ -1074,7 +1085,8 @@
     "audioFileUk": "audio/uk/v_0066.mp3",
     "questionIds": [
       4,
-      25
+      25,
+      101
     ]
   },
   {
@@ -1152,7 +1164,8 @@
     "audioFile": "audio/v_0071.mp3",
     "audioFileUk": "audio/uk/v_0071.mp3",
     "questionIds": [
-      4
+      4,
+      110
     ]
   },
   {
@@ -1367,7 +1380,8 @@
     "audioFileUk": "audio/uk/v_0084.mp3",
     "questionIds": [
       5,
-      65
+      65,
+      105
     ]
   },
   {
@@ -1430,7 +1444,9 @@
     "questionIds": [
       5,
       25,
-      56
+      56,
+      104,
+      106
     ]
   },
   {
@@ -1590,7 +1606,8 @@
     "questionIds": [
       6,
       25,
-      49
+      49,
+      104
     ]
   },
   {
@@ -1621,7 +1638,8 @@
     "audioFileUk": "audio/uk/v_0100.mp3",
     "questionIds": [
       6,
-      49
+      49,
+      106
     ]
   },
   {
@@ -1786,7 +1804,9 @@
       21,
       47,
       74,
-      80
+      80,
+      108,
+      109
     ]
   },
   {
@@ -1854,7 +1874,8 @@
     "audioFile": "audio/v_0114.mp3",
     "audioFileUk": "audio/uk/v_0114.mp3",
     "questionIds": [
-      7
+      7,
+      103
     ]
   },
   {
@@ -2109,7 +2130,8 @@
       7,
       16,
       60,
-      90
+      90,
+      109
     ]
   },
   {
@@ -2251,7 +2273,8 @@
     "audioFile": "audio/v_0139.mp3",
     "audioFileUk": "audio/uk/v_0139.mp3",
     "questionIds": [
-      8
+      8,
+      105
     ]
   },
   {
@@ -2890,7 +2913,8 @@
       10,
       34,
       48,
-      74
+      74,
+      104
     ]
   },
   {
@@ -3016,7 +3040,8 @@
       11,
       21,
       53,
-      64
+      64,
+      103
     ]
   },
   {
@@ -3051,7 +3076,8 @@
       11,
       35,
       40,
-      64
+      64,
+      107
     ]
   },
   {
@@ -3293,7 +3319,8 @@
     "audioFile": "audio/v_0204.mp3",
     "audioFileUk": "audio/uk/v_0204.mp3",
     "questionIds": [
-      12
+      12,
+      109
     ]
   },
   {
@@ -3404,7 +3431,8 @@
     "questionIds": [
       12,
       55,
-      81
+      81,
+      103
     ]
   },
   {
@@ -3509,7 +3537,8 @@
     "audioFile": "audio/v_0218.mp3",
     "audioFileUk": "audio/uk/v_0218.mp3",
     "questionIds": [
-      13
+      13,
+      102
     ]
   },
   {
@@ -3631,7 +3660,8 @@
     "audioFile": "audio/v_0226.mp3",
     "audioFileUk": "audio/uk/v_0226.mp3",
     "questionIds": [
-      13
+      13,
+      109
     ]
   },
   {
@@ -3777,7 +3807,8 @@
     "audioFileUk": "audio/uk/v_0235.mp3",
     "questionIds": [
       14,
-      75
+      75,
+      109
     ]
   },
   {
@@ -3860,7 +3891,8 @@
       20,
       45,
       73,
-      91
+      91,
+      108
     ]
   },
   {
@@ -4103,7 +4135,8 @@
     "audioFile": "audio/v_0255.mp3",
     "audioFileUk": "audio/uk/v_0255.mp3",
     "questionIds": [
-      15
+      15,
+      104
     ]
   },
   {
@@ -4166,7 +4199,8 @@
     "audioFileUk": "audio/uk/v_0259.mp3",
     "questionIds": [
       15,
-      51
+      51,
+      110
     ]
   },
   {
@@ -4310,7 +4344,9 @@
       36,
       57,
       67,
-      81
+      81,
+      102,
+      104
     ]
   },
   {
@@ -4479,7 +4515,8 @@
     "audioFileUk": "audio/uk/v_0279.mp3",
     "questionIds": [
       17,
-      33
+      33,
+      104
     ]
   },
   {
@@ -4695,7 +4732,8 @@
     "audioFile": "audio/v_0293.mp3",
     "audioFileUk": "audio/uk/v_0293.mp3",
     "questionIds": [
-      18
+      18,
+      102
     ]
   },
   {
@@ -4773,7 +4811,8 @@
     "questionIds": [
       18,
       28,
-      76
+      76,
+      106
     ]
   },
   {
@@ -5069,7 +5108,8 @@
     "audioFile": "audio/v_0317.mp3",
     "audioFileUk": "audio/uk/v_0317.mp3",
     "questionIds": [
-      19
+      19,
+      103
     ]
   },
   {
@@ -5398,7 +5438,8 @@
     "audioFile": "audio/v_0338.mp3",
     "audioFileUk": "audio/uk/v_0338.mp3",
     "questionIds": [
-      20
+      20,
+      106
     ]
   },
   {
@@ -5539,7 +5580,8 @@
     "audioFileUk": "audio/uk/v_0347.mp3",
     "questionIds": [
       21,
-      87
+      87,
+      103
     ]
   },
   {
@@ -5788,7 +5830,8 @@
     "audioFile": "audio/v_0363.mp3",
     "audioFileUk": "audio/uk/v_0363.mp3",
     "questionIds": [
-      22
+      22,
+      108
     ]
   },
   {
@@ -6083,7 +6126,8 @@
     "audioFile": "audio/v_0382.mp3",
     "audioFileUk": "audio/uk/v_0382.mp3",
     "questionIds": [
-      24
+      24,
+      109
     ]
   },
   {
@@ -6311,7 +6355,9 @@
     "audioFile": "audio/v_0397.mp3",
     "audioFileUk": "audio/uk/v_0397.mp3",
     "questionIds": [
-      25
+      25,
+      103,
+      106
     ]
   },
   {
@@ -6376,7 +6422,8 @@
     "audioFileUk": "audio/uk/v_0401.mp3",
     "questionIds": [
       25,
-      56
+      56,
+      106
     ]
   },
   {
@@ -6649,7 +6696,8 @@
     "audioFile": "audio/v_0419.mp3",
     "audioFileUk": "audio/uk/v_0419.mp3",
     "questionIds": [
-      27
+      27,
+      104
     ]
   },
   {
@@ -6697,7 +6745,9 @@
     "audioFileUk": "audio/uk/v_0422.mp3",
     "questionIds": [
       27,
-      61
+      61,
+      103,
+      106
     ]
   },
   {
@@ -7033,7 +7083,8 @@
     "audioFile": "audio/v_0444.mp3",
     "audioFileUk": "audio/uk/v_0444.mp3",
     "questionIds": [
-      29
+      29,
+      102
     ]
   },
   {
@@ -7049,7 +7100,8 @@
     "audioFileUk": "audio/uk/v_0445.mp3",
     "questionIds": [
       29,
-      50
+      50,
+      107
     ]
   },
   {
@@ -7329,7 +7381,8 @@
     "audioFile": "audio/v_0463.mp3",
     "audioFileUk": "audio/uk/v_0463.mp3",
     "questionIds": [
-      31
+      31,
+      104
     ]
   },
   {
@@ -7389,7 +7442,8 @@
     "audioFile": "audio/v_0467.mp3",
     "audioFileUk": "audio/uk/v_0467.mp3",
     "questionIds": [
-      31
+      31,
+      101
     ]
   },
   {
@@ -7649,7 +7703,8 @@
     "audioFileUk": "audio/uk/v_0484.mp3",
     "questionIds": [
       32,
-      37
+      37,
+      101
     ]
   },
   {
@@ -7710,7 +7765,8 @@
     "audioFile": "audio/v_0488.mp3",
     "audioFileUk": "audio/uk/v_0488.mp3",
     "questionIds": [
-      32
+      32,
+      103
     ]
   },
   {
@@ -7943,7 +7999,8 @@
     "audioFile": "audio/v_0503.mp3",
     "audioFileUk": "audio/uk/v_0503.mp3",
     "questionIds": [
-      33
+      33,
+      107
     ]
   },
   {
@@ -8524,7 +8581,8 @@
     "questionIds": [
       36,
       40,
-      92
+      92,
+      107
     ]
   },
   {
@@ -8599,7 +8657,8 @@
     "audioFile": "audio/v_0546.mp3",
     "audioFileUk": "audio/uk/v_0546.mp3",
     "questionIds": [
-      36
+      36,
+      101
     ]
   },
   {
@@ -9040,7 +9099,8 @@
     "audioFile": "audio/v_0575.mp3",
     "audioFileUk": "audio/uk/v_0575.mp3",
     "questionIds": [
-      38
+      38,
+      107
     ]
   },
   {
@@ -9057,7 +9117,8 @@
     "questionIds": [
       38,
       67,
-      75
+      75,
+      103
     ]
   },
   {
@@ -9087,7 +9148,8 @@
     "audioFile": "audio/v_0578.mp3",
     "audioFileUk": "audio/uk/v_0578.mp3",
     "questionIds": [
-      38
+      38,
+      104
     ]
   },
   {
@@ -9397,7 +9459,8 @@
     "audioFileUk": "audio/uk/v_0598.mp3",
     "questionIds": [
       40,
-      68
+      68,
+      109
     ]
   },
   {
@@ -9520,7 +9583,8 @@
     "audioFile": "audio/v_0606.mp3",
     "audioFileUk": "audio/uk/v_0606.mp3",
     "questionIds": [
-      40
+      40,
+      102
     ]
   },
   {
@@ -9725,7 +9789,8 @@
     "audioFile": "audio/v_0619.mp3",
     "audioFileUk": "audio/uk/v_0619.mp3",
     "questionIds": [
-      41
+      41,
+      103
     ]
   },
   {
@@ -9815,7 +9880,8 @@
     "audioFile": "audio/v_0625.mp3",
     "audioFileUk": "audio/uk/v_0625.mp3",
     "questionIds": [
-      41
+      41,
+      108
     ]
   },
   {
@@ -10132,7 +10198,8 @@
     "audioFile": "audio/v_0646.mp3",
     "audioFileUk": "audio/uk/v_0646.mp3",
     "questionIds": [
-      43
+      43,
+      107
     ]
   },
   {
@@ -10313,7 +10380,8 @@
     "audioFileUk": "audio/uk/v_0658.mp3",
     "questionIds": [
       43,
-      88
+      88,
+      103
     ]
   },
   {
@@ -10328,7 +10396,8 @@
     "audioFile": "audio/v_0659.mp3",
     "audioFileUk": "audio/uk/v_0659.mp3",
     "questionIds": [
-      43
+      43,
+      110
     ]
   },
   {
@@ -10950,7 +11019,8 @@
     "audioFile": "audio/v_0700.mp3",
     "audioFileUk": "audio/uk/v_0700.mp3",
     "questionIds": [
-      46
+      46,
+      105
     ]
   },
   {
@@ -11478,7 +11548,8 @@
     "audioFile": "audio/v_0735.mp3",
     "audioFileUk": "audio/uk/v_0735.mp3",
     "questionIds": [
-      50
+      50,
+      107
     ]
   },
   {
@@ -11553,7 +11624,8 @@
     "audioFile": "audio/v_0740.mp3",
     "audioFileUk": "audio/uk/v_0740.mp3",
     "questionIds": [
-      50
+      50,
+      107
     ]
   },
   {
@@ -12406,7 +12478,8 @@
     "audioFile": "audio/v_0796.mp3",
     "audioFileUk": "audio/uk/v_0796.mp3",
     "questionIds": [
-      55
+      55,
+      103
     ]
   },
   {
@@ -12602,7 +12675,8 @@
     "audioFile": "audio/v_0809.mp3",
     "audioFileUk": "audio/uk/v_0809.mp3",
     "questionIds": [
-      57
+      57,
+      107
     ]
   },
   {
@@ -13586,7 +13660,8 @@
     "audioFile": "audio/v_0874.mp3",
     "audioFileUk": "audio/uk/v_0874.mp3",
     "questionIds": [
-      62
+      62,
+      101
     ]
   },
   {
@@ -13661,7 +13736,8 @@
     "audioFile": "audio/v_0879.mp3",
     "audioFileUk": "audio/uk/v_0879.mp3",
     "questionIds": [
-      62
+      62,
+      109
     ]
   },
   {
@@ -13721,7 +13797,8 @@
     "audioFile": "audio/v_0883.mp3",
     "audioFileUk": "audio/uk/v_0883.mp3",
     "questionIds": [
-      63
+      63,
+      102
     ]
   },
   {
@@ -13811,7 +13888,8 @@
     "audioFile": "audio/v_0889.mp3",
     "audioFileUk": "audio/uk/v_0889.mp3",
     "questionIds": [
-      63
+      63,
+      110
     ]
   },
   {
@@ -13963,7 +14041,8 @@
     "audioFile": "audio/v_0899.mp3",
     "audioFileUk": "audio/uk/v_0899.mp3",
     "questionIds": [
-      64
+      64,
+      107
     ]
   },
   {
@@ -14158,7 +14237,8 @@
     "audioFile": "audio/v_0912.mp3",
     "audioFileUk": "audio/uk/v_0912.mp3",
     "questionIds": [
-      66
+      66,
+      104
     ]
   },
   {
@@ -14323,7 +14403,8 @@
     "audioFile": "audio/v_0923.mp3",
     "audioFileUk": "audio/uk/v_0923.mp3",
     "questionIds": [
-      67
+      67,
+      104
     ]
   },
   {
@@ -15227,7 +15308,8 @@
     "audioFile": "audio/v_0983.mp3",
     "audioFileUk": "audio/uk/v_0983.mp3",
     "questionIds": [
-      72
+      72,
+      105
     ]
   },
   {
@@ -15377,7 +15459,8 @@
     "audioFile": "audio/v_0993.mp3",
     "audioFileUk": "audio/uk/v_0993.mp3",
     "questionIds": [
-      73
+      73,
+      106
     ]
   },
   {
@@ -15588,7 +15671,8 @@
     "audioFile": "audio/v_1007.mp3",
     "audioFileUk": "audio/uk/v_1007.mp3",
     "questionIds": [
-      74
+      74,
+      102
     ]
   },
   {
@@ -15996,7 +16080,8 @@
     "audioFile": "audio/v_1034.mp3",
     "audioFileUk": "audio/uk/v_1034.mp3",
     "questionIds": [
-      77
+      77,
+      101
     ]
   },
   {
@@ -16086,7 +16171,9 @@
     "audioFile": "audio/v_1040.mp3",
     "audioFileUk": "audio/uk/v_1040.mp3",
     "questionIds": [
-      77
+      77,
+      105,
+      108
     ]
   },
   {
@@ -16131,7 +16218,8 @@
     "audioFile": "audio/v_1043.mp3",
     "audioFileUk": "audio/uk/v_1043.mp3",
     "questionIds": [
-      77
+      77,
+      106
     ]
   },
   {
@@ -16161,7 +16249,8 @@
     "audioFile": "audio/v_1045.mp3",
     "audioFileUk": "audio/uk/v_1045.mp3",
     "questionIds": [
-      78
+      78,
+      104
     ]
   },
   {
@@ -16401,7 +16490,8 @@
     "audioFile": "audio/v_1061.mp3",
     "audioFileUk": "audio/uk/v_1061.mp3",
     "questionIds": [
-      79
+      79,
+      108
     ]
   },
   {
@@ -16702,7 +16792,8 @@
     "audioFile": "audio/v_1081.mp3",
     "audioFileUk": "audio/uk/v_1081.mp3",
     "questionIds": [
-      81
+      81,
+      107
     ]
   },
   {
@@ -17527,7 +17618,9 @@
     "audioFile": "audio/v_1136.mp3",
     "audioFileUk": "audio/uk/v_1136.mp3",
     "questionIds": [
-      86
+      86,
+      103,
+      108
     ]
   },
   {
@@ -18232,7 +18325,8 @@
     "audioFile": "audio/v_1183.mp3",
     "audioFileUk": "audio/uk/v_1183.mp3",
     "questionIds": [
-      90
+      90,
+      110
     ]
   },
   {
@@ -18908,6 +19002,2128 @@
     "audioFileUk": "audio/uk/v_1228.mp3",
     "questionIds": [
       95
+    ]
+  },
+  {
+    "vocabId": "v_1229",
+    "term": "LLM-as-judge",
+    "ipa": "/ˌel el ˈem æz ˈdʒʌdʒ/",
+    "ipaUs": "/ˌel el ˈem æz ˈdʒʌdʒ/",
+    "ipaUk": "/ˌel el ˈem əz ˈdʒʌdʒ/",
+    "pos": "tech term",
+    "meaningVi": "dùng một LLM làm giám khảo chấm điểm đầu ra",
+    "noteVi": "Kỹ thuật đánh giá tự động: một model chấm chất lượng câu trả lời của model khác theo rubric.",
+    "audioFile": "audio/v_1229.mp3",
+    "audioFileUk": "audio/uk/v_1229.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1230",
+    "term": "helpfulness",
+    "ipa": "/ˈhelpfəlnəs/",
+    "ipaUs": "/ˈhelpfəlnəs/",
+    "ipaUk": "/ˈhelpfəlnəs/",
+    "pos": "noun",
+    "meaningVi": "độ hữu ích",
+    "noteVi": "Danh từ tạo từ tính từ helpful + -ness; thường là tiêu chí chấm điểm trong eval.",
+    "audioFile": "audio/v_1230.mp3",
+    "audioFileUk": "audio/uk/v_1230.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1231",
+    "term": "release gate",
+    "ipa": "/rɪˈliːs ɡeɪt/",
+    "ipaUs": "/rɪˈliːs ɡeɪt/",
+    "ipaUk": "/rɪˈliːs ɡeɪt/",
+    "pos": "tech term",
+    "meaningVi": "cổng phát hành (điều kiện phải đạt mới được release)",
+    "noteVi": "Một ngưỡng chất lượng tự động; không đạt thì không được phát hành bản mới.",
+    "audioFile": "audio/v_1231.mp3",
+    "audioFileUk": "audio/uk/v_1231.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1232",
+    "term": "score",
+    "ipa": "/skɔːr/",
+    "ipaUs": "/skɔːr/",
+    "ipaUk": "/skɔː/",
+    "pos": "verb",
+    "meaningVi": "chấm điểm",
+    "noteVi": "Ở đây là động từ (to score); cũng là danh từ 'a score' (điểm số).",
+    "audioFile": "audio/v_1232.mp3",
+    "audioFileUk": "audio/uk/v_1232.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1233",
+    "term": "early runs",
+    "ipa": "/ˈɜːrli rʌnz/",
+    "ipaUs": "/ˈɜːrli rʌnz/",
+    "ipaUk": "/ˈɜːli rʌnz/",
+    "pos": "collocation",
+    "meaningVi": "các lần chạy đầu tiên",
+    "noteVi": "'run' ở đây là một lần chạy eval/thử nghiệm.",
+    "audioFile": "audio/v_1233.mp3",
+    "audioFileUk": "audio/uk/v_1233.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1234",
+    "term": "high score",
+    "ipa": "/haɪ skɔːr/",
+    "ipaUs": "/haɪ skɔːr/",
+    "ipaUk": "/haɪ skɔː/",
+    "pos": "collocation",
+    "meaningVi": "điểm cao",
+    "noteVi": "give a high score to: cho điểm cao cho.",
+    "audioFile": "audio/v_1234.mp3",
+    "audioFileUk": "audio/uk/v_1234.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1235",
+    "term": "support lead",
+    "ipa": "/səˈpɔːrt liːd/",
+    "ipaUs": "/səˈpɔːrt liːd/",
+    "ipaUk": "/səˈpɔːt liːd/",
+    "pos": "noun",
+    "meaningVi": "trưởng nhóm hỗ trợ khách hàng",
+    "noteVi": "'lead' ở đây là danh từ chỉ người dẫn dắt nhóm; phát âm /liːd/.",
+    "audioFile": "audio/v_1235.mp3",
+    "audioFileUk": "audio/uk/v_1235.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1236",
+    "term": "poor",
+    "ipa": "/pʊr/",
+    "ipaUs": "/pʊr/",
+    "ipaUk": "/pɔː/",
+    "pos": "adjective",
+    "meaningVi": "kém, tệ",
+    "noteVi": "Ở đây nghĩa là chất lượng thấp, không phải 'nghèo'.",
+    "audioFile": "audio/v_1236.mp3",
+    "audioFileUk": "audio/uk/v_1236.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1237",
+    "term": "trustworthy",
+    "ipa": "/ˈtrʌstˌwɜːrði/",
+    "ipaUs": "/ˈtrʌstˌwɜːrði/",
+    "ipaUk": "/ˈtrʌstˌwɜːði/",
+    "pos": "adjective",
+    "meaningVi": "đáng tin cậy",
+    "noteVi": "Tạo từ trust + worthy; trong eval nghĩa là điểm judge phản ánh đúng chất lượng thật.",
+    "audioFile": "audio/v_1237.mp3",
+    "audioFileUk": "audio/uk/v_1237.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1238",
+    "term": "model tier",
+    "ipa": "/ˈmɑːdl tɪr/",
+    "ipaUs": "/ˈmɑːdl tɪr/",
+    "ipaUk": "/ˈmɒdl tɪə/",
+    "pos": "tech term",
+    "meaningVi": "tầng/cấp model (nhỏ, vừa, lớn)",
+    "noteVi": "Các model của Claude chia theo tầng năng lực và chi phí.",
+    "audioFile": "audio/v_1238.mp3",
+    "audioFileUk": "audio/uk/v_1238.mp3",
+    "questionIds": [
+      101,
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1239",
+    "term": "spread out",
+    "ipa": "/spred aʊt/",
+    "ipaUs": "/spred aʊt/",
+    "ipaUk": "/spred aʊt/",
+    "pos": "phrasal verb",
+    "meaningVi": "trải rộng, phân tán",
+    "noteVi": "Ở đây nói điểm số đa dạng hơn thay vì dồn về mức cao.",
+    "audioFile": "audio/v_1239.mp3",
+    "audioFileUk": "audio/uk/v_1239.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1240",
+    "term": "passing threshold",
+    "ipa": "/ˈpæsɪŋ ˈθreʃhoʊld/",
+    "ipaUs": "/ˈpæsɪŋ ˈθreʃhoʊld/",
+    "ipaUk": "/ˈpɑːsɪŋ ˈθreʃhəʊld/",
+    "pos": "collocation",
+    "meaningVi": "ngưỡng đạt",
+    "noteVi": "Điểm tối thiểu để một câu trả lời được coi là qua.",
+    "audioFile": "audio/v_1240.mp3",
+    "audioFileUk": "audio/uk/v_1240.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1241",
+    "term": "fewer",
+    "ipa": "/ˈfjuːər/",
+    "ipaUs": "/ˈfjuːər/",
+    "ipaUk": "/ˈfjuːə/",
+    "pos": "adjective",
+    "meaningVi": "ít hơn (đếm được)",
+    "noteVi": "So sánh hơn của few.",
+    "audioFile": "audio/v_1241.mp3",
+    "audioFileUk": "audio/uk/v_1241.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1242",
+    "term": "held-out sample",
+    "ipa": "/ˌheld ˈaʊt ˈsæmpl/",
+    "ipaUs": "/ˌheld ˈaʊt ˈsæmpl/",
+    "ipaUk": "/ˌheld ˈaʊt ˈsɑːmpl/",
+    "pos": "tech term",
+    "meaningVi": "mẫu giữ lại (không dùng khi chỉnh prompt)",
+    "noteVi": "Dữ liệu được để riêng để đo khách quan, tránh overfit vào ví dụ đã dùng.",
+    "audioFile": "audio/v_1242.mp3",
+    "audioFileUk": "audio/uk/v_1242.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1243",
+    "term": "label",
+    "ipa": "/ˈleɪbl/",
+    "ipaUs": "/ˈleɪbl/",
+    "ipaUk": "/ˈleɪbl/",
+    "pos": "verb",
+    "meaningVi": "gán nhãn",
+    "noteVi": "Con người gán điểm/nhãn chuẩn (ground truth) cho dữ liệu.",
+    "audioFile": "audio/v_1243.mp3",
+    "audioFileUk": "audio/uk/v_1243.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1244",
+    "term": "agreement",
+    "ipa": "/əˈɡriːmənt/",
+    "ipaUs": "/əˈɡriːmənt/",
+    "ipaUk": "/əˈɡriːmənt/",
+    "pos": "noun",
+    "meaningVi": "mức đồng thuận, sự nhất trí",
+    "noteVi": "Trong eval: judge-human agreement, độ trùng khớp giữa judge và người.",
+    "audioFile": "audio/v_1244.mp3",
+    "audioFileUk": "audio/uk/v_1244.mp3",
+    "questionIds": [
+      101,
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1245",
+    "term": "rubric",
+    "ipa": "/ˈruːbrɪk/",
+    "ipaUs": "/ˈruːbrɪk/",
+    "ipaUk": "/ˈruːbrɪk/",
+    "pos": "tech term",
+    "meaningVi": "bộ tiêu chí chấm điểm",
+    "noteVi": "Mô tả rõ từng mức điểm để judge chấm nhất quán.",
+    "audioFile": "audio/v_1245.mp3",
+    "audioFileUk": "audio/uk/v_1245.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1246",
+    "term": "revise",
+    "ipa": "/rɪˈvaɪz/",
+    "ipaUs": "/rɪˈvaɪz/",
+    "ipaUk": "/rɪˈvaɪz/",
+    "pos": "verb",
+    "meaningVi": "chỉnh sửa, sửa đổi",
+    "noteVi": "Sửa có cân nhắc dựa trên kết quả đo.",
+    "audioFile": "audio/v_1246.mp3",
+    "audioFileUk": "audio/uk/v_1246.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1247",
+    "term": "reduce variance",
+    "ipa": "/rɪˈduːs ˈveriəns/",
+    "ipaUs": "/rɪˈduːs ˈveriəns/",
+    "ipaUk": "/rɪˈdjuːs ˈveəriəns/",
+    "pos": "collocation",
+    "meaningVi": "giảm phương sai (độ nhiễu)",
+    "noteVi": "Lấy trung bình giảm nhiễu ngẫu nhiên nhưng không sửa thiên lệch hệ thống.",
+    "audioFile": "audio/v_1247.mp3",
+    "audioFileUk": "audio/uk/v_1247.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1248",
+    "term": "results",
+    "ipa": "/rɪˈzʌlts/",
+    "ipaUs": "/rɪˈzʌlts/",
+    "ipaUk": "/rɪˈzʌlts/",
+    "pos": "noun",
+    "meaningVi": "kết quả",
+    "noteVi": "Dạng số nhiều thường gặp khi nói về kết quả eval.",
+    "audioFile": "audio/v_1248.mp3",
+    "audioFileUk": "audio/uk/v_1248.mp3",
+    "questionIds": [
+      101
+    ]
+  },
+  {
+    "vocabId": "v_1249",
+    "term": "tune",
+    "ipa": "/tuːn/",
+    "ipaUs": "/tuːn/",
+    "ipaUk": "/tjuːn/",
+    "pos": "verb",
+    "meaningVi": "tinh chỉnh",
+    "noteVi": "tuned prompts: prompt đã được chỉnh qua nhiều lần thử.",
+    "audioFile": "audio/v_1249.mp3",
+    "audioFileUk": "audio/uk/v_1249.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1250",
+    "term": "pinned model version",
+    "ipa": "/pɪnd ˈmɑːdl ˈvɜːrʒn/",
+    "ipaUs": "/pɪnd ˈmɑːdl ˈvɜːrʒn/",
+    "ipaUk": "/pɪnd ˈmɒdl ˈvɜːʃn/",
+    "pos": "tech term",
+    "meaningVi": "phiên bản model được ghim cố định",
+    "noteVi": "Pin nghĩa là cố định một version cụ thể để hành vi không đổi.",
+    "audioFile": "audio/v_1250.mp3",
+    "audioFileUk": "audio/uk/v_1250.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1251",
+    "term": "move to",
+    "ipa": "/muːv tuː/",
+    "ipaUs": "/muːv tuː/",
+    "ipaUk": "/muːv tuː/",
+    "pos": "phrasal verb",
+    "meaningVi": "chuyển sang",
+    "noteVi": "move to a newer release: nâng cấp lên bản mới.",
+    "audioFile": "audio/v_1251.mp3",
+    "audioFileUk": "audio/uk/v_1251.mp3",
+    "questionIds": [
+      102,
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1252",
+    "term": "manage the risk",
+    "ipa": "/ˈmænɪdʒ ðə rɪsk/",
+    "ipaUs": "/ˈmænɪdʒ ðə rɪsk/",
+    "ipaUk": "/ˈmænɪdʒ ðə rɪsk/",
+    "pos": "collocation",
+    "meaningVi": "quản lý rủi ro",
+    "noteVi": "manage + risk: giảm thiểu và kiểm soát rủi ro.",
+    "audioFile": "audio/v_1252.mp3",
+    "audioFileUk": "audio/uk/v_1252.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1253",
+    "term": "support ticket",
+    "ipa": "/səˈpɔːrt ˈtɪkɪt/",
+    "ipaUs": "/səˈpɔːrt ˈtɪkɪt/",
+    "ipaUk": "/səˈpɔːt ˈtɪkɪt/",
+    "pos": "collocation",
+    "meaningVi": "ticket hỗ trợ",
+    "noteVi": "Yêu cầu hỗ trợ do khách hàng gửi.",
+    "audioFile": "audio/v_1253.mp3",
+    "audioFileUk": "audio/uk/v_1253.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1254",
+    "term": "complaint",
+    "ipa": "/kəmˈpleɪnt/",
+    "ipaUs": "/kəmˈpleɪnt/",
+    "ipaUk": "/kəmˈpleɪnt/",
+    "pos": "noun",
+    "meaningVi": "phàn nàn, khiếu nại",
+    "noteVi": "Danh từ của động từ complain.",
+    "audioFile": "audio/v_1254.mp3",
+    "audioFileUk": "audio/uk/v_1254.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1255",
+    "term": "during",
+    "ipa": "/ˈdʊrɪŋ/",
+    "ipaUs": "/ˈdʊrɪŋ/",
+    "ipaUk": "/ˈdjʊərɪŋ/",
+    "pos": "connector",
+    "meaningVi": "trong suốt",
+    "noteVi": "Giới từ chỉ thời gian.",
+    "audioFile": "audio/v_1255.mp3",
+    "audioFileUk": "audio/uk/v_1255.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1256",
+    "term": "golden set",
+    "ipa": "/ˈɡoʊldən set/",
+    "ipaUs": "/ˈɡoʊldən set/",
+    "ipaUk": "/ˈɡəʊldən set/",
+    "pos": "tech term",
+    "meaningVi": "bộ dữ liệu chuẩn đã được xác nhận dùng để đánh giá",
+    "noteVi": "Tập ví dụ có đáp án đúng đã duyệt.",
+    "audioFile": "audio/v_1256.mp3",
+    "audioFileUk": "audio/uk/v_1256.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1257",
+    "term": "regression evaluation",
+    "ipa": "/rɪˈɡreʃn ɪˌvæljuˈeɪʃn/",
+    "ipaUs": "/rɪˈɡreʃn ɪˌvæljuˈeɪʃn/",
+    "ipaUk": "/rɪˈɡreʃn ɪˌvæljuˈeɪʃn/",
+    "pos": "tech term",
+    "meaningVi": "đánh giá hồi quy (phát hiện suy giảm)",
+    "noteVi": "Kiểm tra thay đổi mới có làm hỏng thứ đã chạy tốt không.",
+    "audioFile": "audio/v_1257.mp3",
+    "audioFileUk": "audio/uk/v_1257.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1258",
+    "term": "baseline",
+    "ipa": "/ˈbeɪslaɪn/",
+    "ipaUs": "/ˈbeɪslaɪn/",
+    "ipaUk": "/ˈbeɪslaɪn/",
+    "pos": "noun",
+    "meaningVi": "mốc cơ sở để so sánh",
+    "noteVi": "Kết quả hiện tại dùng làm chuẩn.",
+    "audioFile": "audio/v_1258.mp3",
+    "audioFileUk": "audio/uk/v_1258.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1259",
+    "term": "by category",
+    "ipa": "/baɪ ˈkætəɡɔːri/",
+    "ipaUs": "/baɪ ˈkætəɡɔːri/",
+    "ipaUk": "/baɪ ˈkætəɡəri/",
+    "pos": "collocation",
+    "meaningVi": "theo từng nhóm",
+    "noteVi": "Phân tách kết quả để thấy nhóm nào thay đổi.",
+    "audioFile": "audio/v_1259.mp3",
+    "audioFileUk": "audio/uk/v_1259.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1260",
+    "term": "regression",
+    "ipa": "/rɪˈɡreʃn/",
+    "ipaUs": "/rɪˈɡreʃn/",
+    "ipaUk": "/rɪˈɡreʃn/",
+    "pos": "noun",
+    "meaningVi": "sự suy giảm (lỗi tái xuất hiện)",
+    "noteVi": "Trong phần mềm: tính năng đang tốt bị xấu đi sau thay đổi.",
+    "audioFile": "audio/v_1260.mp3",
+    "audioFileUk": "audio/uk/v_1260.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1261",
+    "term": "rollback",
+    "ipa": "/ˈroʊlbæk/",
+    "ipaUs": "/ˈroʊlbæk/",
+    "ipaUk": "/ˈrəʊlbæk/",
+    "pos": "noun",
+    "meaningVi": "hoàn tác về bản trước",
+    "noteVi": "Quay lại phiên bản cũ khi có sự cố.",
+    "audioFile": "audio/v_1261.mp3",
+    "audioFileUk": "audio/uk/v_1261.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1262",
+    "term": "be expected to",
+    "ipa": "/bi ɪkˈspektɪd tuː/",
+    "ipaUs": "/bi ɪkˈspektɪd tuː/",
+    "ipaUk": "/bi ɪkˈspektɪd tuː/",
+    "pos": "collocation",
+    "meaningVi": "được kỳ vọng là",
+    "noteVi": "Mang tính giả định chưa kiểm chứng, đúng điểm yếu của đáp án.",
+    "audioFile": "audio/v_1262.mp3",
+    "audioFileUk": "audio/uk/v_1262.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1263",
+    "term": "rewrite",
+    "ipa": "/ˌriːˈraɪt/",
+    "ipaUs": "/ˌriːˈraɪt/",
+    "ipaUk": "/ˌriːˈraɪt/",
+    "pos": "verb",
+    "meaningVi": "viết lại",
+    "noteVi": "Tiền tố re- nghĩa là làm lại.",
+    "audioFile": "audio/v_1263.mp3",
+    "audioFileUk": "audio/uk/v_1263.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1264",
+    "term": "certain",
+    "ipa": "/ˈsɜːrtn/",
+    "ipaUs": "/ˈsɜːrtn/",
+    "ipaUk": "/ˈsɜːtn/",
+    "pos": "adjective",
+    "meaningVi": "chắc chắn",
+    "noteVi": "be certain to: chắc chắn sẽ; đáp án này giả định quá mạnh.",
+    "audioFile": "audio/v_1264.mp3",
+    "audioFileUk": "audio/uk/v_1264.mp3",
+    "questionIds": [
+      102
+    ]
+  },
+  {
+    "vocabId": "v_1265",
+    "term": "report",
+    "ipa": "/rɪˈpɔːrt/",
+    "ipaUs": "/rɪˈpɔːrt/",
+    "ipaUk": "/rɪˈpɔːt/",
+    "pos": "verb",
+    "meaningVi": "báo cáo, phản ánh",
+    "noteVi": "Ở đây là động từ, nhấn âm thứ hai.",
+    "audioFile": "audio/v_1265.mp3",
+    "audioFileUk": "audio/uk/v_1265.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1266",
+    "term": "integration code",
+    "ipa": "/ˌɪntɪˈɡreɪʃn koʊd/",
+    "ipaUs": "/ˌɪntɪˈɡreɪʃn koʊd/",
+    "ipaUk": "/ˌɪntɪˈɡreɪʃn kəʊd/",
+    "pos": "tech term",
+    "meaningVi": "code tích hợp",
+    "noteVi": "Phần code nối ứng dụng với model và dữ liệu.",
+    "audioFile": "audio/v_1266.mp3",
+    "audioFileUk": "audio/uk/v_1266.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1267",
+    "term": "accurately",
+    "ipa": "/ˈækjərətli/",
+    "ipaUs": "/ˈækjərətli/",
+    "ipaUk": "/ˈækjərətli/",
+    "pos": "adverb",
+    "meaningVi": "một cách chính xác",
+    "noteVi": "Nhấn mạnh model làm đúng với dữ liệu nhận được.",
+    "audioFile": "audio/v_1267.mp3",
+    "audioFileUk": "audio/uk/v_1267.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1268",
+    "term": "diagnosis",
+    "ipa": "/ˌdaɪəɡˈnoʊsɪs/",
+    "ipaUs": "/ˌdaɪəɡˈnoʊsɪs/",
+    "ipaUk": "/ˌdaɪəɡˈnəʊsɪs/",
+    "pos": "noun",
+    "meaningVi": "chẩn đoán",
+    "noteVi": "Xác định nguyên nhân gốc của lỗi.",
+    "audioFile": "audio/v_1268.mp3",
+    "audioFileUk": "audio/uk/v_1268.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1269",
+    "term": "hallucination",
+    "ipa": "/həˌluːsɪˈneɪʃn/",
+    "ipaUs": "/həˌluːsɪˈneɪʃn/",
+    "ipaUk": "/həˌluːsɪˈneɪʃn/",
+    "pos": "tech term",
+    "meaningVi": "hiện tượng model bịa thông tin",
+    "noteVi": "Model tạo nội dung không có trong dữ liệu.",
+    "audioFile": "audio/v_1269.mp3",
+    "audioFileUk": "audio/uk/v_1269.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1270",
+    "term": "never to",
+    "ipa": "/ˈnevər tuː/",
+    "ipaUs": "/ˈnevər tuː/",
+    "ipaUk": "/ˈnevə tuː/",
+    "pos": "collocation",
+    "meaningVi": "không bao giờ",
+    "noteVi": "Dùng với to-V để cấm làm gì.",
+    "audioFile": "audio/v_1270.mp3",
+    "audioFileUk": "audio/uk/v_1270.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1271",
+    "term": "context loss",
+    "ipa": "/ˈkɑːntekst lɔːs/",
+    "ipaUs": "/ˈkɑːntekst lɔːs/",
+    "ipaUk": "/ˈkɒntekst lɒs/",
+    "pos": "tech term",
+    "meaningVi": "mất ngữ cảnh",
+    "noteVi": "Model quên hoặc không giữ thông tin đã cho.",
+    "audioFile": "audio/v_1271.mp3",
+    "audioFileUk": "audio/uk/v_1271.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1272",
+    "term": "larger",
+    "ipa": "/ˈlɑːrdʒər/",
+    "ipaUs": "/ˈlɑːrdʒər/",
+    "ipaUk": "/ˈlɑːdʒə/",
+    "pos": "adjective",
+    "meaningVi": "lớn hơn",
+    "noteVi": "So sánh hơn của large.",
+    "audioFile": "audio/v_1272.mp3",
+    "audioFileUk": "audio/uk/v_1272.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1273",
+    "term": "structured outputs",
+    "ipa": "/ˈstrʌktʃərd ˈaʊtpʊts/",
+    "ipaUs": "/ˈstrʌktʃərd ˈaʊtpʊts/",
+    "ipaUk": "/ˈstrʌktʃəd ˈaʊtpʊts/",
+    "pos": "tech term",
+    "meaningVi": "đầu ra có cấu trúc",
+    "noteVi": "Ép đầu ra theo schema JSON.",
+    "audioFile": "audio/v_1273.mp3",
+    "audioFileUk": "audio/uk/v_1273.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1274",
+    "term": "defect",
+    "ipa": "/ˈdiːfekt/",
+    "ipaUs": "/ˈdiːfekt/",
+    "ipaUk": "/ˈdiːfekt/",
+    "pos": "noun",
+    "meaningVi": "lỗi, khiếm khuyết",
+    "noteVi": "Lỗi trong code, không phải model.",
+    "audioFile": "audio/v_1274.mp3",
+    "audioFileUk": "audio/uk/v_1274.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1275",
+    "term": "integration layer",
+    "ipa": "/ˌɪntɪˈɡreɪʃn ˈleɪər/",
+    "ipaUs": "/ˌɪntɪˈɡreɪʃn ˈleɪər/",
+    "ipaUk": "/ˌɪntɪˈɡreɪʃn ˈleɪə/",
+    "pos": "tech term",
+    "meaningVi": "tầng tích hợp",
+    "noteVi": "Tầng nối ứng dụng với model.",
+    "audioFile": "audio/v_1275.mp3",
+    "audioFileUk": "audio/uk/v_1275.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1276",
+    "term": "chunk",
+    "ipa": "/tʃʌŋk/",
+    "ipaUs": "/tʃʌŋk/",
+    "ipaUk": "/tʃʌŋk/",
+    "pos": "verb",
+    "meaningVi": "chia nhỏ thành đoạn",
+    "noteVi": "Chia văn bản dài thành phần nhỏ.",
+    "audioFile": "audio/v_1276.mp3",
+    "audioFileUk": "audio/uk/v_1276.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1277",
+    "term": "regression set",
+    "ipa": "/rɪˈɡreʃn set/",
+    "ipaUs": "/rɪˈɡreʃn set/",
+    "ipaUk": "/rɪˈɡreʃn set/",
+    "pos": "tech term",
+    "meaningVi": "bộ test hồi quy",
+    "noteVi": "Dùng để tránh lỗi tái phát.",
+    "audioFile": "audio/v_1277.mp3",
+    "audioFileUk": "audio/uk/v_1277.mp3",
+    "questionIds": [
+      103
+    ]
+  },
+  {
+    "vocabId": "v_1278",
+    "term": "platform team",
+    "ipa": "/ˈplætfɔːrm tiːm/",
+    "ipaUs": "/ˈplætfɔːrm tiːm/",
+    "ipaUk": "/ˈplætfɔːm tiːm/",
+    "pos": "collocation",
+    "meaningVi": "nhóm platform",
+    "noteVi": "Nhóm xây công cụ dùng chung cho các nhóm khác.",
+    "audioFile": "audio/v_1278.mp3",
+    "audioFileUk": "audio/uk/v_1278.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1279",
+    "term": "code-review checklist",
+    "ipa": "/ˈkoʊd rɪˌvjuː ˈtʃeklɪst/",
+    "ipaUs": "/ˈkoʊd rɪˌvjuː ˈtʃeklɪst/",
+    "ipaUk": "/ˈkəʊd rɪˌvjuː ˈtʃeklɪst/",
+    "pos": "collocation",
+    "meaningVi": "danh sách kiểm tra khi review code",
+    "noteVi": "Danh sách các mục cần kiểm tra khi review.",
+    "audioFile": "audio/v_1279.mp3",
+    "audioFileUk": "audio/uk/v_1279.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1280",
+    "term": "template",
+    "ipa": "/ˈtempleɪt/",
+    "ipaUs": "/ˈtempleɪt/",
+    "ipaUk": "/ˈtempleɪt/",
+    "pos": "noun",
+    "meaningVi": "mẫu",
+    "noteVi": "File mẫu dùng lại.",
+    "audioFile": "audio/v_1280.mp3",
+    "audioFileUk": "audio/uk/v_1280.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1281",
+    "term": "share across",
+    "ipa": "/ʃer əˈkrɔːs/",
+    "ipaUs": "/ʃer əˈkrɔːs/",
+    "ipaUk": "/ʃeə əˈkrɒs/",
+    "pos": "collocation",
+    "meaningVi": "chia sẻ giữa nhiều",
+    "noteVi": "share across repositories: dùng chung cho nhiều repo.",
+    "audioFile": "audio/v_1281.mp3",
+    "audioFileUk": "audio/uk/v_1281.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1282",
+    "term": "bloat",
+    "ipa": "/bloʊt/",
+    "ipaUs": "/bloʊt/",
+    "ipaUk": "/bləʊt/",
+    "pos": "verb",
+    "meaningVi": "làm phình",
+    "noteVi": "Ở đây: chiếm nhiều ngữ cảnh không cần thiết.",
+    "audioFile": "audio/v_1282.mp3",
+    "audioFileUk": "audio/uk/v_1282.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1283",
+    "term": "Skill",
+    "ipa": "/skɪl/",
+    "ipaUs": "/skɪl/",
+    "ipaUk": "/skɪl/",
+    "pos": "tech term",
+    "meaningVi": "Skill (gói chỉ dẫn nạp theo nhu cầu)",
+    "noteVi": "Chỉ nạp khi phần mô tả khớp tác vụ.",
+    "audioFile": "audio/v_1283.mp3",
+    "audioFileUk": "audio/uk/v_1283.mp3",
+    "questionIds": [
+      104,
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1284",
+    "term": "root",
+    "ipa": "/ruːt/",
+    "ipaUs": "/ruːt/",
+    "ipaUk": "/ruːt/",
+    "pos": "adjective",
+    "meaningVi": "gốc, thư mục gốc",
+    "noteVi": "root CLAUDE.md: file ở thư mục gốc.",
+    "audioFile": "audio/v_1284.mp3",
+    "audioFileUk": "audio/uk/v_1284.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1285",
+    "term": "CLAUDE.md",
+    "ipa": "/ˌklɔːd em diː/",
+    "ipaUs": "/ˌklɔːd em diː/",
+    "ipaUk": "/ˌklɔːd em diː/",
+    "pos": "tech term",
+    "meaningVi": "file bộ nhớ dự án của Claude Code",
+    "noteVi": "Luôn được nạp vào đầu phiên.",
+    "audioFile": "audio/v_1285.mp3",
+    "audioFileUk": "audio/uk/v_1285.mp3",
+    "questionIds": [
+      104,
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1286",
+    "term": "full",
+    "ipa": "/fʊl/",
+    "ipaUs": "/fʊl/",
+    "ipaUk": "/fʊl/",
+    "pos": "adjective",
+    "meaningVi": "đầy đủ",
+    "noteVi": "the full checklist.",
+    "audioFile": "audio/v_1286.mp3",
+    "audioFileUk": "audio/uk/v_1286.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1287",
+    "term": "inject",
+    "ipa": "/ɪnˈdʒekt/",
+    "ipaUs": "/ɪnˈdʒekt/",
+    "ipaUk": "/ɪnˈdʒekt/",
+    "pos": "verb",
+    "meaningVi": "chèn vào",
+    "noteVi": "Đưa nội dung vào ngữ cảnh.",
+    "audioFile": "audio/v_1287.mp3",
+    "audioFileUk": "audio/uk/v_1287.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1288",
+    "term": "job",
+    "ipa": "/dʒɑːb/",
+    "ipaUs": "/dʒɑːb/",
+    "ipaUk": "/dʒɒb/",
+    "pos": "noun",
+    "meaningVi": "nhiệm vụ",
+    "noteVi": "Chức năng.",
+    "audioFile": "audio/v_1288.mp3",
+    "audioFileUk": "audio/uk/v_1288.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1289",
+    "term": "return",
+    "ipa": "/rɪˈtɜːrn/",
+    "ipaUs": "/rɪˈtɜːrn/",
+    "ipaUk": "/rɪˈtɜːn/",
+    "pos": "verb",
+    "meaningVi": "trả về",
+    "noteVi": "Trả về nội dung.",
+    "audioFile": "audio/v_1289.mp3",
+    "audioFileUk": "audio/uk/v_1289.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1290",
+    "term": "whose",
+    "ipa": "/huːz/",
+    "ipaUs": "/huːz/",
+    "ipaUk": "/huːz/",
+    "pos": "connector",
+    "meaningVi": "của ai",
+    "noteVi": "Đại từ quan hệ sở hữu.",
+    "audioFile": "audio/v_1290.mp3",
+    "audioFileUk": "audio/uk/v_1290.mp3",
+    "questionIds": [
+      104
+    ]
+  },
+  {
+    "vocabId": "v_1291",
+    "term": "formatter",
+    "ipa": "/ˈfɔːrmætər/",
+    "ipaUs": "/ˈfɔːrmætər/",
+    "ipaUk": "/ˈfɔːmætə/",
+    "pos": "tech term",
+    "meaningVi": "trình định dạng code",
+    "noteVi": "Công cụ chuẩn hóa style code.",
+    "audioFile": "audio/v_1291.mp3",
+    "audioFileUk": "audio/uk/v_1291.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1292",
+    "term": "require",
+    "ipa": "/rɪˈkwaɪər/",
+    "ipaUs": "/rɪˈkwaɪər/",
+    "ipaUk": "/rɪˈkwaɪə/",
+    "pos": "verb",
+    "meaningVi": "yêu cầu",
+    "noteVi": "require that: yêu cầu rằng.",
+    "audioFile": "audio/v_1292.mp3",
+    "audioFileUk": "audio/uk/v_1292.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1293",
+    "term": "edit",
+    "ipa": "/ˈedɪt/",
+    "ipaUs": "/ˈedɪt/",
+    "ipaUk": "/ˈedɪt/",
+    "pos": "verb",
+    "meaningVi": "chỉnh sửa",
+    "noteVi": "Sửa file.",
+    "audioFile": "audio/v_1293.mp3",
+    "audioFileUk": "audio/uk/v_1293.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1294",
+    "term": "after every",
+    "ipa": "/ˈæftər ˈevri/",
+    "ipaUs": "/ˈæftər ˈevri/",
+    "ipaUk": "/ˈɑːftə ˈevri/",
+    "pos": "collocation",
+    "meaningVi": "sau mỗi",
+    "noteVi": "Chỉ tần suất.",
+    "audioFile": "audio/v_1294.mp3",
+    "audioFileUk": "audio/uk/v_1294.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1295",
+    "term": "skip",
+    "ipa": "/skɪp/",
+    "ipaUs": "/skɪp/",
+    "ipaUk": "/skɪp/",
+    "pos": "verb",
+    "meaningVi": "bỏ qua",
+    "noteVi": "Không thực hiện.",
+    "audioFile": "audio/v_1295.mp3",
+    "audioFileUk": "audio/uk/v_1295.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1296",
+    "term": "sometimes",
+    "ipa": "/ˈsʌmtaɪmz/",
+    "ipaUs": "/ˈsʌmtaɪmz/",
+    "ipaUk": "/ˈsʌmtaɪmz/",
+    "pos": "adverb",
+    "meaningVi": "đôi khi",
+    "noteVi": "Không đảm bảo.",
+    "audioFile": "audio/v_1296.mp3",
+    "audioFileUk": "audio/uk/v_1296.mp3",
+    "questionIds": [
+      105,
+      108,
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1297",
+    "term": "even though",
+    "ipa": "/ˈiːvn ðoʊ/",
+    "ipaUs": "/ˈiːvn ðoʊ/",
+    "ipaUk": "/ˈiːvn ðəʊ/",
+    "pos": "connector",
+    "meaningVi": "dù cho",
+    "noteVi": "Nhượng bộ.",
+    "audioFile": "audio/v_1297.mp3",
+    "audioFileUk": "audio/uk/v_1297.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1298",
+    "term": "emphatic",
+    "ipa": "/ɪmˈfætɪk/",
+    "ipaUs": "/ɪmˈfætɪk/",
+    "ipaUk": "/ɪmˈfætɪk/",
+    "pos": "adjective",
+    "meaningVi": "nhấn mạnh",
+    "noteVi": "Mạnh.",
+    "audioFile": "audio/v_1298.mp3",
+    "audioFileUk": "audio/uk/v_1298.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1299",
+    "term": "top",
+    "ipa": "/tɑːp/",
+    "ipaUs": "/tɑːp/",
+    "ipaUk": "/tɒp/",
+    "pos": "noun",
+    "meaningVi": "đầu",
+    "noteVi": "Đầu file.",
+    "audioFile": "audio/v_1299.mp3",
+    "audioFileUk": "audio/uk/v_1299.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1300",
+    "term": "PostToolUse hook",
+    "ipa": "/ˌpoʊst ˈtuːl juːs hʊk/",
+    "ipaUs": "/ˌpoʊst ˈtuːl juːs hʊk/",
+    "ipaUk": "/ˌpəʊst ˈtuːl juːs hʊk/",
+    "pos": "tech term",
+    "meaningVi": "hook sau khi dùng tool",
+    "noteVi": "Chạy sau tool.",
+    "audioFile": "audio/v_1300.mp3",
+    "audioFileUk": "audio/uk/v_1300.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1301",
+    "term": "command",
+    "ipa": "/kəˈmænd/",
+    "ipaUs": "/kəˈmænd/",
+    "ipaUk": "/kəˈmɑːnd/",
+    "pos": "noun",
+    "meaningVi": "lệnh",
+    "noteVi": "Lệnh shell.",
+    "audioFile": "audio/v_1301.mp3",
+    "audioFileUk": "audio/uk/v_1301.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1302",
+    "term": "review",
+    "ipa": "/rɪˈvjuː/",
+    "ipaUs": "/rɪˈvjuː/",
+    "ipaUk": "/rɪˈvjuː/",
+    "pos": "verb",
+    "meaningVi": "rà soát",
+    "noteVi": "Kiểm tra.",
+    "audioFile": "audio/v_1302.mp3",
+    "audioFileUk": "audio/uk/v_1302.mp3",
+    "questionIds": [
+      105
+    ]
+  },
+  {
+    "vocabId": "v_1303",
+    "term": "sandbox",
+    "ipa": "/ˈsændbɑːks/",
+    "ipaUs": "/ˈsændbɑːks/",
+    "ipaUk": "/ˈsændbɒks/",
+    "pos": "tech term",
+    "meaningVi": "môi trường cô lập (sandbox)",
+    "noteVi": "Nơi chạy mã tách biệt khỏi hệ thống thật.",
+    "audioFile": "audio/v_1303.mp3",
+    "audioFileUk": "audio/uk/v_1303.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1304",
+    "term": "personal setting",
+    "ipa": "/ˈpɜːrsənl ˈsetɪŋ/",
+    "ipaUs": "/ˈpɜːrsənl ˈsetɪŋ/",
+    "ipaUk": "/ˈpɜːsənl ˈsetɪŋ/",
+    "pos": "collocation",
+    "meaningVi": "thiết lập cá nhân",
+    "noteVi": "Chỉ dành cho một người, không dùng chung.",
+    "audioFile": "audio/v_1304.mp3",
+    "audioFileUk": "audio/uk/v_1304.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1305",
+    "term": "commit",
+    "ipa": "/kəˈmɪt/",
+    "ipaUs": "/kəˈmɪt/",
+    "ipaUk": "/kəˈmɪt/",
+    "pos": "tech term",
+    "meaningVi": "commit (lưu thay đổi vào Git)",
+    "noteVi": "Trọng âm ở âm tiết thứ hai.",
+    "audioFile": "audio/v_1305.mp3",
+    "audioFileUk": "audio/uk/v_1305.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1306",
+    "term": "place",
+    "ipa": "/pleɪs/",
+    "ipaUs": "/pleɪs/",
+    "ipaUk": "/pleɪs/",
+    "pos": "verb",
+    "meaningVi": "đặt, để",
+    "noteVi": "Ở đây là động từ, không phải danh từ \"nơi chốn\".",
+    "audioFile": "audio/v_1306.mp3",
+    "audioFileUk": "audio/uk/v_1306.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1307",
+    "term": "should",
+    "ipa": "/ʃʊd/",
+    "ipaUs": "/ʃʊd/",
+    "ipaUk": "/ʃʊd/",
+    "pos": "verb",
+    "meaningVi": "nên",
+    "noteVi": "Modal dùng để hỏi hoặc đưa ra lời khuyên.",
+    "audioFile": "audio/v_1307.mp3",
+    "audioFileUk": "audio/uk/v_1307.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1308",
+    "term": "committed file",
+    "ipa": "/kəˈmɪtɪd faɪl/",
+    "ipaUs": "/kəˈmɪtɪd faɪl/",
+    "ipaUk": "/kəˈmɪtɪd faɪl/",
+    "pos": "collocation",
+    "meaningVi": "file đã được commit",
+    "noteVi": "File đã vào lịch sử Git nên cả nhóm nhận được.",
+    "audioFile": "audio/v_1308.mp3",
+    "audioFileUk": "audio/uk/v_1308.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1309",
+    "term": "organization-managed",
+    "ipa": "/ˌɔːrɡənəˈzeɪʃn ˈmænɪdʒd/",
+    "ipaUs": "/ˌɔːrɡənəˈzeɪʃn ˈmænɪdʒd/",
+    "ipaUk": "/ˌɔːɡənaɪˈzeɪʃn ˈmænɪdʒd/",
+    "pos": "collocation",
+    "meaningVi": "do tổ chức quản lý",
+    "noteVi": "Managed settings là chính sách toàn tổ chức.",
+    "audioFile": "audio/v_1309.mp3",
+    "audioFileUk": "audio/uk/v_1309.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1310",
+    "term": "override",
+    "ipa": "/ˌoʊvərˈraɪd/",
+    "ipaUs": "/ˌoʊvərˈraɪd/",
+    "ipaUk": "/ˌəʊvəˈraɪd/",
+    "pos": "verb",
+    "meaningVi": "ghi đè",
+    "noteVi": "Có độ ưu tiên cao hơn nên thay thế giá trị khác.",
+    "audioFile": "audio/v_1310.mp3",
+    "audioFileUk": "audio/uk/v_1310.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1311",
+    "term": "settings.local.json",
+    "ipa": "/ˈsetɪŋz ˈloʊkl ˈdʒeɪsɑːn/",
+    "ipaUs": "/ˈsetɪŋz ˈloʊkl ˈdʒeɪsɑːn/",
+    "ipaUk": "/ˈsetɪŋz ˈləʊkl ˈdʒeɪsɒn/",
+    "pos": "tech term",
+    "meaningVi": "file thiết lập cục bộ cá nhân",
+    "noteVi": "Không được đưa vào version control.",
+    "audioFile": "audio/v_1311.mp3",
+    "audioFileUk": "audio/uk/v_1311.mp3",
+    "questionIds": [
+      106
+    ]
+  },
+  {
+    "vocabId": "v_1312",
+    "term": "hammer",
+    "ipa": "/ˈhæmər/",
+    "ipaUs": "/ˈhæmər/",
+    "ipaUk": "/ˈhæmə/",
+    "pos": "verb",
+    "meaningVi": "dồn dập đập vào (gọi liên tục)",
+    "noteVi": "Nghĩa bóng: gửi quá nhiều request.",
+    "audioFile": "audio/v_1312.mp3",
+    "audioFileUk": "audio/uk/v_1312.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1313",
+    "term": "rate limiting",
+    "ipa": "/ˈreɪt ˌlɪmɪtɪŋ/",
+    "ipaUs": "/ˈreɪt ˌlɪmɪtɪŋ/",
+    "ipaUk": "/ˈreɪt ˌlɪmɪtɪŋ/",
+    "pos": "tech term",
+    "meaningVi": "giới hạn tốc độ request",
+    "noteVi": "API trả lỗi 429 khi vượt hạn mức.",
+    "audioFile": "audio/v_1313.mp3",
+    "audioFileUk": "audio/uk/v_1313.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1314",
+    "term": "invalid_request_error",
+    "ipa": "/ɪnˈvælɪd rɪˈkwest ˈerər/",
+    "ipaUs": "/ɪnˈvælɪd rɪˈkwest ˈerər/",
+    "ipaUk": "/ɪnˈvælɪd rɪˈkwest ˈerə/",
+    "pos": "tech term",
+    "meaningVi": "lỗi request không hợp lệ",
+    "noteVi": "Lỗi 400, thử lại sẽ vẫn lỗi.",
+    "audioFile": "audio/v_1314.mp3",
+    "audioFileUk": "audio/uk/v_1314.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1315",
+    "term": "documented",
+    "ipa": "/ˈdɑːkjumentɪd/",
+    "ipaUs": "/ˈdɑːkjumentɪd/",
+    "ipaUk": "/ˈdɒkjumentɪd/",
+    "pos": "adjective",
+    "meaningVi": "đã được ghi trong tài liệu",
+    "noteVi": "Có trong tài liệu chính thức.",
+    "audioFile": "audio/v_1315.mp3",
+    "audioFileUk": "audio/uk/v_1315.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1316",
+    "term": "fixed delay",
+    "ipa": "/fɪkst dɪˈleɪ/",
+    "ipaUs": "/fɪkst dɪˈleɪ/",
+    "ipaUk": "/fɪkst dɪˈleɪ/",
+    "pos": "collocation",
+    "meaningVi": "độ trễ cố định",
+    "noteVi": "Không thay đổi giữa các lần.",
+    "audioFile": "audio/v_1316.mp3",
+    "audioFileUk": "audio/uk/v_1316.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1317",
+    "term": "error class",
+    "ipa": "/ˈerər klæs/",
+    "ipaUs": "/ˈerər klæs/",
+    "ipaUk": "/ˈerə klɑːs/",
+    "pos": "collocation",
+    "meaningVi": "loại lỗi",
+    "noteVi": "Nhóm lỗi cùng bản chất.",
+    "audioFile": "audio/v_1317.mp3",
+    "audioFileUk": "audio/uk/v_1317.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1318",
+    "term": "jitter",
+    "ipa": "/ˈdʒɪtər/",
+    "ipaUs": "/ˈdʒɪtər/",
+    "ipaUk": "/ˈdʒɪtə/",
+    "pos": "tech term",
+    "meaningVi": "độ ngẫu nhiên thêm vào thời gian chờ",
+    "noteVi": "Tránh nhiều client thử lại cùng lúc.",
+    "audioFile": "audio/v_1318.mp3",
+    "audioFileUk": "audio/uk/v_1318.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1319",
+    "term": "honor",
+    "ipa": "/ˈɑːnər/",
+    "ipaUs": "/ˈɑːnər/",
+    "ipaUk": "/ˈɒnə/",
+    "pos": "verb",
+    "meaningVi": "tôn trọng, tuân theo",
+    "noteVi": "Tuân theo giá trị header retry-after.",
+    "audioFile": "audio/v_1319.mp3",
+    "audioFileUk": "audio/uk/v_1319.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1320",
+    "term": "non-retryable",
+    "ipa": "/ˌnɑːn riˈtraɪəbl/",
+    "ipaUs": "/ˌnɑːn riˈtraɪəbl/",
+    "ipaUk": "/ˌnɒn riˈtraɪəbl/",
+    "pos": "adjective",
+    "meaningVi": "không nên thử lại",
+    "noteVi": "Thử lại cũng cho cùng kết quả lỗi.",
+    "audioFile": "audio/v_1320.mp3",
+    "audioFileUk": "audio/uk/v_1320.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1321",
+    "term": "completely",
+    "ipa": "/kəmˈpliːtli/",
+    "ipaUs": "/kəmˈpliːtli/",
+    "ipaUk": "/kəmˈpliːtli/",
+    "pos": "adverb",
+    "meaningVi": "hoàn toàn",
+    "noteVi": "Nhấn mạnh mức độ.",
+    "audioFile": "audio/v_1321.mp3",
+    "audioFileUk": "audio/uk/v_1321.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1322",
+    "term": "immediately",
+    "ipa": "/ɪˈmiːdiətli/",
+    "ipaUs": "/ɪˈmiːdiətli/",
+    "ipaUk": "/ɪˈmiːdiətli/",
+    "pos": "adverb",
+    "meaningVi": "ngay lập tức",
+    "noteVi": "Không chờ.",
+    "audioFile": "audio/v_1322.mp3",
+    "audioFileUk": "audio/uk/v_1322.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1323",
+    "term": "traffic",
+    "ipa": "/ˈtræfɪk/",
+    "ipaUs": "/ˈtræfɪk/",
+    "ipaUk": "/ˈtræfɪk/",
+    "pos": "noun",
+    "meaningVi": "lưu lượng",
+    "noteVi": "Số request gửi tới API.",
+    "audioFile": "audio/v_1323.mp3",
+    "audioFileUk": "audio/uk/v_1323.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1324",
+    "term": "batch processing",
+    "ipa": "/bætʃ ˈprɑːsesɪŋ/",
+    "ipaUs": "/bætʃ ˈprɑːsesɪŋ/",
+    "ipaUk": "/bætʃ ˈprəʊsesɪŋ/",
+    "pos": "tech term",
+    "meaningVi": "xử lý theo lô",
+    "noteVi": "Gửi nhiều request xử lý bất đồng bộ.",
+    "audioFile": "audio/v_1324.mp3",
+    "audioFileUk": "audio/uk/v_1324.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1325",
+    "term": "no longer",
+    "ipa": "/noʊ ˈlɑːŋɡər/",
+    "ipaUs": "/noʊ ˈlɑːŋɡər/",
+    "ipaUk": "/nəʊ ˈlɒŋɡə/",
+    "pos": "phrase",
+    "meaningVi": "không còn nữa",
+    "noteVi": "Đứng trước động từ chính hoặc sau be.",
+    "audioFile": "audio/v_1325.mp3",
+    "audioFileUk": "audio/uk/v_1325.mp3",
+    "questionIds": [
+      107
+    ]
+  },
+  {
+    "vocabId": "v_1326",
+    "term": "agent loop",
+    "ipa": "/ˈeɪdʒənt luːp/",
+    "ipaUs": "/ˈeɪdʒənt luːp/",
+    "ipaUk": "/ˈeɪdʒənt luːp/",
+    "pos": "tech term",
+    "meaningVi": "vòng lặp agent",
+    "noteVi": "Chu trình gọi model, chạy tool, lặp lại.",
+    "audioFile": "audio/v_1326.mp3",
+    "audioFileUk": "audio/uk/v_1326.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1327",
+    "term": "text block",
+    "ipa": "/tekst blɑːk/",
+    "ipaUs": "/tekst blɑːk/",
+    "ipaUk": "/tekst blɒk/",
+    "pos": "tech term",
+    "meaningVi": "khối nội dung văn bản",
+    "noteVi": "Một phần tử trong content của phản hồi.",
+    "audioFile": "audio/v_1327.mp3",
+    "audioFileUk": "audio/uk/v_1327.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1328",
+    "term": "as soon as",
+    "ipa": "/æz suːn æz/",
+    "ipaUs": "/æz suːn æz/",
+    "ipaUk": "/æz suːn æz/",
+    "pos": "connector",
+    "meaningVi": "ngay khi",
+    "noteVi": "Chỉ quan hệ thời gian.",
+    "audioFile": "audio/v_1328.mp3",
+    "audioFileUk": "audio/uk/v_1328.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1329",
+    "term": "tool_use",
+    "ipa": "/tuːl juːs/",
+    "ipaUs": "/tuːl juːs/",
+    "ipaUk": "/tuːl juːs/",
+    "pos": "tech term",
+    "meaningVi": "khối yêu cầu gọi tool",
+    "noteVi": "Model dùng khối này để yêu cầu chạy tool.",
+    "audioFile": "audio/v_1329.mp3",
+    "audioFileUk": "audio/uk/v_1329.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1330",
+    "term": "correct",
+    "ipa": "/kəˈrekt/",
+    "ipaUs": "/kəˈrekt/",
+    "ipaUk": "/kəˈrekt/",
+    "pos": "adjective",
+    "meaningVi": "đúng, chính xác",
+    "noteVi": "Trọng âm ở âm tiết hai.",
+    "audioFile": "audio/v_1330.mp3",
+    "audioFileUk": "audio/uk/v_1330.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1331",
+    "term": "maximum",
+    "ipa": "/ˈmæksɪməm/",
+    "ipaUs": "/ˈmæksɪməm/",
+    "ipaUk": "/ˈmæksɪməm/",
+    "pos": "adjective",
+    "meaningVi": "tối đa",
+    "noteVi": "Giới hạn trên.",
+    "audioFile": "audio/v_1331.mp3",
+    "audioFileUk": "audio/uk/v_1331.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1332",
+    "term": "eventually",
+    "ipa": "/ɪˈventʃuəli/",
+    "ipaUs": "/ɪˈventʃuəli/",
+    "ipaUk": "/ɪˈventʃuəli/",
+    "pos": "adverb",
+    "meaningVi": "cuối cùng",
+    "noteVi": "Sau một khoảng thời gian.",
+    "audioFile": "audio/v_1332.mp3",
+    "audioFileUk": "audio/uk/v_1332.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1333",
+    "term": "never",
+    "ipa": "/ˈnevər/",
+    "ipaUs": "/ˈnevər/",
+    "ipaUk": "/ˈnevə/",
+    "pos": "adverb",
+    "meaningVi": "không bao giờ",
+    "noteVi": "Phủ định tuyệt đối.",
+    "audioFile": "audio/v_1333.mp3",
+    "audioFileUk": "audio/uk/v_1333.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1334",
+    "term": "stop_reason",
+    "ipa": "/stɑːp ˈriːzn/",
+    "ipaUs": "/stɑːp ˈriːzn/",
+    "ipaUk": "/stɒp ˈriːzn/",
+    "pos": "tech term",
+    "meaningVi": "lý do dừng của phản hồi",
+    "noteVi": "Giá trị như tool_use, end_turn.",
+    "audioFile": "audio/v_1334.mp3",
+    "audioFileUk": "audio/uk/v_1334.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1335",
+    "term": "append",
+    "ipa": "/əˈpend/",
+    "ipaUs": "/əˈpend/",
+    "ipaUk": "/əˈpend/",
+    "pos": "verb",
+    "meaningVi": "nối thêm vào cuối",
+    "noteVi": "Thêm vào danh sách message.",
+    "audioFile": "audio/v_1335.mp3",
+    "audioFileUk": "audio/uk/v_1335.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1336",
+    "term": "tool_result",
+    "ipa": "/tuːl rɪˈzʌlt/",
+    "ipaUs": "/tuːl rɪˈzʌlt/",
+    "ipaUk": "/tuːl rɪˈzʌlt/",
+    "pos": "tech term",
+    "meaningVi": "khối kết quả của tool",
+    "noteVi": "Gửi lại cho model.",
+    "audioFile": "audio/v_1336.mp3",
+    "audioFileUk": "audio/uk/v_1336.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1337",
+    "term": "end_turn",
+    "ipa": "/end tɜːrn/",
+    "ipaUs": "/end tɜːrn/",
+    "ipaUk": "/end tɜːn/",
+    "pos": "tech term",
+    "meaningVi": "giá trị stop_reason: model đã xong lượt",
+    "noteVi": "Báo hiệu hoàn tất.",
+    "audioFile": "audio/v_1337.mp3",
+    "audioFileUk": "audio/uk/v_1337.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1338",
+    "term": "phrase",
+    "ipa": "/freɪz/",
+    "ipaUs": "/freɪz/",
+    "ipaUk": "/freɪz/",
+    "pos": "noun",
+    "meaningVi": "cụm từ",
+    "noteVi": "Nhóm từ.",
+    "audioFile": "audio/v_1338.mp3",
+    "audioFileUk": "audio/uk/v_1338.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1339",
+    "term": "contain",
+    "ipa": "/kənˈteɪn/",
+    "ipaUs": "/kənˈteɪn/",
+    "ipaUk": "/kənˈteɪn/",
+    "pos": "verb",
+    "meaningVi": "chứa",
+    "noteVi": "Có chứa bên trong.",
+    "audioFile": "audio/v_1339.mp3",
+    "audioFileUk": "audio/uk/v_1339.mp3",
+    "questionIds": [
+      108
+    ]
+  },
+  {
+    "vocabId": "v_1340",
+    "term": "employee",
+    "ipa": "/ɪmˈplɔɪiː/",
+    "ipaUs": "/ɪmˈplɔɪiː/",
+    "ipaUk": "/ɪmˈplɔɪiː/",
+    "pos": "noun",
+    "meaningVi": "nhân viên",
+    "noteVi": "Trọng âm âm tiết thứ hai (Anh-Mỹ cũng có /ˌemplɔɪˈiː/).",
+    "audioFile": "audio/v_1340.mp3",
+    "audioFileUk": "audio/uk/v_1340.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1341",
+    "term": "HR",
+    "ipa": "/ˌeɪtʃ ˈɑːr/",
+    "ipaUs": "/ˌeɪtʃ ˈɑːr/",
+    "ipaUk": "/ˌeɪtʃ ˈɑː/",
+    "pos": "noun",
+    "meaningVi": "nhân sự (human resources)",
+    "noteVi": "Viết tắt.",
+    "audioFile": "audio/v_1341.mp3",
+    "audioFileUk": "audio/uk/v_1341.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1342",
+    "term": "reviewer",
+    "ipa": "/rɪˈvjuːər/",
+    "ipaUs": "/rɪˈvjuːər/",
+    "ipaUk": "/rɪˈvjuːə/",
+    "pos": "noun",
+    "meaningVi": "người rà soát",
+    "noteVi": "Người kiểm tra chất lượng.",
+    "audioFile": "audio/v_1342.mp3",
+    "audioFileUk": "audio/uk/v_1342.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1343",
+    "term": "plausible",
+    "ipa": "/ˈplɔːzəbl/",
+    "ipaUs": "/ˈplɔːzəbl/",
+    "ipaUk": "/ˈplɔːzəbl/",
+    "pos": "adjective",
+    "meaningVi": "nghe có vẻ hợp lý",
+    "noteVi": "Hay dùng với hallucination.",
+    "audioFile": "audio/v_1343.mp3",
+    "audioFileUk": "audio/uk/v_1343.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1344",
+    "term": "source identifier",
+    "ipa": "/sɔːrs aɪˈdentɪfaɪər/",
+    "ipaUs": "/sɔːrs aɪˈdentɪfaɪər/",
+    "ipaUk": "/sɔːs aɪˈdentɪfaɪə/",
+    "pos": "tech term",
+    "meaningVi": "mã định danh nguồn",
+    "noteVi": "Dùng để trích dẫn.",
+    "audioFile": "audio/v_1344.mp3",
+    "audioFileUk": "audio/uk/v_1344.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1345",
+    "term": "quote",
+    "ipa": "/kwoʊt/",
+    "ipaUs": "/kwoʊt/",
+    "ipaUk": "/kwəʊt/",
+    "pos": "verb",
+    "meaningVi": "trích nguyên văn",
+    "noteVi": "Trích đúng câu chữ.",
+    "audioFile": "audio/v_1345.mp3",
+    "audioFileUk": "audio/uk/v_1345.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1346",
+    "term": "passage",
+    "ipa": "/ˈpæsɪdʒ/",
+    "ipaUs": "/ˈpæsɪdʒ/",
+    "ipaUk": "/ˈpæsɪdʒ/",
+    "pos": "noun",
+    "meaningVi": "đoạn văn",
+    "noteVi": "Phần trích từ tài liệu.",
+    "audioFile": "audio/v_1346.mp3",
+    "audioFileUk": "audio/uk/v_1346.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1347",
+    "term": "cite",
+    "ipa": "/saɪt/",
+    "ipaUs": "/saɪt/",
+    "ipaUk": "/saɪt/",
+    "pos": "verb",
+    "meaningVi": "trích dẫn",
+    "noteVi": "Dẫn nguồn.",
+    "audioFile": "audio/v_1347.mp3",
+    "audioFileUk": "audio/uk/v_1347.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1348",
+    "term": "make up",
+    "ipa": "/meɪk ʌp/",
+    "ipaUs": "/meɪk ʌp/",
+    "ipaUk": "/meɪk ʌp/",
+    "pos": "phrasal verb",
+    "meaningVi": "bịa ra",
+    "noteVi": "\"make things up\" = bịa chuyện.",
+    "audioFile": "audio/v_1348.mp3",
+    "audioFileUk": "audio/uk/v_1348.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1349",
+    "term": "max_tokens",
+    "ipa": "/mæks ˈtoʊkənz/",
+    "ipaUs": "/mæks ˈtoʊkənz/",
+    "ipaUk": "/mæks ˈtəʊkənz/",
+    "pos": "tech term",
+    "meaningVi": "tham số giới hạn token đầu ra",
+    "noteVi": "Giới hạn độ dài phản hồi.",
+    "audioFile": "audio/v_1349.mp3",
+    "audioFileUk": "audio/uk/v_1349.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1350",
+    "term": "thorough",
+    "ipa": "/ˈθɜːroʊ/",
+    "ipaUs": "/ˈθɜːroʊ/",
+    "ipaUk": "/ˈθʌrə/",
+    "pos": "adjective",
+    "meaningVi": "kỹ lưỡng",
+    "noteVi": "Âm \"th\" vô thanh.",
+    "audioFile": "audio/v_1350.mp3",
+    "audioFileUk": "audio/uk/v_1350.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1351",
+    "term": "fall back on",
+    "ipa": "/fɔːl bæk ɑːn/",
+    "ipaUs": "/fɔːl bæk ɑːn/",
+    "ipaUk": "/fɔːl bæk ɒn/",
+    "pos": "phrasal verb",
+    "meaningVi": "dựa vào phương án dự phòng",
+    "noteVi": "Dùng khi cái chính không đủ.",
+    "audioFile": "audio/v_1351.mp3",
+    "audioFileUk": "audio/uk/v_1351.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1352",
+    "term": "silent",
+    "ipa": "/ˈsaɪlənt/",
+    "ipaUs": "/ˈsaɪlənt/",
+    "ipaUk": "/ˈsaɪlənt/",
+    "pos": "adjective",
+    "meaningVi": "không đề cập",
+    "noteVi": "Tài liệu im lặng về vấn đề.",
+    "audioFile": "audio/v_1352.mp3",
+    "audioFileUk": "audio/uk/v_1352.mp3",
+    "questionIds": [
+      109
+    ]
+  },
+  {
+    "vocabId": "v_1353",
+    "term": "widget",
+    "ipa": "/ˈwɪdʒɪt/",
+    "ipaUs": "/ˈwɪdʒɪt/",
+    "ipaUk": "/ˈwɪdʒɪt/",
+    "pos": "noun",
+    "meaningVi": "thành phần giao diện nhúng",
+    "noteVi": "Ví dụ ô chat.",
+    "audioFile": "audio/v_1353.mp3",
+    "audioFileUk": "audio/uk/v_1353.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1354",
+    "term": "backend",
+    "ipa": "/ˈbækend/",
+    "ipaUs": "/ˈbækend/",
+    "ipaUk": "/ˈbækend/",
+    "pos": "noun",
+    "meaningVi": "phía máy chủ",
+    "noteVi": "Không chạy trên trình duyệt.",
+    "audioFile": "audio/v_1354.mp3",
+    "audioFileUk": "audio/uk/v_1354.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1355",
+    "term": "security review",
+    "ipa": "/sɪˈkjʊrəti rɪˈvjuː/",
+    "ipaUs": "/sɪˈkjʊrəti rɪˈvjuː/",
+    "ipaUk": "/sɪˈkjʊərəti rɪˈvjuː/",
+    "pos": "collocation",
+    "meaningVi": "đợt rà soát bảo mật",
+    "noteVi": "Kiểm tra rủi ro.",
+    "audioFile": "audio/v_1355.mp3",
+    "audioFileUk": "audio/uk/v_1355.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1356",
+    "term": "remediation",
+    "ipa": "/rɪˌmiːdiˈeɪʃn/",
+    "ipaUs": "/rɪˌmiːdiˈeɪʃn/",
+    "ipaUk": "/rɪˌmiːdiˈeɪʃn/",
+    "pos": "noun",
+    "meaningVi": "biện pháp khắc phục",
+    "noteVi": "Sửa lỗ hổng.",
+    "audioFile": "audio/v_1356.mp3",
+    "audioFileUk": "audio/uk/v_1356.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1357",
+    "term": "best",
+    "ipa": "/best/",
+    "ipaUs": "/best/",
+    "ipaUk": "/best/",
+    "pos": "adjective",
+    "meaningVi": "tốt nhất",
+    "noteVi": "So sánh nhất của good.",
+    "audioFile": "audio/v_1357.mp3",
+    "audioFileUk": "audio/uk/v_1357.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1358",
+    "term": "obfuscate",
+    "ipa": "/ˈɑːbfəskeɪt/",
+    "ipaUs": "/ˈɑːbfəskeɪt/",
+    "ipaUk": "/ˈɒbfʌskeɪt/",
+    "pos": "verb",
+    "meaningVi": "làm rối mã",
+    "noteVi": "Che giấu mã nhưng không an toàn thật sự.",
+    "audioFile": "audio/v_1358.mp3",
+    "audioFileUk": "audio/uk/v_1358.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1359",
+    "term": "harder",
+    "ipa": "/ˈhɑːrdər/",
+    "ipaUs": "/ˈhɑːrdər/",
+    "ipaUk": "/ˈhɑːdə/",
+    "pos": "adjective",
+    "meaningVi": "khó hơn",
+    "noteVi": "So sánh hơn.",
+    "audioFile": "audio/v_1359.mp3",
+    "audioFileUk": "audio/uk/v_1359.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1360",
+    "term": "JavaScript",
+    "ipa": "/ˈdʒɑːvəskrɪpt/",
+    "ipaUs": "/ˈdʒɑːvəskrɪpt/",
+    "ipaUk": "/ˈdʒɑːvəskrɪpt/",
+    "pos": "tech term",
+    "meaningVi": "ngôn ngữ JavaScript",
+    "noteVi": "Chạy trong trình duyệt.",
+    "audioFile": "audio/v_1360.mp3",
+    "audioFileUk": "audio/uk/v_1360.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1361",
+    "term": "proxy",
+    "ipa": "/ˈprɑːksi/",
+    "ipaUs": "/ˈprɑːksi/",
+    "ipaUk": "/ˈprɒksi/",
+    "pos": "tech term",
+    "meaningVi": "máy chủ trung gian",
+    "noteVi": "Đứng giữa client và API.",
+    "audioFile": "audio/v_1361.mp3",
+    "audioFileUk": "audio/uk/v_1361.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1362",
+    "term": "authenticate",
+    "ipa": "/ɔːˈθentɪkeɪt/",
+    "ipaUs": "/ɔːˈθentɪkeɪt/",
+    "ipaUk": "/ɔːˈθentɪkeɪt/",
+    "pos": "verb",
+    "meaningVi": "xác thực",
+    "noteVi": "Xác minh danh tính.",
+    "audioFile": "audio/v_1362.mp3",
+    "audioFileUk": "audio/uk/v_1362.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1363",
+    "term": "secret store",
+    "ipa": "/ˈsiːkrət stɔːr/",
+    "ipaUs": "/ˈsiːkrət stɔːr/",
+    "ipaUk": "/ˈsiːkrət stɔː/",
+    "pos": "tech term",
+    "meaningVi": "kho lưu bí mật",
+    "noteVi": "Nơi giữ key an toàn.",
+    "audioFile": "audio/v_1363.mp3",
+    "audioFileUk": "audio/uk/v_1363.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1364",
+    "term": "workspace-scoped",
+    "ipa": "/ˈwɜːrkspeɪs skoʊpt/",
+    "ipaUs": "/ˈwɜːrkspeɪs skoʊpt/",
+    "ipaUk": "/ˈwɜːkspeɪs skəʊpt/",
+    "pos": "collocation",
+    "meaningVi": "giới hạn theo workspace",
+    "noteVi": "Giảm phạm vi ảnh hưởng.",
+    "audioFile": "audio/v_1364.mp3",
+    "audioFileUk": "audio/uk/v_1364.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1365",
+    "term": "restrict",
+    "ipa": "/rɪˈstrɪkt/",
+    "ipaUs": "/rɪˈstrɪkt/",
+    "ipaUk": "/rɪˈstrɪkt/",
+    "pos": "verb",
+    "meaningVi": "hạn chế",
+    "noteVi": "Giới hạn quyền sử dụng.",
+    "audioFile": "audio/v_1365.mp3",
+    "audioFileUk": "audio/uk/v_1365.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1366",
+    "term": "terms of use",
+    "ipa": "/ˌtɜːrmz əv ˈjuːs/",
+    "ipaUs": "/ˌtɜːrmz əv ˈjuːs/",
+    "ipaUk": "/ˌtɜːmz əv ˈjuːs/",
+    "pos": "collocation",
+    "meaningVi": "điều khoản sử dụng",
+    "noteVi": "Văn bản pháp lý.",
+    "audioFile": "audio/v_1366.mp3",
+    "audioFileUk": "audio/uk/v_1366.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1367",
+    "term": "admin key",
+    "ipa": "/ˈædmɪn kiː/",
+    "ipaUs": "/ˈædmɪn kiː/",
+    "ipaUk": "/ˈædmɪn kiː/",
+    "pos": "tech term",
+    "meaningVi": "khóa quản trị",
+    "noteVi": "Có quyền rộng.",
+    "audioFile": "audio/v_1367.mp3",
+    "audioFileUk": "audio/uk/v_1367.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1368",
+    "term": "revoke",
+    "ipa": "/rɪˈvoʊk/",
+    "ipaUs": "/rɪˈvoʊk/",
+    "ipaUk": "/rɪˈvəʊk/",
+    "pos": "verb",
+    "meaningVi": "thu hồi",
+    "noteVi": "Vô hiệu hóa key.",
+    "audioFile": "audio/v_1368.mp3",
+    "audioFileUk": "audio/uk/v_1368.mp3",
+    "questionIds": [
+      110
+    ]
+  },
+  {
+    "vocabId": "v_1369",
+    "term": "console",
+    "ipa": "/ˈkɑːnsoʊl/",
+    "ipaUs": "/ˈkɑːnsoʊl/",
+    "ipaUk": "/ˈkɒnsəʊl/",
+    "pos": "tech term",
+    "meaningVi": "bảng điều khiển",
+    "noteVi": "Giao diện quản trị.",
+    "audioFile": "audio/v_1369.mp3",
+    "audioFileUk": "audio/uk/v_1369.mp3",
+    "questionIds": [
+      110
     ]
   }
 ]
